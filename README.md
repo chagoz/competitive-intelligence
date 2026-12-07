@@ -64,7 +64,7 @@ Each signal carries two marks: whether it is real yet, and how much it could hur
 - **On demand, a mission.** It answers one specific question, such as research for a customer request.
 - **Always, your competitor profiles.** Every run updates them, so the picture of each competitor stays current.
 
-![The weekly digest, the monthly review and a mission side by side, then the competitor profiles list where one competitor moves up, then its full profile](docs/media/groundline-system.gif)
+![The weekly digest, the monthly review and a mission side by side, then the competitor profiles list where one competitor rises, then its full profile](docs/media/groundline-system.gif)
 
 How the week runs, what you decide and how to read each output: [Using the system](docs/using-the-system.md).
 
