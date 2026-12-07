@@ -38,8 +38,6 @@ The system runs on a schedule you set, as a scheduled task in your Claude projec
 
 **A short message, the hook.** Three signals in one line each, with a link to the digest. The system drafts three options. You post the one you prefer where your team talks: Slack, Microsoft Teams or any other chat tool. Anyone in the company reads it in seconds.
 
-![The short message posted in a team chat: Weekly Competitor Digest, three signals in one line each, a Read more link, and the team's reactions](docs/media/groundline-hook-message.png)
-
 **The full digest, one click away.** Deeper, and still built for a fast read. It always runs in the same order:
 
 - **Three things to remember:** the three signals you picked, each with what it means for you.
@@ -49,7 +47,9 @@ The system runs on a schedule you set, as a scheduled task in your Claude projec
 - **Opportunities:** where your company could take a lead.
 - **Next week watch list:** what to look out for.
 
-![The top of a weekly digest: the title, a one-line summary of the week, the legend, then the first of the three things to remember with its two marks, its source and a So what for us box](docs/media/groundline-digest.png)
+![Side by side: on the left, the short message posted in a team chat, with three signals in one line each, a Read more link and the team's reactions. On the right, the full digest it links to: the title, a one-line summary of the week, the legend, then the three things to remember, each with its two marks and its source](docs/media/groundline-hook-and-digest.png)
+
+*Left, the short message your team sees in its chat. Right, the full digest behind its Read more link.*
 
 Each signal carries two marks: whether it is real yet, and how much it could hurt you. One look tells a reader if it is only said or already built, and how dangerous it is for you.
 

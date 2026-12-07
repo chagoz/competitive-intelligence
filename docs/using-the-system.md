@@ -16,6 +16,10 @@ Knowing what the companies your buyers compare you with are doing, early enough 
 4. **We write the edition.** Each week's issue of your digest is an edition. The system drafts it around your three, in your company's voice.
 5. **You share it.** Your team reads the same intelligence and acts on it.
 
+![One week on a timeline, in two lanes. The system runs the research on Monday afternoon and shortlists the strongest signals. On Tuesday morning you choose the week's three signals, the system writes the digest and the hook, and you validate both. You post the hook before 9:15. After you post, the system logs reactions and replies](media/groundline-weekly-flow.png)
+
+*An example week. You set the day and time of the run. Your time: 20 to 25 minutes a week. The hook is the short message you post for your team.*
+
 ### Who does what
 
 **You are the editor in chief.** You decide what matters and to whom: which competitors are real threats, where a competitor could cost you deals, which three signals lead each edition, who reads it. You bring what no search can find: what your sales team hears, the deals you lost, what your teammates need.
@@ -148,18 +152,24 @@ The method updates when you update the plugin in Claude. How: [Getting updates](
 
 ## How the system is built
 
-Each layer solves a different failure mode, and each lives in its own files.
+Each layer fixes one problem, and each lives in its own files.
+
+![Nine problems, each with the layer that fixes it and what it fixed: generic market noise, fixed by data inputs for relevance; guessing where to look and inventing, fixed by analysis for source honesty; silence you can't read, fixed by sufficiency for diagnosis; no way to tell a claim from a threat, and more effort reading, both fixed by scoring, for trust and clarity; every signal arriving alone, fixed by memory for trends; accurate but unread, fixed by expression for engagement; no idea what readers do with it, fixed by analytics for a learning loop; AI deciding what matters, fixed by the human gate for judgment](media/groundline-layer-map.png)
 
 | Layer | Without it | Where it lives |
 |---|---|---|
 | Data inputs | Generic market noise | your-workspace/: about-us.md, competitor-list.md, watch-list.md, plus your lost deals |
 | Analysis | The system guesses where to look and invents | rules/analysis-rules.md, templates/evidence-registry.md |
-| Scoring | No way to tell talk from a real threat | rules/analysis-rules.md, the scoring model |
 | Sufficiency | A failed search reads as a quiet market | rules/operating-rules.md, the sufficiency section |
-| Memory | Every week starts blank | Your data folder: competitor profiles and the evidence registry, per docs/data-contract.md |
+| Scoring | No way to tell talk from a real threat, and more effort for your team to read | rules/analysis-rules.md, the scoring model |
+| Memory | Every signal arrives alone, and every week starts blank | Your data folder: competitor profiles and the evidence registry, per docs/data-contract.md |
 | Expression | Accurate but unread | rules/language-guidelines.md, your-workspace/voice.md, templates/ |
+| Analytics | No idea what readers do with it | skills/weekly-digest/SKILL.md, the Analytics section: reactions and replies logged after each post, when Slack is connected |
+| Human gate | The AI decides what matters | skills/weekly-digest/SKILL.md, the gate protocol: you pick the three signals that lead each edition |
 
 About us is ordered from the most load-bearing to the most detailed, the same way the system reads it. It starts with what you are and what you are not, because every score reads against that line. Next come what you promise and where a competitor could hurt you. Together they form the lens. Then the file describes who buys, and the people inside the deal. Then it states where you are going and what you aim for this cycle, so a competitor's bet can be read as heading toward you or away. Then it lists where you lose, from real deals, not assumption, the weaknesses you defend, and your regulation coverage. It ends with the words that carry your position. Fill it in that order: an honest first section with a thin rest is worth more than a full document with a vague category.
+
+![The repository with about-us.md open: the file starts with What we are, where you name your category and what you are explicitly not, then Core strategic value drivers. The outline on the right lists every section in reading order](media/groundline-about-us.png)
 
 about-us.md is read first: it's the lens every competitor signal gets judged through. analysis-rules.md and operating-rules.md are the rulebooks everything else follows, the first for how a signal is judged, the second for how the system runs. language-guidelines.md governs how output gets written once the rules have been applied. The template files are the concrete shapes output takes. skills-index.md ties the whole thing to the five skill files that do the work.
 

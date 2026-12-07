@@ -6,6 +6,8 @@
 
 ## December 2026
 
+`0.7.5` · 7 December. **The article pictures are in the docs now.** The README shows the short message and the full digest side by side. Using the system shows one week on a timeline, the layer map with all nine layers, analytics and the human gate included, and the About us file as it opens in the repo.
+
 `0.7.4` · 7 December. **The demo says signal, never move.** The videos and the sample profiles page no longer use "move" for what competitors do or what the system finds. Setup now asks where a competitor could cost you the most deals, as the setup skill does. **The README pictures tell the 30 November story.** The digest and the team message are Digest #1, and every source date falls in the week of 23 to 29 November.
 
 `0.7.3` · 7 December. **The README is a front door now.** It says what the system is, why it matters, what it costs and how to start, with the demo videos from the top. Everything else moved to four pages in `docs/`: the setup guide, which now holds updates; Using the system, which replaces How it works and adds your competitors, reading the outputs and sharing with your team; the FAQ; and a glossary of every word the system uses. The repo map moved to the skills index. The Read more links in setup and on the first-edition sheet point to the new pages.
