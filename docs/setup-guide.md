@@ -8,12 +8,18 @@
 
 ## Before you start
 
-You'll need:
+**Required**
 - [ ] A paid Claude plan (Pro is enough)
-- [ ] A GitHub account, to add the system from its repository
-- [ ] Notion connected to that account, with access to your workspace, if Notion is where your readers read the outputs
-- [ ] Slack connected, if you want digest posts distributed there (optional)
-- [ ] Your CRM connected, if you want lost-deal data in the monthly reality check (optional, the system works without it)
+- [ ] A Claude project, created in Step 2
+
+**Choose one way to install**, in Step 1
+- [ ] From GitHub, recommended. It needs a GitHub account, and updates arrive in a few clicks.
+- [ ] From a file, possible but not recommended. You lose the updates: you download the plugin again for each new version.
+
+**Optional**
+- [ ] Notion connected, if Notion is where your readers read the editions. Without it, they read on a Claude Doc or a Claude Artifact.
+- [ ] Slack connected, if you want the system to read reactions and replies to your posts. You can post the message in any chat tool without connecting it.
+- [ ] Your CRM connected, if you want lost-deal data pulled for the monthly review. You can also drop a lost-deal export at setup.
 
 If any connector (Notion, Slack, your CRM) isn't available yet, that's usually an admin setting on Team or Enterprise plans. Ask whoever manages your workspace to turn it on.
 
@@ -23,14 +29,19 @@ Nothing needs to run on your computer. The system lives in your Claude account, 
 
 ## Step 1: Add the plugin
 
-The method (the skills, the rules and the templates) installs as one plugin, straight from GitHub.
+The method (the skills, the rules and the templates) installs as one plugin. Pick one way.
 
+**From GitHub** (recommended)
 - [ ] Fork this repository to your own GitHub account. The plugin dialog lists your own repositories, and a fork lets you adapt the method if you want to.
 - [ ] In Claude, open **Customize**, then **Plugins**, then **Add**, then **Add marketplace**, then **Add from a repository**.
 - [ ] Pick your fork from the list, keep **Sync automatically** on, and click **Sync**.
 - [ ] Open **Competitive intelligence** in the list and click **Install**.
 
-**Why a plugin:** everything the method needs travels together and updates from the repository when you update the plugin in Claude (see [How do I get updates?](../README.md#how-do-i-get-updates)). You never upload or edit a method file by hand.
+**From a file** (possible, not recommended: updates no longer reach you)
+- [ ] On this repository's page, click **Code**, then **Download ZIP**.
+- [ ] In Claude, open **Customize**, then **Plugins**, choose the upload option, and select the file.
+
+**Why a plugin:** everything the method needs travels together and updates in one step when you update the plugin (see [Getting updates](#getting-updates)). You never upload or edit a method file by hand.
 
 ---
 
@@ -39,7 +50,7 @@ The method (the skills, the rules and the templates) installs as one plugin, str
 - [ ] Open **Projects** and create a new one, for example "[Your Company] Competitive intelligence".
 - [ ] Start a conversation inside it.
 
-**Why a project:** your data lives there, in a folder named `competitive-intelligence/` that setup creates. Every conversation and every scheduled run in the project reads and writes it, and you can open it from any device.
+**Why a project:** your data lives there, in a folder named competitive-intelligence/ that setup creates. Every conversation and every scheduled run in the project reads and writes it, and you can open it from any device.
 
 ---
 
@@ -47,11 +58,11 @@ The method (the skills, the rules and the templates) installs as one plugin, str
 
 - [ ] In the project's conversation, type `/ci-system-setup`, or write `set up competitive intelligence system`.
 
-Setup runs these steps in order. Each is tracked in `configuration.md`, so if you stop partway through, writing `continue setup` later picks up where you left off.
+Setup runs these steps in order. Each is tracked in configuration.md, so if you stop partway through, writing `continue setup` later picks up where you left off.
 
 **Read what you already have.** Setup asks for anything that says who you are (a pitch deck, your website, a one-pager), your competitors (names are enough), and anything else handy. It reads your files, picks up your voice from them, asks short skippable questions only for what is still missing, and writes your four documents (About Us, Competitor List, Watch List, Voice) into the data folder once you confirm what it read. No files at all is fine: say so and it asks a few short questions instead.
 
-**Create the data folder.** Setup shows the folders and files it will create in the project, waits for your yes, then creates them, `configuration.md` included. You never create, upload or edit a file yourself. When a setting changes later, the system shows you the changed lines and saves them once you confirm.
+**Create the data folder.** Setup shows the folders and files it will create in the project, waits for your yes, then creates them, configuration.md included. You never create, upload or edit a file yourself. When a setting changes later, the system shows you the changed lines and saves them once you confirm.
 
 **First competitor evidence batch.** Setup shows your direct competitors and asks whether to research all of them now or a smaller batch first. **Say yes to something here.** Skipping this step is the most common way setup goes wrong: the structure gets built but stays empty.
 
@@ -71,19 +82,33 @@ Run through these checks before trusting the system day to day:
 
 ---
 
-## Quick reference, if something breaks later
+## What it costs
 
-| Problem | Most likely cause |
-|---|---|
-| Setup says it needs a project | The conversation isn't inside a Claude project. Open Projects, create one, start a conversation in it, then write `continue setup` |
-| A skill can't find the data folder | The conversation or scheduled task isn't in the project that holds `competitive-intelligence/` |
-| A run stops and asks which of two files to keep | A file was uploaded with the same name as one the system wrote. Keep the system's, and remove the upload |
-| The plugin shows a warning after sync | Open **Manage marketplaces** to read it, then sync again after the fix lands in the repository |
-| Claude can't find a Notion page | The title in `configuration.md` doesn't match the actual page title, or Claude doesn't have Notion access turned on |
-| Slack post doesn't send | Claude never sends it automatically: check it's asking you where to post |
-| CRM data comes back empty | Your CRM isn't connected, or the field names in `configuration.md` don't match your workspace. See `operating-rules.md` §8 for what it expects |
-| The data folder exists but everything is empty | The first competitor evidence batch never ran. Write `continue setup` and say yes when it offers to research your direct competitors |
+What a run costs, by the size of your setup, and which plan to choose: [What it costs](../README.md#what-it-costs) in the README.
 
 ---
 
-*This system was built for and by a real company's competitive intelligence practice, then generalised for anyone to fork. The four documents that need your own answers are About Us, Competitor List, Watch List and Voice. Everything else is reusable method as is.*
+## Getting updates
+
+Updates do not reach you on their own. To get one:
+
+1. On GitHub, open your fork and click **Sync fork**.
+2. In Claude, open **Customize**, then **Plugins**, then **Competitive intelligence**.
+3. Click **...**, then **Check for updates**, and wait for "Update available".
+4. Click **Update**.
+
+If you installed from a file, download the new version from this repository and upload it again in **Customize**, **Plugins**.
+
+To see which copy you run, open the **Files** tab: its top line says when it was synced. Read that date, not the version number. Your data folder sits in your project, outside the plugin, so an update never touches it. Then check [CHANGELOG.md](../CHANGELOG.md): when an update adds a setting, the system proposes the line for your configuration.md.
+
+When an update renames a field or a value, your files keep working. Your next digest offers once to rename them for you, and changes nothing unless you say yes.
+
+---
+
+## If something breaks
+
+The most common problems and their fix are in the FAQ: [Something broke](faq.md#something-broke).
+
+---
+
+*This system was built for and by a real company's competitive intelligence practice, then generalised for anyone to fork. The four documents that need your own answers are About Us, Competitor List, Watch List and Voice, plus your settings in configuration.md. Setup writes all five for you. Everything else is reusable method as is. If you find company-specific content in any other file, that is a defect in this system, not something to work around: [open an issue](../../../issues).*

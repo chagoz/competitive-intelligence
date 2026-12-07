@@ -130,6 +130,8 @@
 
 ## `skills/ci-system-setup/SKILL.md`
 
+*v23 changes: the welcome's Read more link points to `docs/using-the-system.md`, which replaces `docs/how-it-works.md`.*
+
 *v22 changes: the plain-words table adds Signal and names the groups Group 1 to 5. The welcome and the recap say signals. The theme-watch question becomes "Where could a competitor cost you the most deals?". Text written at run time follows the plain-words table too.*
 
 *v21 changes: Competitor Profiles gains Latest move on, Latest move and Latest move graded; both views open with the hub's columns.*
@@ -229,6 +231,8 @@
 *v3 changes: the research pass writes profiles through the write plan at its end, before the gate and without waiting for it. Bets reading is top tier by default and extendable by user setting. The lost-deal pull runs only when a lost-deal source is connected. Gotchas and the check script replace the do-not list.*
 
 ## `skills/weekly-digest/SKILL.md`
+
+*v23 changes: the Read more links on the first-edition sheet point to `docs/using-the-system.md` (the codes) and `docs/faq.md` (memory), since the FAQ left the README.*
 
 *v22 changes: the gate sheet and the low-quality line say signals, and text written at run time on the sheet says signal and group too; the latest-signal fields and Group replace the latest-move fields and Tier, and the check script reads the old names too. What this run learned carries one numbered decision to rename old names, worded on the sheet, and a yes runs first in the write pass. Orientation reads whether an earlier run recorded an answer to the rename offer. Words carried over from an earlier digest stay in quote marks.*
 

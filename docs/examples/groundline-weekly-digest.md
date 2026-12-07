@@ -4,9 +4,9 @@
 
 ---
 
-# Competitive Intelligence Digest #14, 6 October 2026
+# Competitive Intelligence Digest #1, 30 November 2026
 
-*🌿 A loud week on ECGT, the EU directive on Empowering Consumers for the Green Transition. Covering 28 September to 4 October 2026. Anything from 5 October to publication is not covered yet.*
+*🌿 A loud week on ECGT, the EU directive on Empowering Consumers for the Green Transition. Covering 23 to 29 November 2026. Anything from 30 November to publication is not covered yet.*
 
 *Legend: 🗣️ Talk (announced, not shipped) · 🔧 Implement (verified, shipped) · 🔴 High 4-5 · 🟡 Moderate 3 · ⚪ Low 1-2.*
 
@@ -18,21 +18,21 @@
 
 **1. Inkhaus put claim checking inside the editor.**
 "Claim Check" is an AI assistant that flags environmental claims while designers type. It launches early 2027. It places claim checking at the point of creation, not after review. 🗣️ Talk · 🔴 High 5/5.
-[Self-declared], Inkhaus press release, 29 September 2026.
+[Self-declared], Inkhaus press release, 24 November 2026.
 
 > **So what for us.** A competitor now places claim checking where the claim is written. That is a design position, not just a feature. Our line on where claim checking belongs has to be sharp.
 > OKR: own the claim-checking category
 
 **2. 🔥 Claimwise shipped 12 national ECGT transpositions.**
-Release notes list 12 national transpositions live in product. Two G2 reviews confirm customers use them. National coverage is becoming the battleground. 🔧 Implement · 🔴 High 5/5.
-[Self-declared], Claimwise release notes, 30 September 2026. [Independent, verified], two G2 reviews, 1 and 2 October 2026.
+Release notes list 12 national transpositions live in product. Two G2 reviews confirm customers use them. National coverage is becoming the battleground. 🔧 Implement · 🔴 High 4/5.
+[Self-declared], Claimwise release notes, 25 November 2026. [Independent, verified], two G2 reviews, 26 and 27 November 2026.
 
 > **So what for us.** Multi-market ECGT coverage is now shipped, not promised. A buyer will ask where we stand on national transpositions this quarter.
 > OKR: win multi-market deals
 
 **3. Brandsure keeps promising an ECGT module, still with no date.**
 A webinar repeated the promise and opened a beta waitlist. No ship date was given. 🗣️ Talk · 🔴 High 5/5.
-[Self-declared], Brandsure webinar, 1 October 2026.
+[Self-declared], Brandsure webinar, 26 November 2026.
 
 > **So what for us.** Three competitors now converge on ECGT from three angles. Our own ECGT position should be stated clearly, not implied.
 > OKR: own the claim-checking category
@@ -41,13 +41,13 @@ A webinar repeated the promise and opened a beta waitlist. No ship date was give
 
 ## 🤖 This week in AI
 
-**Inkhaus announced Claim Check on 29 September.** The AI assistant flags environmental claims as designers write. It launches early 2027. Source: the company's press release, self-declared. It was the only AI launch this window.
+**Inkhaus announced Claim Check on 24 November.** The AI assistant flags environmental claims as designers write. It launches early 2027. Source: the company's press release, self-declared. It was the only AI launch this window.
 
 ---
 
 ## 📊 Regulation watch
 
-**ECGT drove the whole week.** The directive has applied since 27 September. Within days, Claimwise shipped national transpositions, Brandsure promised a module and Inkhaus announced checks at authoring time. No other regulation changed on paper this window.
+**ECGT drove the whole week.** The directive has applied since 27 September. This week, Claimwise shipped national transpositions, Brandsure promised a module and Inkhaus announced checks at authoring time. No other regulation changed on paper this window.
 
 ---
 
@@ -64,16 +64,16 @@ A webinar repeated the promise and opened a beta waitlist. No ship date was give
 ### Sorrel
 Sorrel was active in this window. It mainly talked about entering the German market.
 🗣️ Talk · 🟡 Moderate 3/5
-- It posted a Head of Legal Content role in Germany, with no product yet. [Self-declared], Sorrel careers page, 30 September 2026.
+- It posted a Head of Legal Content role in Germany, with no product yet. [Self-declared], Sorrel careers page, 25 November 2026.
 
 ### LabelTrust
 LabelTrust was active in this window. It mainly talked about its registry.
 🔧 Implement · ⚪ Low 2/5
-- It opened its registry API to retailers, far from what we sell. [Self-declared], LabelTrust developer docs, 2 October 2026.
+- It opened its registry API to retailers, far from what we sell. [Self-declared], LabelTrust developer docs, 27 November 2026.
 
 ### Cyclometric
 Cyclometric was active in this window. It mainly talked about packaging claims.
-- Corporate event, not scored: on 1 October it announced a partnership with a European retail group to print claim wording from LCA results on packaging. [Self-declared], Cyclometric press release, 1 October 2026.
+- Corporate event, not scored: on 26 November it announced a partnership with a European retail group to print claim wording from LCA results on packaging. [Self-declared], Cyclometric press release, 26 November 2026.
 
 ---
 
@@ -98,4 +98,4 @@ Cyclometric was active in this window. It mainly talked about packaging claims.
 *ECGT is now where competitors compete, not a compliance footnote.*
 *Next week will show whether Brandsure turns its promise into a date.*
 
-*Groundline x Claude · Digest #14 · 6 October 2026*
+*Groundline x Claude · Digest #1 · 30 November 2026*

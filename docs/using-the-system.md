@@ -1,0 +1,175 @@
+# Using the system
+
+*How the week runs, who your competitors are, how to read each output and how to share it with your team. Read it once before or after setup. Words in this page are defined in the [glossary](glossary.md).*
+
+## How it works
+
+### What competitive intelligence is
+
+Knowing what the companies your buyers compare you with are doing, early enough to act on it. A launch, a price change, a new market, a hire that signals a new direction. Done well, it stops being a report someone writes once a quarter and becomes a short weekly habit your whole team reads.
+
+### The weekly rhythm
+
+1. **The system watches.** On a schedule, it reads your competitors and the topics you follow, and dates every signal it finds.
+2. **You get a short list.** The signals worth your attention, each with why it matters and where it comes from.
+3. **You pick three.** The three signals that matter most to your business lead the edition.
+4. **We write the edition.** Each week's issue of your digest is an edition. The system drafts it around your three, in your company's voice.
+5. **You share it.** Your team reads the same intelligence and acts on it.
+
+### Who does what
+
+**You are the editor in chief.** You decide what matters and to whom: which competitors are real threats, where a competitor could cost you deals, which three signals lead each edition, who reads it. You bring what no search can find: what your sales team hears, the deals you lost, what your teammates need.
+
+**The system is the researcher and the memory.** It does the work that costs time: reading, searching, dating, drafting. It keeps the history of every competitor, so each week starts from what the last one learned. It proposes and explains; it never decides for you.
+
+### What you decide, and when
+
+- **Once, at setup:** who your competitors are and which of them are direct, where a competitor could cost you deals, and which topics to follow. About 10 minutes if you drop files, about 25 if you answer questions.
+- **Every week:** the three signals that lead the edition. A few minutes. Your direct competitors are read in full in every digest; adjacent, partner and emerging competitors are reported when a dated change clears the eventfulness bar.
+- **Every month:** the three learnings that lead the monthly review. A few minutes more.
+- **Now and then:** when a run notices something that does not match your setup, such as a competitor that now looks direct, it asks you to confirm.
+
+### What you receive
+
+- **Four setup files** at the end of setup: who you are, your competitors, the topics you follow, and how you speak. Your settings go in a fifth file, configuration.md, starting at their defaults. Setup saves all five in your data folder once you confirm them.
+- **A data folder** in your Claude project, where the system keeps your competitor history and past editions. It is yours, in plain files you can export. Scheduled runs reach it with your computer off.
+- **One edition each week,** published where your team already reads. You choose that place the first time you share an edition.
+
+### What you never have to do
+
+Search for news, track dates, keep competitor files up to date, or remember what was said last month. The system does that in the background.
+
+### What lands every week
+
+A short message for your chat tool, then the full digest one click away. How the digest is built: [What lands every week](../README.md#what-lands-every-week) in the README. The optional What's for us line can add one action and the team it suits to the strongest signals. It is off by default in configuration.md, and it needs a team list that About us does not hold yet.
+
+## Your competitors
+
+Competitor is the umbrella word. It covers every company your buyers weigh against you, by your own evidence. Competitors fall into five groups, from the most critical to your business to the widest view of your market. Setup only asks which names are direct. Every other name waits under "to sort", except the tools or defaults you name as alternatives buyers already use. You place it in its group after your first edition, with what the run found on it.
+
+| Group | Number | Who belongs here | When it appears in a digest |
+|---|---|---|---|
+| Direct competitors | 1 | You lost a recent deal to them, prospects name them in active evaluations, or you call them direct | In full, every digest, even when nothing happened |
+| Adjacent competitors | 2 | They cover part of what you do, sell the same thing to a different buyer, or are heading toward your territory | When a dated change clears the eventfulness bar |
+| Partners and influencers | 3 | Not head-to-head, but they shape buyers from outside or compete for the same budget | When a dated change clears the eventfulness bar |
+| Emerging and niche | 4 | Specialists in one dimension, worth watching in case they grow | When a dated change clears the eventfulness bar |
+| Alternatives buyers already use | 5 | The platforms and defaults your buyers run today, that your category sits on or could be absorbed into | Read as market context. The system never scores it as a threat; a score you set is kept |
+
+Setup and the outputs use the group names. Your files show each group as its number and name, so 1 · Direct always means direct. Name at least 8, at least 3 of them direct. Every name beyond 8 is kept. The full rules are in rules/analysis-rules.md §1.
+
+### Questions about your list
+
+#### Is a competitor only a direct rival?
+
+No. Competitor is the umbrella word for every company your buyers weigh against you. Direct means a real threat. Partners, adjacent products and the alternatives buyers already use belong on the list too. Together they give the clearest picture of your market. The five groups are defined in [Your competitors](#your-competitors).
+
+#### Will the system find my competitors for me?
+
+You know who your buyers compare you with. Your lost deals and your sales team are the evidence. So setup asks you for the list. It can propose up to five companies it found while reading what you gave it. It adds none without your yes. Once editions run, a block called New on your radar can show companies the run found while reading. It shows at most three, each tied to your topics, to a place where a competitor could hurt you, or to your buyers and your job. After you pick the three signals, the system asks about each one: direct, to watch, or not a competitor. To watch adds it to the competitors reported when something changes. It never adds a company to your list on its own.
+
+#### I can't name 8 competitors from memory. What do I do?
+
+That's normal: the operators we tested ran out of names too. Ask your sales team who comes up in calls. Open your lost-deal list. Look at the evaluations you won or lost. You can also start below 8. The first edition runs anyway, labelled low quality, and says what to add.
+
+#### Is a longer list better?
+
+More names help, as long as each one is qualified. What matters most is how critical each company is to your business. That is why the groups matter. Your direct competitors are read in full in every digest. Adjacent, partner and emerging competitors are reported only when a dated change clears the eventfulness bar. Restated claims and cosmetic rebrands never clear it. Alternatives buyers already use are read as market context. The monthly review then rereads every competitor, whatever its group. A direct competitor needs a recent lost deal, prospects naming it in active evaluations, or your own call. Name at least 8, at least 3 of them direct.
+
+#### What does "to sort after your first digest" mean?
+
+Setup only asks which of your competitors are direct. Every other name waits under "to sort", except the tools or defaults you name as alternatives buyers already use. After your first edition, the system shows what it found on each one. You then place each name in its group.
+
+#### What is a "place where a competitor could hurt you"?
+
+It is a dimension where a competitor getting better would cost you deals or ground. It completes the sentence "If a competitor got better at ___, we would lose deals." It is not a topic to follow. Topics live in your watch list.
+
+## Reading the outputs
+
+![The competitor pulse of a digest: three competitors, each with its two marks and one line on what it means for us, then the legend](media/groundline-scoring.png)
+
+### How is a signal scored?
+
+Every signal gets two marks. The first says whether it is real yet. 🗣️ Talk means announced or claimed, with nothing verified as shipped. 🔧 Implement means verified as shipped. The second mark says how much it could hurt you: 🔴 High (4 to 5), 🟡 Moderate (3) or ⚪ Low (1 to 2). The full method is in rules/analysis-rules.md §3.
+
+### Does a high score mean big news?
+
+No. A high score means a high potential danger for your company. It does not mean a loud announcement. The score measures how close a signal lands to what you stand on. A loud announcement far from you stays low. A quiet change close to your position climbs.
+
+### Is Talk harmless?
+
+No. Talk means a competitor announced something that is not yet verified as shipped. It can still hurt you. It carries reputational risk, and it shapes what buyers expect before anything exists. A buyer who heard the announcement may already compare you against it. That is why a pure announcement can score High when it strikes a place where a competitor could hurt you.
+
+### What do the source tags mean?
+
+Each source says who is speaking. Self-declared means the company's own words: its site, its press release, its post. Independent, verified means a third party with no reason to favour them. Don't ignore self-declared sources. A signal told only by the company itself still counts. It stays talk until evidence shows it running, such as a help centre article or customer reviews. Details are in rules/analysis-rules.md §2.2.
+
+### Why are there companies on my candidate sheet that I never listed?
+
+Your topics bring in market signals, whoever is behind them. So a company outside your list can show up because of what it did on a topic you follow. Up to three companies the evidence ties to you are also listed under New on your radar. None of them joins your list unless you say so.
+
+### One of my direct competitors changed its business. What happens?
+
+The run notices. After you pick the three signals, it asks you to keep the company direct or to watch it instead. Until you answer, your choice stands. The system never changes a group on its own.
+
+### Does a quiet edition mean a quiet market?
+
+Not necessarily. Before every weekly digest and monthly review, the system checks its own search. It checks that it searched the right places and found enough to choose from. When the search fell short, the candidate sheet says so and names the fix, and a monthly review also notes it in the edition. A quiet market is reported only after that check passes.
+
+## Sharing with your team
+
+### Who acts on the insights?
+
+The system delivers intelligence. It does not manage projects or dispatch tasks, because it does not know who does what in your company. The strongest signals say what they mean for you. The optional What's for us line can name one action with the team it suits, such as sales, product or marketing. That area takes it further. Mapping your objectives and key results (OKRs) to the teams that own them is planned, so a signal can reach the right team more precisely. Assigning work or pinging colleagues is not part of the system yet. If you need it, [open an issue](../../../issues) and tell us.
+
+### Where should I share it?
+
+Sharing is not the same as publishing. The edition is published on your read layer. You then share its link where your team already talks: Slack, Microsoft Teams, Google Chat, an email digest or your intranet. Prefer a shared channel, where the people who care can find it and talk about it. Avoid a channel so busy that a weekly post gets buried. Timing matters as much as the place. Share on a day your teams have room to read. The message drafts are written for Slack, and engagement tracking reads Slack, but you can paste a draft anywhere your team talks. In many product teams, Monday and Friday are heavy with rituals and attention is low. Mid-week often works better. A post shared at the wrong moment gets pushed aside.
+
+### Nobody reacts to the post. Is it working?
+
+Reactions are a weak measure. Readers often act on what they read without a click: in a sales call, a content plan or an answer to a buyer. Silence can mean different things. Each has a fix:
+
+- **Not read.** Check the timing and the channel first.
+- **Read but not acted on.** Say in your post which team each signal concerns.
+- **Not seen as important.** Ask a manager to repost it. Their voice gives it authority.
+- **No one carries it.** Find one or two ambassadors who share it in their own teams.
+
+Ask a few readers what they did with the last edition. Their answers tell you which fix you need.
+
+### How much time does it take each week?
+
+In one company's use, it takes about 20 to 25 minutes. Picking the three signals takes a few minutes. The rest goes to reading the edition closely before sharing it. Keep the cadence steady. Readers build a picture of the market edition after edition, and a regular rhythm is what makes that work.
+
+## Keeping it current
+
+Your intelligence updates itself. Every run writes what it learned into your data folder, dated and sourced, so the next run starts from there.
+
+The method updates when you update the plugin in Claude. How: [Getting updates](setup-guide.md#getting-updates).
+
+## How the system is built
+
+Each layer solves a different failure mode, and each lives in its own files.
+
+| Layer | Without it | Where it lives |
+|---|---|---|
+| Data inputs | Generic market noise | your-workspace/: about-us.md, competitor-list.md, watch-list.md, plus your lost deals |
+| Analysis | The system guesses where to look and invents | rules/analysis-rules.md, templates/evidence-registry.md |
+| Scoring | No way to tell talk from a real threat | rules/analysis-rules.md, the scoring model |
+| Sufficiency | A failed search reads as a quiet market | rules/operating-rules.md, the sufficiency section |
+| Memory | Every week starts blank | Your data folder: competitor profiles and the evidence registry, per docs/data-contract.md |
+| Expression | Accurate but unread | rules/language-guidelines.md, your-workspace/voice.md, templates/ |
+
+About us is ordered from the most load-bearing to the most detailed, the same way the system reads it. It starts with what you are and what you are not, because every score reads against that line. Next come what you promise and where a competitor could hurt you. Together they form the lens. Then the file describes who buys, and the people inside the deal. Then it states where you are going and what you aim for this cycle, so a competitor's bet can be read as heading toward you or away. Then it lists where you lose, from real deals, not assumption, the weaknesses you defend, and your regulation coverage. It ends with the words that carry your position. Fill it in that order: an honest first section with a thin rest is worth more than a full document with a vague category.
+
+about-us.md is read first: it's the lens every competitor signal gets judged through. analysis-rules.md and operating-rules.md are the rulebooks everything else follows, the first for how a signal is judged, the second for how the system runs. language-guidelines.md governs how output gets written once the rules have been applied. The template files are the concrete shapes output takes. skills-index.md ties the whole thing to the five skill files that do the work.
+
+## Known risks
+
+Three failure modes to watch for when you run this, each a case where the output looks better than the evidence behind it.
+
+**Short text loses the rationale.** Compressing a finding to a single line can drop the reasoning behind a score or a recommendation, leaving the verdict without its basis. Keep the "why" visible rather than trimming to the shortest possible line.
+
+**Time estimates are rough.** Any run-time figure in this repo rests on thin measurement, so treat it as an estimate per environment, not a guarantee, until you have timed your own runs.
+
+**Drafts can inflate completion.** A well-formatted draft reads as more finished than it is: the shape can look complete while the data is thin or a step was skipped. Judge completeness by the data and the sufficiency check, not by how polished the draft looks.
+

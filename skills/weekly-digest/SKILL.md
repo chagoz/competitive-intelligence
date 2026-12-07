@@ -133,10 +133,10 @@ The warning is one line with the counts, never a list: the list lives once, in H
 - You are the editor in chief: pick the three signals that matter most to your business, and we write the digest around them together.
 - Then share the edition with your team.
 ```
-- Then a divider (`---`), the title **First edition scan [window start date] to [window end date]**, then one italic line on what the scan does not cover, *Anything published after [window end date] is not in this edition.*, then one italic line, *Here are the insights we caught. Pick the three most interesting for your team: they lead the edition.*, then the legend of the codes the candidates use, in italic, with a Read more link to the README FAQ, built from the System repository address in `configuration.md`, or, while that line is missing or still the example, from the `repository` field of the plugin's `.claude-plugin/plugin.json` (a full address, since the sheet is read outside the repo):
+- Then a divider (`---`), the title **First edition scan [window start date] to [window end date]**, then one italic line on what the scan does not cover, *Anything published after [window end date] is not in this edition.*, then one italic line, *Here are the insights we caught. Pick the three most interesting for your team: they lead the edition.*, then the legend of the codes the candidates use, in italic, with a Read more link to the Reading the outputs section of `docs/using-the-system.md`, built from the System repository address in `configuration.md`, or, while that line is missing or still the example, from the `repository` field of the plugin's `.claude-plugin/plugin.json` (a full address, since the sheet is read outside the repo):
 
 ```
-*🗣️ Talk: announced, not shipped · 🔧 Implement: shipped · 🔴 High · 🟡 Moderate · ⚪ Low threat · Self-declared: the company's own words · Independent, verified: a third party* [Read more]([System repository]#faq)
+*🗣️ Talk: announced, not shipped · 🔧 Implement: shipped · 🔴 High · 🟡 Moderate · ⚪ Low threat · Self-declared: the company's own words · Independent, verified: a third party* [Read more]([System repository]/blob/main/docs/using-the-system.md#reading-the-outputs)
 ```
 
 and the candidates. The check script reads this title in place of the window line.
@@ -219,10 +219,10 @@ A name already shown on the radar of a previous edition carries *(seen N times)*
 ```
 **We're building your memory**
 
-*From today, every edition adds what it finds to your competitor profiles. Nothing for you to do.* [Read more]([System repository]#faq)
+*From today, every edition adds what it finds to your competitor profiles. Nothing for you to do.* [Read more]([System repository]/blob/main/docs/faq.md#is-this-the-same-as-claudes-memory)
 ```
 
-The full write plan (§9) stays out of the operator's sheet: it is kept in the run's record, and shown in full only in a test run with writes blocked, where the plan is what gets compared. The Read more link points to the FAQ in the system's README, built from the System repository address in `configuration.md`, or, while that line is missing or still the example, from the `repository` field of the plugin's `.claude-plugin/plugin.json`, as a full address.
+The full write plan (§9) stays out of the operator's sheet: it is kept in the run's record, and shown in full only in a test run with writes blocked, where the plan is what gets compared. Each Read more link points to a page in the system's `docs/` folder, built from the System repository address in `configuration.md`, or, while that line is missing or still the example, from the `repository` field of the plugin's `.claude-plugin/plugin.json`, as a full address.
 
 **On a first digest, the sheet closes on a next-step block**, after a divider (`---`) that follows How you can improve quality today, titled **What do you want to do next?**, choices in the setup's format: each choice a bulleted line starting "- **A.**", letter in bold, never a line starting with the bare letter, one suggested:
 - Below the setup test: A. Improve quality today, then run a new scan *(suggested)*, which reopens the setup questions on what is missing (`ci-system-setup` Step 1.7, step 5), then runs the digest again · B. Finalize your first edition and share it with your team *(pick the three most important signals above)*.
@@ -500,4 +500,4 @@ Command, parity, after publishing to a read layer: `python3 digest_check.py pari
 
 ---
 
-*v22*
+*v23*

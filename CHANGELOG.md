@@ -6,6 +6,12 @@
 
 ## December 2026
 
+`0.7.3` · 7 December. **The README is a front door now.** It says what the system is, why it matters, what it costs and how to start, with the demo videos from the top. Everything else moved to four pages in `docs/`: the setup guide, which now holds updates; Using the system, which replaces How it works and adds your competitors, reading the outputs and sharing with your team; the FAQ; and a glossary of every word the system uses. The repo map moved to the skills index. The Read more links in setup and on the first-edition sheet point to the new pages.
+
+`0.7.2` · 7 December. **The sample profiles page tells the same story as the videos.** It now lists all nine Groundline competitors, with threat scores and latest signals that match the sample digest. Inkhaus is there, raised to 🔴 High 5 on 30 November.
+
+`0.7.1` · 7 December. **New demo videos, in the new words.** The teaser, the full walkthrough and the setup video now say group and signal, with the new tag colours. A new system video shows the weekly digest, monthly review and mission side by side, then a competitor moving up the profiles list. A new video shows your team reading in the tool it already uses. **The sample digest is dated now.** It is Digest #1 of 30 November 2026, as in the videos.
+
 `0.7.0` · 7 December. **One word for what the system finds: signal.** Setup, the gate sheet, the digest and the docs now say signal. The hub's latest-move fields are now Latest signal on, Latest signal and Latest signal graded. Setup now asks where a competitor could cost you the most deals. **Group replaces tier.** Each competitor sits in a group, shown as a number and a name, from 1 · Direct to 5 · Alternatives. The Notion view By tier is now By group. Group tags are orange for direct competitors and grey for every other group. **Your existing files keep working.** The checks and the skills still read the old names. The data check names each old field or heading, with the fix. **Your next digest offers to rename them for you.** It asks once, after your pick, and shows what would change. On yes, it renames the old fields, values, list headings and views, and sets the new tag colours. On no, nothing changes and it does not ask again.
 
 `0.6.0` · 1 December. **With the What's for us line switched on, no weekly digest goes out without it.** The digest check now fails when the line is missing. It also fails when it runs without your team list. The line must name one of your teams.

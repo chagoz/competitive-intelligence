@@ -89,6 +89,76 @@ anything found at the user path for these five is a snapshot rather than the sou
  
 **Read-layer view counts are manual.** No read layer gives them to a run; Notion does not expose them through its API. The sweep is instructed never to guess them and to flag rows where they are missing.
  
+
+## The repository, folder by folder
+
+| Folder | What it answers | Do you edit it? |
+|---|---|---|
+| `your-workspace/` | Templates for who you are, who you watch, how you sound, where things live | No, setup fills your own copies in your project |
+| `rules/` | How the system judges a signal and how it runs | No, the method |
+| `templates/` | What shape each output takes | Only to change an output's shape or add one |
+| `skills/` | The five Claude Skills that do the work | No |
+| `docs/` | How it works, how to set it up, what each skill and setting does, why it is built this way | No |
+| `scripts/` | The data check every run uses, and checks before you publish a fork | No |
+
+At the root: [`starter-prompt.md`](../starter-prompt.md) to try one research pass with no install, [`CONTRIBUTING.md`](../CONTRIBUTING.md) for the publishing rules, [`CHANGELOG.md`](../CHANGELOG.md), [`LICENSE`](../LICENSE).
+
+### `your-workspace/`
+| File | What it holds |
+|---|---|
+| `about-us.md` | Your category, value drivers (what buyers choose you for), theme watches, ideal customer profiles (ICPs), buyer archetypes (the roles inside a deal), product direction, loss patterns, positioning vocabulary, regulation coverage status, optionally who reads your outputs and what each reader needs, the lens every competitor signal gets judged through |
+| `competitor-list.md` | Your competitor list, in its five groups, plus a corrections log |
+| `watch-list.md` | The topic areas you actively monitor |
+| `voice.md` | How your company sounds, read from your own material: register, words, one sentence close to your words. A layer on top of `language-guidelines.md`, never a replacement; empty means a neutral voice at full quality |
+| `configuration.md` | Workspace-specific values (the data folder and where each object lives, the read layer, Slack channel, CRM lost-deal fields, scheduled tasks), filled in during setup |
+
+These are templates. Setup writes your own copies into the data folder in your Claude project; you never edit the ones in the repository.
+
+### `rules/`
+| File | What it holds |
+|---|---|
+| `analysis-rules.md` | Who counts as a competitor and in which group, how research is done, how signals are scored, and how the market is read as a whole |
+| `operating-rules.md` | The gate, how the five skills work together, lost-deal data, how findings are saved to your profiles, sufficiency |
+| `language-guidelines.md` | Voice, structure, formatting, and the symbols every document uses |
+
+### `templates/`
+| File | What it holds |
+|---|---|
+| `digest-template-structure.md` | The weekly digest page structure |
+| `slack-message-template.md` | How digest and monthly review findings get distributed to Slack |
+| `competitor-profile-template.md` | The structure for a full competitor profile, in a full version and a shorter one |
+| `flash-report-template.md` | Structure for a single-topic special edition |
+| `monthly-review-template.md` | The monthly review: what changed over the month, the market as a whole, and the evidence behind it |
+| `evidence-registry.md` | Method only, what each source type reveals and how often to check it. Addresses live in your Evidence Registry, not this file |
+| `read-layer-adapters.md` | How one output renders on each read layer, formatting only, same content |
+
+### `docs/`
+| File | What it holds |
+|---|---|
+| [`using-the-system.md`](using-the-system.md) | How the week runs, your competitors, reading the outputs, sharing |
+| [`setup-guide.md`](setup-guide.md) | Step-by-step install, first run and updates |
+| [`faq.md`](faq.md) | The questions people ask most, and your data and privacy |
+| [`glossary.md`](glossary.md) | Every word the system uses, in plain words |
+| [`skills-index.md`](skills-index.md) | What each skill does, reads and writes |
+| [`settings.md`](settings.md) | Every operator setting, its default, and the file that owns it |
+| [`data-contract.md`](data-contract.md) | What the system stores, in what shape, and how skills read and write it |
+| [`design-principles.md`](design-principles.md) | Why the system is built this way, and the rules for changing it |
+| [`history.md`](history.md) | The change history of every rule, skill and template file and of the data contract, kept out of the files a run reads |
+
+### `scripts/`
+| File | What it checks |
+|---|---|
+| `check-data.py` | Every store in your data folder has the fields the data contract names. Each run uses it instead of opening every profile and tracker |
+| `check-release.sh` | No term from your private denylist appears in a file in the repo. Run it before you publish |
+| `check-refs.py` | Every section reference resolves in the two rulebooks. For anyone changing the method |
+| `check-templates.py` | No content block is duplicated across templates. For anyone changing the method |
+
+### `skills/`
+
+One folder per skill, each containing a `SKILL.md`, described in [The five skills](#the-five-skills). All five install together as one plugin, which also carries the rules and templates, so every skill reads them from the same version.
+
+The weekly and monthly skills ship a small shape-check script beside their `SKILL.md` (`weekly-digest/digest_check.py`, `monthly-reality-check/monthly_check.py`). Each checks that an output has the required sections and teams before it is posted; it checks shape, not whether the content is right.
+
 ---
  
 *[Your name] x Claude · September 8, 2026*

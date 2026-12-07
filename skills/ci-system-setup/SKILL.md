@@ -48,7 +48,7 @@ The wording, adapted only to fix a fact:
 
 > 👋 Welcome. Our job is to help you run competitive intelligence as a weekly habit, with low effort: the system does the watching, and you stay the editor who decides what matters.
 >
-> **How it works.** Competitive intelligence means knowing what your competitors do, early enough to act. Each week we read your market and bring you a short list of the signals we found. You pick the three that matter most, we write that week's edition around them, and you share it with your team. That pick is your one weekly decision. [Read more]([System repository]/blob/main/docs/how-it-works.md)
+> **How it works.** Competitive intelligence means knowing what your competitors do, early enough to act. Each week we read your market and bring you a short list of the signals we found. You pick the three that matter most, we write that week's edition around them, and you share it with your team. That pick is your one weekly decision. [Read more]([System repository]/blob/main/docs/using-the-system.md)
 >
 > What we can't do is know your company better than you. Setup is the step that makes every later edition sharp, and the fastest way through it is to drop what you already have. By priority:
 >
@@ -425,4 +425,4 @@ A short status table: the data folder and each item, found or created, type, any
 Does not run on a schedule. Does not guess at content to save time. Does not touch existing files or Notion items it was not asked to build. Does not write competitor data, digest content, or any row-level information. That boundary is what keeps this skill safe to re-run.
 ---
 
-*v22*
+*v23*
