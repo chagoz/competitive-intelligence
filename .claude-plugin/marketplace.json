@@ -1,0 +1,14 @@
+{
+  "name": "competitive-intelligence",
+  "owner": {
+    "name": "chagoz"
+  },
+  "description": "A competitive intelligence system: it watches your market on schedule, a human gates what matters, and every department reads the result.",
+  "plugins": [
+    {
+      "name": "competitive-intelligence",
+      "source": "./",
+      "description": "A competitive intelligence system: it watches your market on schedule, a human gates what matters, and every department reads the result."
+    }
+  ]
+}

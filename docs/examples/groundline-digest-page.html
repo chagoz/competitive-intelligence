@@ -1,0 +1,116 @@
+<title>Weekly competitive digest</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{history.scrollRestoration='manual'}catch(e){}</script>
+<style>
+/* VOICE: a plain register, the same family as the profiles page.
+   IDEA: a binder: contents page first, one sheet per edition.
+   PICTURE: the list of editions, newest first.
+   COLOUR and TYPE: cobalt strip, white page; system fonts, no external fetch; colour only in callouts.
+   LAYOUT: strip, then one 760px column. One view per edition, routed by the link's #. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#111522,#e8ebf5);--muted:light-dark(#5b6275,#9aa2b8);--rule:light-dark(#d9dff0,#262e48);--cobalt:#1240e0;--link:light-dark(#1240e0,#8fa8ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+html,body{overscroll-behavior:none}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.strip{background:var(--cobalt);color:#fff;padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.strip p{margin:0;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px max(4vw,16px) 64px}
+h1{font:600 clamp(26px,4vw,40px)/1.1 "Space Grotesk",system-ui,sans-serif;margin:8px 0 8px;text-wrap:balance}
+h2{font:600 21px/1.25 "Space Grotesk",system-ui,sans-serif;margin:34px 0 10px}
+h3{font-size:17px;margin:22px 0 6px}
+a{color:var(--link);text-underline-offset:3px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+hr{border:0;border-top:1px solid var(--rule);margin:28px 0}
+ul.editions{list-style:none;padding:0;margin:20px 0}
+ul.editions li{border-top:1px solid var(--rule);padding:14px 0}
+ul.editions li:last-child{border-bottom:1px solid var(--rule)}
+ul.items{padding-left:20px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 16px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;color:var(--muted)}
+aside.callout{border-radius:6px;padding:12px 14px;margin:14px 0}
+aside.impact{background:light-dark(#e7f1fb,#1b2c40)}
+aside.open{background:light-dark(#fbebeb,#3a1d1d)}
+aside.closed,aside.correction{background:light-dark(#f0efec,#262626)}
+aside.win{background:light-dark(#e5f4e4,#1d3320)}
+aside.caution{background:light-dark(#f9eeda,#3a3018)}
+aside p{margin:0}
+.okr{color:var(--link)}
+mark{background:light-dark(#fbf0cf,#4a3d12);color:inherit}
+blockquote{margin:12px 0;padding:2px 0 2px 14px;border-left:3px solid var(--rule)}
+details{margin:10px 0}summary{cursor:pointer;font-weight:600}
+.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:16px 0 4px}
+.tools button{font:500 15px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--rule);background:transparent;color:var(--ink);cursor:pointer}
+.tools button:focus-visible,a:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px}
+.tools [role=status]{color:var(--muted);font-size:14px}
+@media(max-width:600px){table{font-size:13px}.scroll{overflow-x:auto}}
+</style>
+<section class="view" id="v-hub" hidden><header class="strip"><h1>Weekly competitive digest</h1><p>Every edition, newest first. Open one to read it.</p></header>
+<main>
+<ul class="editions" id="list"></ul>
+<p class="muted" id="stamp"><em>Last edition added on 2026-10-06 by a run with the operator.</em></p>
+</main></section>
+<div id="editions">
+<section class="view edition" id="v-week-2026-10-05" data-date="2026-10-05" data-label="Competitive Intelligence Digest #14, 6 October 2026" data-by="a run with the operator" hidden><main>
+<p><a href="#">← All editions</a></p>
+<h1>Competitive Intelligence Digest #14, 6 October 2026</h1>
+<div class="tools"><button data-copy="week-2026-10-05">Copy link</button><span role="status"></span></div>
+<p class="muted"><em>🌿 A loud week on ECGT, the EU directive on Empowering Consumers for the Green Transition. Covering 28 September to 4 October 2026. Anything from 5 October to publication is not covered yet.</em></p>
+<p class="muted"><em>Legend: 🗣️ Talk (announced, not shipped) · 🔧 Implement (verified, shipped) · 🔴 High 4-5 · 🟡 Moderate 3 · ⚪ Low 1-2.</em></p>
+<hr>
+<h2>🎯 Three things to remember</h2>
+<p class="muted"><em>All three picks circle the regulation, from three directions.</em></p>
+<p><strong>1. Inkhaus put claim checking inside the editor.</strong><br>"Claim Check" is an AI assistant that flags environmental claims while designers type. It launches early 2027. It places claim checking at the point of creation, not after review. 🗣️ Talk · 🔴 High 5/5.<br>[Self-declared], Inkhaus press release, 29 September 2026.</p>
+<aside class="callout impact"><p><strong>So what for us.</strong> A competitor now places claim checking where the claim is written. That is a design position, not just a feature. Our line on where claim checking belongs has to be sharp.<br><span class="okr">OKR: own the claim-checking category</span></p></aside>
+<p><strong>2. 🔥 Claimwise shipped 12 national ECGT transpositions.</strong><br>Release notes list 12 national transpositions live in product. Two G2 reviews confirm customers use them. National coverage is becoming the battleground. 🔧 Implement · 🔴 High 5/5.<br>[Self-declared], Claimwise release notes, 30 September 2026. [Independent, verified], two G2 reviews, 1 and 2 October 2026.</p>
+<aside class="callout impact"><p><strong>So what for us.</strong> Multi-market ECGT coverage is now shipped, not promised. A buyer will ask where we stand on national transpositions this quarter.<br><span class="okr">OKR: win multi-market deals</span></p></aside>
+<p><strong>3. Brandsure keeps promising an ECGT module, still with no date.</strong><br>A webinar repeated the promise and opened a beta waitlist. No ship date was given. 🗣️ Talk · 🔴 High 5/5.<br>[Self-declared], Brandsure webinar, 1 October 2026.</p>
+<aside class="callout impact"><p><strong>So what for us.</strong> Three competitors now converge on ECGT from three angles. Our own ECGT position should be stated clearly, not implied.<br><span class="okr">OKR: own the claim-checking category</span></p></aside>
+<hr>
+<h2>🤖 This week in AI</h2>
+<p><strong>Inkhaus announced Claim Check on 29 September.</strong> The AI assistant flags environmental claims as designers write. It launches early 2027. Source: the company's press release, self-declared. It was the only AI launch this window.</p>
+<hr>
+<h2>📊 Regulation watch</h2>
+<p><strong>ECGT drove the whole week.</strong> The directive has applied since 27 September. Within days, Claimwise shipped national transpositions, Brandsure promised a module and Inkhaus announced checks at authoring time. No other regulation changed on paper this window.</p>
+<hr>
+<h2>🔍 Follow-up tracker</h2>
+<table><thead><tr><th>Company</th><th>What we were watching</th><th>Status this week</th></tr></thead><tbody><tr><td>Brandsure</td><td>The ECGT module promised in August</td><td>Still open: a beta waitlist opened, no ship date, still 🗣️ Talk</td></tr></tbody></table>
+<hr>
+<h2>💥 Competitor pulse</h2>
+<h3>Sorrel</h3>
+<p>Sorrel was active in this window. It mainly talked about entering the German market.<br>🗣️ Talk · 🟡 Moderate 3/5</p>
+<ul class="items"><li>It posted a Head of Legal Content role in Germany, with no product yet. [Self-declared], Sorrel careers page, 30 September 2026.</li></ul>
+<h3>LabelTrust</h3>
+<p>LabelTrust was active in this window. It mainly talked about its registry.<br>🔧 Implement · ⚪ Low 2/5</p>
+<ul class="items"><li>It opened its registry API to retailers, far from what we sell. [Self-declared], LabelTrust developer docs, 2 October 2026.</li></ul>
+<h3>Cyclometric</h3>
+<p>Cyclometric was active in this window. It mainly talked about packaging claims.</p>
+<ul class="items"><li>Corporate event, not scored: on 1 October it announced a partnership with a European retail group to print claim wording from LCA results on packaging. [Self-declared], Cyclometric press release, 1 October 2026.</li></ul>
+<hr>
+<h2>💪 Opportunities</h2>
+<p><strong>1. Own the argument on where claim checking lives.</strong> Inkhaus puts it in the editor, while reviewers check after the fact. There is a clear position to take on authoring time versus review time.</p>
+<p><strong>2. Get ahead on national ECGT coverage.</strong> Claimwise made multi-market coverage a shipped claim. A clear statement of our national coverage is worth having before a buyer asks.</p>
+<hr>
+<h2>🔍 Next week watch list</h2>
+<p><strong>Brandsure:</strong> whether the ECGT module beta gets a date.<br><strong>Sorrel:</strong> whether the German hire turns into a product or a market entry.<br><strong>Inkhaus:</strong> any detail on the early 2027 launch.</p>
+<hr>
+<p>🌟 What's for us: Prepare a clear answer on national ECGT coverage (Sales), because Claimwise shipped 12 national transpositions this week.</p>
+<p class="muted"><em>ECGT is now where competitors compete, not a compliance footnote.</em></p><p class="muted"><em>Next week will show whether Brandsure turns its promise into a date.</em></p>
+<p class="muted"><em>Groundline x Claude · Digest #14 · 6 October 2026</em></p>
+</main></section>
+</div>
+<script>{
+const PAGE='[page address]';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const eds=[...document.querySelectorAll('section.edition')].sort((a,b)=>b.dataset.date.localeCompare(a.dataset.date));
+document.getElementById('list').innerHTML=eds.map(s=>`<li><a href="#${esc(s.id.slice(2))}">${esc(s.dataset.label)}</a> <span class="muted">· published by ${esc(s.dataset.by)}</span></li>`).join('');
+function route(){let h=location.hash.slice(1);try{h=decodeURIComponent(h)}catch(e){}const v=h&&document.getElementById('v-'+h);
+ for(const s of document.querySelectorAll('.view'))s.hidden=true;
+ (v&&v.classList.contains('edition')?v:document.getElementById('v-hub')).hidden=false;
+ const se=document.scrollingElement;if(se)se.scrollTop=0}
+async function copy(t,st){try{await navigator.clipboard.writeText(t);st.textContent='Copied'}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();try{document.execCommand('copy');st.textContent='Copied'}catch(_){st.textContent='Copy blocked. Select the link by hand: '+t}a.remove()}setTimeout(()=>st.textContent='',4000)}
+for(const b of document.querySelectorAll('[data-copy]'))b.addEventListener('click',()=>copy(PAGE+'#'+b.dataset.copy,b.nextElementSibling));
+document.addEventListener('click',async e=>{const a=e.target.closest('a[target=_blank]');if(!a)return;e.preventDefault();let w=null;try{w=window.open(a.href,'_blank')}catch(_){}if(w){try{w.opener=null}catch(_){}return}const v=a.closest('main');const st=v&&v.querySelector('.tools [role=status]');if(st)await copy(a.href,st)});
+addEventListener('hashchange',route);route();
+}</script>

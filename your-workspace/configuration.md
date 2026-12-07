@@ -1,0 +1,164 @@
+# Configuration
+
+*Workspace-specific values every skill reads before running. Confirmed once, then read, never re-searched. No page IDs recorded here on purpose, only folder paths and titles, so the system stays portable across computers and tools.*
+
+*This file lives in your data folder. A skill changes it only after you confirm the change in chat, and shows you the changed lines. A skill that searches for a title here and finds no exact match stops and names the field to set and the value it searched for, rather than running thin on a missing resource. That's deliberate: a configuration change is always visible to a person, never silent.*
+
+---
+
+## Setup Progress
+
+| Step | Status | Notes |
+|---|---|---|
+| 1. Read existing files | Not started | |
+| 2. Create the data folder and the read layer | Not started | |
+| 3. Content (About Us, Competitor List, Watch List) | Not started | |
+| 4. First competitor evidence batch | Not started | |
+| 5. Suggest cadence, walk through scheduling | Not started | |
+
+---
+
+## System
+
+**System repository (full address):** *e.g., https://github.com/your-org/competitive-intelligence*
+*Where the method lives. Every Read more link in a setup message or a digest sheet is built from this address, so links work outside the repo. Setup fills it with the public repository address from the plugin's manifest; change it to your fork's address if you want links to your own copy.*
+
+---
+
+## Data
+
+*Where the system keeps its data, the source of truth. Every object below has a backend and a location, and a skill finds each one through this table, never by memory. Only the operator and the system use this folder. Readers never do: they read the read layer declared further down. Handing the system over to someone else is handing over this folder.*
+
+**Data folder:** `competitive-intelligence/` in your Claude project
+**Status:** unconfirmed
+*A folder of plain files (markdown and CSV) inside your Claude project, created by setup. The skills find it by this name. Every file is plain text you can export and take anywhere, so the data stays yours whatever tool reads it. Scheduled runs reach it with your computer off.*
+
+| Object | Kind | Key | Backend | Location |
+|---|---|---|---|---|
+| About Us | Document | name | files | `about-us.md` |
+| Competitor List | Document | name | files | `competitor-list.md` |
+| Watch List | Document | name | files | `watch-list.md` |
+| Language Guidelines | Document | name | plugin | `rules/language-guidelines.md` |
+| Voice | Document | name | files | `voice.md` |
+| Competitor Profiles | Collection | competitor identifier | files | `profiles/`, one markdown file per competitor |
+| Evidence Registry | Collection | company + source | files | `evidence-registry.csv` |
+| Competitor Employee List | Collection | company + person | files | `employee-list.csv` |
+| Weekly digest | Document, dated | edition date | files | `outputs/weekly/` |
+| Flash report | Document, dated | edition date | files | `outputs/flash/` |
+| Monthly review | Document, dated | month | files | `outputs/monthly/` |
+| Mission report | Document, dated | mission name + date | files | `outputs/missions/` |
+| Slack post | Document, dated | edition date | files | `outputs/slack/` |
+| Digest Impact Tracker | Collection | edition | files | `digest-impact.csv` |
+| Digest Actions | Collection | edition + action | files | `digest-actions.csv` |
+| Read layer addresses | Collection | output + edition + read layer | files | `read-layer-addresses.csv` |
+
+*Backend is `files`, `notion` or `plugin`, set per row. With `files`, the location is a path inside the data folder. With `plugin`, it is a method file shipped in the plugin, read-only. With `notion`, the location is the exact title named in the Notion section below, and the skills search it by that title. Both backends can be mixed, so moving from one to the other is never forced in one go.*
+
+*The data contract defines every object, its fields, and the four operations (find, read, append or write, update). See `docs/data-contract.md`.*
+
+**Read layer (one or more):** *e.g., claude doc*
+*Where every reader other than the operator reads the outputs: a rendered version published from the data. One of `claude doc`, `claude artifact`, `notion`, `file`, or several separated by commas. Left empty until the operator first chooses to share an edition: until then editions stay in the data folder and are shown to the operator in the conversation. It is chosen once, when the operator first shares, in one message at the first share (`operating-rules.md` §11, Choosing a read layer) (`operating-rules.md` §11). Changing it later is one edit here, but past editions stay where they were published, so the history splits across places: it is a choice the system relies on staying stable. A single edition can always be produced in another format on request without changing this line. Reactions, comments and view counts exist only where people read: the read layer captures what it can, and the Digest Impact Tracker logs it.*
+
+**Where readers get pinged:** *e.g., slack*
+*One of: `slack`, `email`, `none`. The ping always links the read layer, never the data folder.*
+
+**Shared folder (file read layer only):** *e.g., /Users/you/Dropbox/Team/Competitive intelligence*
+*The folder your team already opens, where each edition is exported as a file. Never the data folder itself.*
+
+---
+
+## Notion
+
+*Fill this section when Notion is a read layer, or the backend for any object above. Fill each title below with the exact name of the page or database you created in Phase 2. The skills find each one by searching this title, so it must match what is in Notion, character for character. An example value follows each field.*
+
+**Competitive Intelligence home page (title to search):** *e.g., Competitive Intelligence*
+**Type:** Markdown page
+**Status:** unconfirmed
+
+**Competitor Profiles database (title to search):** *e.g., Competitor Profiles*
+**Type:** Database
+**Status:** unconfirmed
+
+**Competitor Employee List database (title to search):** *e.g., Competitor Employee List*
+**Type:** Database
+**Status:** unconfirmed
+
+**Digest Impact Tracker database (title to search):** *e.g., Digest Impact Tracker*
+**Type:** Database
+**Status:** unconfirmed
+*If you want to track what a digest caused, not just whether it was read, you'll also want a Digest Actions database, a relation between the two. See the setup skill for the full shape of both, it's worth building even though it's more schema than the minimum.*
+
+**Digest Actions database (title to search, optional but recommended):** *e.g., Digest Actions*
+**Type:** Database
+**Status:** unconfirmed
+
+**Evidence Registry database (title to search):** *e.g., Evidence Registry*
+**Type:** Database
+**Status:** unconfirmed
+*Live-maintained by the skills, not a static file. `templates/evidence-registry.md` defines the source types, this database holds the actual addresses.*
+
+**Monthly review:** one page per month, titled `Monthly Competitor Review, [month] [year]`
+
+---
+
+## Slack
+
+**Default channel for digest posts:**
+**Status:** not configured
+*Channel choice can be editorial and vary by edition if you want that flexibility, in which case track which channel each post actually went to rather than assuming the default every time.*
+
+---
+
+## Your CRM (lost-deal data)
+
+**Status:** not configured
+
+**Lost-deal reason field (structured):**
+**Lost-deal reason field (free text):**
+**Activity objects to query:**
+**Activity type values that count:**
+
+*If activity-type data is inconsistently entered in your CRM, expect a large "unassigned" bucket. Report it as a floor, not a count, and decide whether the section is worth including until data discipline improves, rather than presenting an unreliable number as precise.*
+
+*If not configured, or if a field mismatch is found, the reality check skill runs without the lost-deal pull and says so explicitly, rather than failing the whole run.*
+
+---
+
+## External sources
+
+*Anything your category needs watched that isn't a competitor-by-competitor scan, a regulatory tracker, an industry index, a standards body's own feed. One saved search or feed per tracked item beats relying on a person to notice manually.*
+
+---
+
+## Settings
+
+*Method knobs with sensible defaults. Change a value here, never in a skill. The eventfulness bar is defined in `analysis-rules.md` §1.*
+
+**Eventfulness bar (groups 2 to 4 inclusion):** material
+*What pulls a non-direct competitor into an output, and what counts as a reportable movement for one. One of:*
+- *any: any dated, observable change. Highest volume, most noise.*
+- *material (default): a dated, sourced corporate event per §2.5 (funding, acquisition, partnership, integration, senior hire, ownership change, a substantive positioning change), a shipped or announced product feature, a pricing or packaging change, a named customer win or loss, or a regulatory action.*
+- *threat: a strict subset of material that targets our buyers or raises the competitor's standing profile threat score to High (4 or 5); a single high run score does not by itself qualify. Lowest volume.*
+*A claim with no observable change behind it never qualifies, at any setting. Group 1 is never gated, always included. The bar gates competitor-attributed sections (Competitor pulse, Three things, profile changelog); the topic passes (This week in AI, Regulation watch) and the Follow-up tracker are not gated by it.*
+
+**What's for us line:** off
+*One optional action per edition, with the team it suits, in the shape the Slack template sets. Set to on to add it to the weekly digest. It takes its team from a team list in `about-us.md`, which the template does not hold yet, so add one before turning it on; the human confirms the action at the gate.*
+
+---
+
+## Scheduled tasks
+
+| Task | Cadence | Notes |
+|---|---|---|
+| | | |
+
+*If you split a cadence skill into a research pass and a separate write pass in the same conversation thread (recommended once you're running this regularly, since a writing rule read hours before it's applied tends to get dropped), record both halves here, not just one, and note which day each runs.*
+
+*Create each scheduled task inside your Claude project (Scheduled, then Add), so it reaches the data folder. It runs in the cloud, with your computer off, and the plugin's skills are available to it.*
+
+*Cron schedules are typically evaluated in UTC. If your local timezone observes daylight saving, note here when the actual local time will shift, so a "same time every week" assumption doesn't quietly become an hour off.*
+
+---
+
+*Confirmed by: [pending first run]*
+*Last confirmed: [pending]*
