@@ -45,7 +45,7 @@ Search for news, track dates, keep competitor files up to date, or remember what
 
 ### What lands every week
 
-A short message for your chat tool, then the full digest one click away. How the digest is built: [What lands every week](../README.md#what-lands-every-week) in the README. The optional What's for us line can add one action and the team it suits to the strongest signals. It is off by default in configuration.md, and it needs a team list that About us does not hold yet.
+A short message for your chat tool, then the full digest one click away. The system drafts it in three angles: what happened, the trend, and what buyers will hear. Its bullets talk about the market only. One line after them can link the week to your company: a question to your channel by default, or the teams it touches, or one action. You pick this intent under your first short message, and can change it for any edition. How the digest is built: [What lands every week](../README.md#what-lands-every-week) in the README. The optional What's for us line can add one action and the team it suits to the strongest signals. It is off by default in configuration.md, and it needs a team list that About us does not hold yet.
 
 ## Your competitors
 
@@ -69,7 +69,7 @@ No. Competitor is the umbrella word for every company your buyers weigh against 
 
 #### Will the system find my competitors for me?
 
-You know who your buyers compare you with. Your lost deals and your sales team are the evidence. So setup asks you for the list. It can propose up to five companies it found while reading what you gave it. It adds none without your yes. Once editions run, a block called New on your radar can show companies the run found while reading. It shows at most three, each tied to your topics, to a place where a competitor could hurt you, or to your buyers and your job. After you pick the three signals, the system asks about each one: direct, to watch, or not a competitor. To watch adds it to the competitors reported when something changes. It never adds a company to your list on its own.
+You know who your buyers compare you with. Your lost deals and your sales team are the evidence. So setup asks you for the list. It can propose up to five companies it found while reading what you gave it. It adds none without your yes. Once editions run, a block called New on your radar can show companies the run found while reading. It shows at most three, each tied to your topics, to a place where a competitor could hurt you, or to your buyers and your job. After you pick the three signals, the system asks about each one once. You place it in one of the five groups, say you are not sure, or say it is not a competitor. When you pick a group, your list changes straight away. You see the lines that changed. Not sure adds nothing. The company can show on the radar again. Not a competitor adds nothing either. The system never adds a company to your list on its own.
 
 #### I can't name 8 competitors from memory. What do I do?
 
@@ -86,6 +86,35 @@ Setup only asks which of your competitors are direct. Every other name waits und
 #### What is a "place where a competitor could hurt you"?
 
 It is a dimension where a competitor getting better would cost you deals or ground. It completes the sentence "If a competitor got better at ___, we would lose deals." It is not a topic to follow. Topics live in your watch list.
+
+## Your topics
+
+### What makes a good topic?
+
+A good topic has five parts. Setup proposes them, and you confirm.
+
+| Part | The test |
+|---|---|
+| Why we watch it | Name the team that would act if it moved |
+| What we look for | Two people would agree whether an item counts |
+| Where it moves | At least one named place, such as a regulator's page or a changelog, that the run can open |
+| How often it moves | Weekly, monthly or quarterly: you would be surprised by a longer silence |
+| What we leave out | You can name one claim everyone makes that would not count |
+
+A topic missing a part still runs. Your digest names the missing part, with the fix.
+
+### When does a topic come back to me?
+
+Each weekly digest logs what each topic found. A topic comes back to you, after your pick, for one of four reasons:
+
+| What the log shows | What it means | What you can do |
+|---|---|---|
+| Search found nothing in two digests in a row | The topic has no working source | Add a source |
+| Over at least 4 digests, items found in half of them or more, all under what we leave out | The topic is too broad | Narrow it |
+| No signal for twice how often it moves, at least 4 digests | The topic is quieter than you expected | Refine it or retire it |
+| Signals in the last 8 digests you picked from, none picked | The topic does not matter enough | Replace it |
+
+You can always keep a topic as it is. Nothing in your watch list changes without your yes.
 
 ## Reading the outputs
 
@@ -113,7 +142,7 @@ Your topics bring in market signals, whoever is behind them. So a company outsid
 
 ### One of my direct competitors changed its business. What happens?
 
-The run notices. After you pick the three signals, it asks you to keep the company direct or to watch it instead. Until you answer, your choice stands. The system never changes a group on its own.
+The run notices. After you pick the three signals, it asks you to keep the company direct or to move it to another group. Until you answer, your choice stands. The system never changes a group on its own.
 
 ### Does a quiet edition mean a quiet market?
 

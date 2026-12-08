@@ -10,7 +10,9 @@ Status: "locked" = decided, "open" = still being settled.
 | Recency window | 12 months | analysis-rules §2.1 | locked |
 | Watch-list item window | first run uses the recency window; after, the run's cadence; an inline prompt window overrides | analysis-rules §2.1 | locked |
 | Bets reading scope | Group 1, extendable to all groups | analysis-rules §2.8 | locked |
-| "What's for us" line | off | configuration.md Settings, shape in the slack template | locked |
+| "What's for us" line | off | configuration.md Settings, shape in the slack template; the short message's action intent needs it on | locked |
+| Short message intent | question, asked under the first short message | configuration.md Settings, shapes in the slack template | locked |
+| Monthly review window | calendar: the previous calendar month. Rolling: the 30 days that end the day before the research pass | configuration.md Settings, used by operating-rules §8 | locked |
 | Lost-deal pull | on when a source is configured | operating-rules §8 + configuration.md | open (source types) |
 | Qualifying-loss category match | fixed exact-match | analysis-rules §1 | open |
 | Role word | "operator" (convention, not per-operator) | all skills | locked |

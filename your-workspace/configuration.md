@@ -51,16 +51,17 @@
 | Digest Impact Tracker | Collection | edition | files | `digest-impact.csv` |
 | Digest Actions | Collection | edition + action | files | `digest-actions.csv` |
 | Read layer addresses | Collection | output + edition + read layer | files | `read-layer-addresses.csv` |
+| Topic log | Collection | run date + topic | files | `topic-log.csv` |
 
 *Backend is `files`, `notion` or `plugin`, set per row. With `files`, the location is a path inside the data folder. With `plugin`, it is a method file shipped in the plugin, read-only. With `notion`, the location is the exact title named in the Notion section below, and the skills search it by that title. Both backends can be mixed, so moving from one to the other is never forced in one go.*
 
 *The data contract defines every object, its fields, and the four operations (find, read, append or write, update). See `docs/data-contract.md`.*
 
 **Read layer (one or more):** *e.g., claude doc*
-*Where every reader other than the operator reads the outputs: a rendered version published from the data. One of `claude doc`, `claude artifact`, `notion`, `file`, or several separated by commas. Left empty until the operator first chooses to share an edition: until then editions stay in the data folder and are shown to the operator in the conversation. It is chosen once, when the operator first shares, in one message at the first share (`operating-rules.md` §11, Choosing a read layer) (`operating-rules.md` §11). Changing it later is one edit here, but past editions stay where they were published, so the history splits across places: it is a choice the system relies on staying stable. A single edition can always be produced in another format on request without changing this line. Reactions, comments and view counts exist only where people read: the read layer captures what it can, and the Digest Impact Tracker logs it.*
+*Where every reader other than the operator reads the outputs: a rendered version published from the data. One of `claude doc`, `claude artifact`, `notion`, `file`, or several separated by commas. Left empty until the operator first chooses to share an edition: until then editions stay in the data folder and are shown to the operator in the conversation. It is chosen once, when the operator first shares, in one message at the first share (`operating-rules.md` §11, Choosing a read layer). Changing it later is asked in chat (`operating-rules.md` §11, Changing where editions live), but past editions stay where they were published, so the history splits across places: it is a choice the system relies on staying stable. A single edition can always be produced in another format on request without changing this line. Reactions, comments and view counts exist only where people read: the read layer captures what it can, and the Digest Impact Tracker logs it.*
 
 **Where readers get pinged:** *e.g., slack*
-*One of: `slack`, `email`, `none`. The ping always links the read layer, never the data folder.*
+*One of: `slack`, `teams`, `other`, `none`. Asked right after the read layer, at the first share. The short message posted there always links the read layer, never the data folder.*
 
 **Shared folder (file read layer only):** *e.g., /Users/you/Dropbox/Team/Competitive intelligence*
 *The folder your team already opens, where each edition is exported as a file. Never the data folder itself.*
@@ -143,6 +144,20 @@
 
 **What's for us line:** off
 *One optional action per edition, with the team it suits, in the shape the Slack template sets. Set to on to add it to the weekly digest. It takes its team from a team list in `about-us.md`, which the template does not hold yet, so add one before turning it on; the human confirms the action at the gate.*
+
+**Short message intent:** question, not yet chosen
+*The one 💬 line after the three bullets of the short message, which links the market to your company. The same intent applies to all three options. One of:*
+- *none: no line. The message stays on the market.*
+- *who it touches: names the teams the week reaches, with no instruction. Needs a team list in About us.*
+- *question (default): asks your channel what they see, to start a conversation. Needs nothing from About us.*
+- *action: one action for one team, the edition's What's for us action. Needs the What's for us line switched on.*
+*"not yet chosen" means the system asks under your next short message, with this edition's line in each intent it can write. It asks at most twice, then removes "not yet chosen" and keeps the value. Every later message names the intent it used and offers the others for that edition only. When the intent cannot be written, because About us or the What's for us setting lacks what it needs, the line is left out and the run says why. Shape and examples: `slack-message-template.md`.*
+
+**Monthly review window:** calendar
+*Which period the monthly review covers. One of:*
+- *calendar (default): the previous calendar month, from its first day to its last.*
+- *rolling: the 30 days that end the day before the research pass.*
+*Every monthly review states its window, with both dates, in its opening context.*
 
 ---
 

@@ -31,12 +31,18 @@ DEFAULT_LOCATIONS = {
     "Digest Impact Tracker": "digest-impact.csv",
     "Digest Actions": "digest-actions.csv",
     "Read layer addresses": "read-layer-addresses.csv",
+    "Topic log": "topic-log.csv",
     "Weekly digest": "outputs/weekly/",
     "Flash report": "outputs/flash/",
     "Monthly review": "outputs/monthly/",
     "Mission report": "outputs/missions/",
     "Slack post": "outputs/slack/",
 }
+
+
+# Collections the weekly digest creates on its first write when they are missing:
+# a folder set up before they existed is not misshaped for lacking them.
+CREATED_BY_RUN = {"Topic log"}
 
 
 def cannot_run(message):
@@ -233,6 +239,9 @@ def main():
         path = os.path.join(data, location)
         is_folder = location.endswith("/")
         if not (os.path.isdir(path) if is_folder else os.path.isfile(path)):
+            if name in CREATED_BY_RUN:
+                print(f"NOT YET   {name}: {location} not found. The next weekly digest creates it.")
+                continue
             print(f"MISSING   {name}: {location} not found")
             problems += 1
         elif name == "Competitor Profiles":

@@ -1,6 +1,6 @@
 ---
 name: weekly-digest
-description: "Runs the company's weekly competitive intelligence digest across two runs in one conversation: a research and scoring pass that stops at the operator's gate, and a later write pass that produces the digest, written to its configured location and read layer, and 3 Slack post options, then logs analytics after posting. Also decides when findings warrant a Flash Report instead. Trigger phrases: 'run competitive digest', 'run this week's digest', 'weekly digest for [week]'. The research pass runs as a scheduled task on the cadence recorded in configuration.md, and ad hoc when triggered."
+description: "Runs the company's weekly competitive intelligence digest across two runs in one conversation: a research and scoring pass that stops at the operator's gate, and a later write pass that produces the digest, written to its configured location and read layer, and 3 post options for the tool where readers get pinged, then logs analytics after posting. Also decides when findings warrant a Flash Report instead. Trigger phrases: 'run competitive digest', 'run this week's digest', 'weekly digest for [week]'. The research pass runs as a scheduled task on the cadence recorded in configuration.md, and ad hoc when triggered."
 ---
 
 # Weekly Competitive Digest
@@ -55,13 +55,25 @@ If the run covers more than one window's worth of time, say so in that same line
 2. Read the most recent monthly review, from its location in the Data table, for the current truth baseline. Do not scan competitors cold if a recent reality check exists.
 3. Read the previous digest's "Next week watch list" as follow-up entry points.
 4. Read the radar names recorded in previous runs' records, to count how often each was seen.
-5. Read whether a previous run's record holds an answer to the offer to rename old names (`operating-rules.md` §9, Old names after an update). A recorded answer means the offer is not shown again.
+5. Read the topic log's rows for each watch-list topic from earlier run dates, never a row dated today, after the row that holds the last operator choice on that topic, and each topic's pace in `watch-list.md` (Step 3, Topic log).
+6. Read whether a previous run's record holds an answer to the offer to rename old names (`operating-rules.md` §9, Old names after an update). A recorded answer means the offer is not shown again.
 
 ### Step 3, topic pass. Before any company scan.
 
 Run the numbered questions in `watch-list.md`, "How to use this in the weekly digest", topic by topic. Record each finding with its event date before opening a single competitor page. Never send company searches in the same batch as, or ahead of, the topic searches.
 
 **Do not restate how many there are.** `watch-list.md` owns the topic list and its length changes; the cap is five with a seat deliberately open. A count written here is a second copy of something another file owns, and it goes stale silently.
+
+**Topic log.** After the recency gate (Step 5), write one topic log line per topic through the write plan: the run date, the topic, Results (how many search results were about the topic, of any date), Found (how many findings on it passed the recency gate), Signals (how many of those also passed the topic's noise floor), where each signal came from (the Evidence Registry source, or the page address), and Cause when this run flags the topic. Picked, the number of this topic's signals the operator picked, is written after the pick (Step 10). When a row with the same run date and topic already exists, such as after a rescan the same day, the line updates it. When that row already holds an Operator choice, the rescan keeps its Cause and its choice, and does not ask again. When `topic-log.csv` is missing, the plan creates it with the header row from `docs/data-contract.md`. Every weekly run writes it, whichever format Step 8 picks, a Flash Report included. The rows count weekly runs, not calendar weeks.
+
+**When a topic is flagged.** Count only the runs after the row that holds the topic's last operator choice, this run included. Check the causes in this order and flag the first that holds; a topic flags at most one cause per run:
+
+1. **No source.** Results is 0 in this run and the run before it.
+2. **Too broad.** Signals is 0 over the quiet window below, while Found is above 0 in at least half of those runs: everything found sat under the noise floor.
+3. **Quieter than its pace.** Signals is 0 over the quiet window: twice the topic's pace, and never fewer than 4 runs. Weekly pace: 4 runs. Monthly: 8 runs. Quarterly: 26 runs. A topic with no pace is read as monthly.
+4. **Never picked.** Over the last 8 runs before this one that have a pick, the total of Signals is above 0, and Picked is 0 on every one of them. This run does not count, because its Picked is written after the pick. A run with Picked empty, where no pick was made, is skipped.
+
+A topic with fewer runs than a cause needs is never flagged for it. A topic that moves at its pace and gets picked is never flagged.
 
 **This runs first, deliberately.** A company-by-company scan sets the week's agenda by whoever happened to publish. The topic pass asks what moved on the things we care about, which is the question the digest exists to answer.
 
@@ -188,10 +200,20 @@ No preamble, no methodology, no narrative, no partial page, beyond the first-dig
 | ➕ Your coverage of [rule] | You tell us after your pick: covered, partial or not. |
 | ➕ Deals you lost | You add a closed-lost export from your CRM, the last 12 months. |
 | ➕ Who buys from you | You share who signs and who blocks: one line or a sales deck. |
+| ➕ Where [topic] moves, how often | You add one source and a pace (weekly, monthly or quarterly) to the topic in your watch list. |
 
-**Which rows show.** A ❗ row for each setup condition not met (`operating-rules.md` §10.1), the empty Evidence Registry excepted on a first digest. A ➕ row only when that gap weakened a finding in this edition, so the operator is never asked for more than sufficiency needs: coverage of a rule when a regulation signal was scored without it; deals you lost when a signal could not be ranked against real deals; who buys from you when a signal shows a buyer's blocker removed the system could not name. Tone and product direction never block a result and never show here; they stay in setup's recap. Each "What you do" cell starts with "You" and a verb, then the fastest way to get it. When every condition passes and no gap weakened a finding, the block is one line: "Quality: every check passed."
+**Which rows show.** A ❗ row for each setup condition not met (`operating-rules.md` §10.1), the empty Evidence Registry excepted on a first digest. A ➕ row only when that gap weakened a finding in this edition, so the operator is never asked for more than sufficiency needs: coverage of a rule when a regulation signal was scored without it; deals you lost when a signal could not be ranked against real deals; who buys from you when a signal shows a buyer's blocker removed the system could not name; where a topic moves and how often, when a topic lacks either. Tone and product direction never block a result and never show here; they stay in setup's recap. Each "What you do" cell starts with "You" and a verb, then the fastest way to get it. When every condition passes and no gap weakened a finding, the block is one line: "Quality: every check passed."
 
-**What this run learned** comes just before it, when the run found something that does not match the setup or could not read a registry source, with one italic line: *We noticed these while reading.* Items that need the operator's decision, such as a direct competitor that left the operator's market, are numbered, at most three, each with its choices ("1. Example Pay has left your market: **A.** Keep direct · **B.** Move to watch"), and are asked after the pick (Step 10). Items that are information only, such as a setting not yet made, are plain lines. Never a field path alone. **Every registry source the run could not read is named here**, as information lines, so a source that went unread never looks like a quiet competitor. Each line names the company, the source and the reason in plain words: the site showed a browser check instead of content, the site refused the page, the page no longer exists, the site blocks automated reading, the page moved to another site, or another reason in plain words. Sources with the same reason share one line. A registry row with no address is not listed here: when it costs a live path, How you can improve quality today names it. Left out when there is nothing.
+**What this run learned** comes just before it, when the run found something that does not match the setup or could not read a registry source, with one italic line: *We noticed these while reading.* Items that need the operator's decision, such as a direct competitor that left the operator's market, are numbered, at most three, each with its choices ("1. Example Pay has left your market: **A.** Keep direct · **B.** Adjacent competitors · **C.** Partners and influencers · **D.** Emerging and niche · **E.** Alternatives buyers already use"; the groups are offered inline, so no second ask follows), and are asked after the pick (Step 10). Items that are information only, such as a setting not yet made, are plain lines. Never a field path alone. **Every registry source the run could not read is named here**, as information lines, so a source that went unread never looks like a quiet competitor. Each line names the company, the source and the reason in plain words: the site showed a browser check instead of content, the site refused the page, the page no longer exists, the site blocks automated reading, the page moved to another site, or another reason in plain words. Sources with the same reason share one line. A registry row with no address is not listed here: when it costs a live path, How you can improve quality today names it. Left out when there is nothing.
+
+**A topic the topic log flags** (Step 3) is one numbered decision in What this run learned. It counts toward the three. When more than three decisions qualify, the other decisions go first, then topic flags in `watch-list.md` order, and a flag that does not fit waits. A flag that waits is treated as unanswered: its row keeps its Cause with no Operator choice, and the next run flags it again if the cause still holds. Worded by cause, with the topic's name as `watch-list.md` writes it:
+
+```
+1. Search found nothing about "[topic]" in the last two digests. **A.** Add a source · **B.** Keep it as is
+1. "[topic]" found [N] items in [M] digests, all under what we leave out. **A.** Narrow it · **B.** Keep it as is
+1. "[topic]" found no signal in [M] digests, though it usually moves [weekly | monthly | quarterly]. **A.** Refine what we look for · **B.** Retire it · **C.** Keep it as is
+1. "[topic]" brought [N] signals in the last 8 digests you picked from, and you picked none. **A.** Replace it · **B.** Keep it as is
+```
 
 **When the store still uses old names from before an update**, What this run learned carries one numbered decision for them (`operating-rules.md` §9, Old names after an update). It counts toward the three. It names each old name with its new one and how many places use it, worded as below. It stays one short question: when more than two names changed, the line names the two most used and says how many others.
 
@@ -242,7 +264,7 @@ Present the sheet and wait.
 
 **On a first digest, the sheet's closing question is the turn's one question.** Choice A, Improve quality today, then run a new scan, leaves the gate open: setup's questions reopen on what is missing, then a new scan replaces this sheet with a new one. Choice B is answered by naming three signals, and the gate rules above apply. A regulation-status ask waits until the three are restated.
 
-**After the three are restated and agreed, one message carries the follow-ups**, as one turn: the regulation-status asks, the numbered decisions from What this run learned, and one line per New on your radar name ("Add [name] to your competitors? **A.** Yes, direct · **B.** Yes, to watch · **C.** Not a competitor"). Each is answered by its number and letter; anything unanswered keeps the current setup. An answer that adds a name follows the setup's competitor rules.
+**After the three are restated and agreed, one message carries the follow-ups**, as one turn: the regulation-status asks, the numbered decisions from What this run learned, and one line per New on your radar name. **Each radar name is asked about once per run, here, with the method's groups only** (`analysis-rules.md` §1.3): "Add [name] to your competitors? **A.** Direct competitors · **B.** Adjacent competitors · **C.** Partners and influencers · **D.** Emerging and niche · **E.** Alternatives buyers already use · **F.** Not sure · **G.** Not a competitor". Never "to watch", which is not a group. Each is answered by its number and letter; anything unanswered keeps the current setup. The answer is the confirmation: write it to `competitor-list.md` on the pick and show the changed lines. A group places the name in that group; an answer of direct follows the setup's competitor rules, and the website check of `ci-system-setup` Step 1.5 when the name is ambiguous. Not sure and not a competitor write nothing to the list: only the operator's yes puts a company on it (`analysis-rules.md` §1.1). A not sure name stays a radar name, and can show on the radar again with its seen count. **A flagged topic's answer is written to its topic log row** as Operator choice, through the write plan: add source, narrow, refine, retire, replace or keep. Every answer but keep and retire asks one line next: the source's address, the narrower scope, the new wording, or the new topic. Then, for every answer but keep, show the changed lines of `watch-list.md` and write them on the operator's yes (`docs/data-contract.md`, content documents). A new source goes on the topic's Where it moves line. **Picked is written in the same plan**, on each topic's row for this run: how many of the three picked signals came from that topic. An unanswered flag records nothing, and the next run flags the topic again.
 
 **Ask at most one question per turn, the one that actually blocks progress.** Everything else becomes a default you have chosen, stated in one line each and flagged as changeable.
 
@@ -312,31 +334,37 @@ If any item is unchecked, the document is not finished.
 Write the digest as a new dated file in its configured location, then publish it to each configured read layer, per `operating-rules.md` §11. When no read layer is set yet and the operator chose to share (on a first digest, Finalize your first edition and share it with your team), ask for it first, per Choosing a read layer in §11; until it is set, show the edition in the conversation and publish nothing. **Publishing, per read layer:**
 1. Draw the edition from the one source file through that read layer's adapter (`templates/read-layer-adapters.md`): formatting changes, content never does.
 2. Find the output's index in the Read layer addresses collection (the weekly digest's, or the flash report's for a Flash Report) and publish the edition under it, adding it to the top of the index; create the index only when the collection has none for this read layer. On a Claude Doc the index is the output's one doc: republish the edition into it, on top, and keep the earlier ones below it, per `templates/read-layer-adapters.md`. On a Claude Artifact the index is the output's one page: add the edition as one more view, per Adding an edition on a Claude Artifact in `operating-rules.md` §11. When the page already holds this edition, the run stops there and publishes nothing. Never create a new page for an edition: a new page is visible to its owner only, and readers would hit a sign-in wall.
-3. Append one Read layer addresses row for the edition, and one for the index when it was just created. When this step just created the output's page on a Claude Doc or a Claude Artifact, ask the operator to share it, per Sharing a Claude page in `operating-rules.md` §11.
+3. Append one Read layer addresses row for the edition, and one for the index when it was just created. When this step just created the output's page on a Claude Doc or a Claude Artifact, ask the operator to share it, per Sharing a Claude page in `operating-rules.md` §11. At the first share, that ask is part of the confirmation, per After the pick in §11, and is not sent again.
 4. Read the published edition back and run the check script in parity mode against the source. On a Claude Doc, check only the newest edition: the part of the doc above the first line that opens with "Earlier edition". On a Claude Artifact, check only the new edition's view: add `--view` with its view key. A FAIL is fixed on that read layer before the link is handed over.
-5. Hand the operator the link to the edition on each read layer. The Slack post's Read more links that same address.
+5. Hand the operator the link to the edition on each read layer. The short message's Read more links that same address.
 
 **Read every write back before calling it done**, the file and the published edition. On Notion this is mandatory: Notion markdown fails silently, so inspect any toggle, callout, table or chip in the returned markdown. After a write that coincided with a connection warning or a timeout, read back before retrying; a reconnect can land the same write twice.
 
 ### Step 7, sort your competitors: the first digest, and once more after
 
-When `competitor-list.md` holds names under To sort, the first write run closes with one message under the 🗂️ header, after the digest is written and after the Slack post options. Each name to sort gets one line with what this run found on it (a signal, a page, or nothing found; for a name with no website, a finding is marked as possibly about another company, per `analysis-rules.md` §2.2.2), then a pick of its group in plain words. The written options list all six: adjacent competitors, partners and influencers, emerging and niche, alternatives buyers already use, direct, not sure. The panel per name carries the first four, and direct or not sure are typed. At most four names per message. Not sure keeps a name to sort. A name placed direct gets the website check of `ci-system-setup` Step 1.5 when its name is ambiguous. One line on why: "Placing them sharpens what gets reported and when." The operator's pick is the confirmation: write the placements to `competitor-list.md` and show the changed lines. Never a gate: the digest is already done, and a skipped name stays to sort and is offered again at the next run's close, once.
+When `competitor-list.md` holds names under To sort, the first write run closes with one message under the 🗂️ header, after the digest is written and after the post options. Each name to sort gets one line with what this run found on it (a signal, a page, or nothing found; for a name with no website, a finding is marked as possibly about another company, per `analysis-rules.md` §2.2.2), then a pick of its group in plain words. The written options list all six: adjacent competitors, partners and influencers, emerging and niche, alternatives buyers already use, direct, not sure. The panel per name carries the first four, and direct or not sure are typed. At most four names per message. Not sure keeps a name to sort. A name placed direct gets the website check of `ci-system-setup` Step 1.5 when its name is ambiguous. One line on why: "Placing them sharpens what gets reported and when." The operator's pick is the confirmation: write the placements to `competitor-list.md` and show the changed lines. Never a gate: the digest is already done, and a skipped name stays to sort and is offered again at the next run's close, once.
 
 ---
 
-## Slack post options
+## Post options
 
-**Read `slack-message-template.md` now**, at the moment of drafting, and state its version, for the same reason Phase 2 Step 2 does.
+**Read `slack-message-template.md` now**, at the moment of drafting, and state its version, for the same reason Phase 2 Step 2 does. Skip this section when `configuration.md` sets where readers get pinged to `none`. Otherwise, name the drafts after that tool, per the template: Slack post options, Teams post options, or post options for another tool.
 
 Generate 3 options for the channel confirmed in `configuration.md`. Channel choice is editorial and varies by edition, so record where it actually went.
 
-Format: `📡 Weekly Competitor Digest #[N], [Date]`, then 3 bullets (what they did plus what it means for us, one sentence, second part four words max), then `Read more → [read-layer link]`, then a closing line in one of three registers, cult quote, fake kung fu master, or absurdist, calibrated to the window's sharpest signal. Do not repeat a register two weeks running.
+**The three options are three angles** on the same three confirmed signals: what happened, the trend, what buyers will hear. With no trend to show, offer two options and say why, per the template. Each keeps the template's shape: the title `📡 Weekly Competitor Digest #[N], [Date]`, three numbered bullets, the 💬 line, then `[Read more](read-layer address)`. Bullets talk about the market and the buyers, never about us.
+
+**The 💬 line follows the Short message intent in `configuration.md`**, the same in all three options. Write it only when the intent can be carried, per the template; otherwise leave it out and say why under the options. The action intent reuses the What's for us action confirmed at the gate.
+
+**Under the options:** while the intent reads "not yet chosen", ask the 💬 question in the template's wording, with this edition's line in each intent that can be carried, and note in the Slack post record that it was asked. Otherwise, the intent line names the intent used and offers each other carried intent with this edition's line, for this edition only. In both cases, end with the one line on keeping Read more a link. A pick swaps the 💬 line only, and changes `configuration.md` only when the operator says so; then quote the changed line.
+
+A closing line is offered on its own, under the options, only when the operator asks for one or `voice.md` sets a funny register. It reuses the Step 3 answer and never asks again.
 
 Do not auto-post. Present the 3 options and let the operator choose.
 
 ---
 
-## Analytics, after the Slack post is live
+## Analytics, after the post is live
 
 1. Search the configured Slack channel for the digest post.
 2. Pull total reactions with emoji breakdown, thread reply count, timestamp.
@@ -500,4 +528,4 @@ Command, parity, after publishing to a read layer: `python3 digest_check.py pari
 
 ---
 
-*v23*
+*v28*

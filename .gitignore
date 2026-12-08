@@ -1,3 +1,8 @@
 
 # Private pre-release denylist, never committed
 .release-denylist
+
+# Videos are release assets, never committed (see CONTRIBUTING.md)
+*.mp4
+*.mov
+*.webm

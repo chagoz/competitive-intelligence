@@ -60,7 +60,7 @@ Profile setup → Reality check (job) → Competitor Profiles database (updated 
 
 **Meetings/calls cross-check:** query both meetings and calls objects, filtered by creation date within the period. Sum both objects, activity-type data is often sparse on meetings alone. Dedup any scheduling-tool pairs by datetime and title so the same booking doesn't count twice.
 
-**Period:** always the previous calendar month (or quarter, if cadence moves to quarterly) relative to when the reality check runs.
+**Period:** the monthly review window set in `configuration.md` Settings, or a quarter if cadence moves to quarterly. For a monthly cadence: the previous calendar month by default, or the 30 days that end the day before the research pass when set to rolling.
 
 **Table format:** one row, competitor names as columns with counts, zero entries excluded, Unknown column always present.
 
@@ -109,7 +109,7 @@ Why this matters: dated findings that live only in a digest or a mission page go
 *A condition is something the system can check by itself. Whether a judgment is right is never checked here. That stays with the human at the gate.*
 
 **1. Search.** The run knows what to scan and where.
-- At setup, the digest passes when: at least 3 watch topics each state why, what to scan for, and a noise floor, the activity level below which the topic's movement is not treated as a signal; the competitor list holds at least 8 competitors, at least 3 of them direct (`analysis-rules.md` §1.1 and §1.3), each direct one with a name plus a unique identifier, such as a domain, wherever the name could be mistaken for another; every name the operator gave counts toward the 8, whatever its group, alternatives buyers already use included, and more than 8 are all kept; a competitor not yet placed in a group is placed at the close of the first digest; companies in your space found by search do not count; at least 3 theme watches are named, each passing the test in `analysis-rules.md` §3 (they feed Weight, condition 3, but are checked here because a first digest with fewer orders its candidates less well); and every group 1 company has at least one source in the Evidence Registry.
+- At setup, the digest passes when: at least 3 watch topics each state why, what to scan for, and a noise floor, the activity level below which the topic's movement is not treated as a signal; where each topic moves and how often it moves are good practice, shown as a fix when missing and never counted against the setup test; the competitor list holds at least 8 competitors, at least 3 of them direct (`analysis-rules.md` §1.1 and §1.3), each direct one with a name plus a unique identifier, such as a domain, wherever the name could be mistaken for another; every name the operator gave counts toward the 8, whatever its group, alternatives buyers already use included, and more than 8 are all kept; a competitor not yet placed in a group is placed at the close of the first digest; companies in your space found by search do not count; at least 3 theme watches are named, each passing the test in `analysis-rules.md` §3 (they feed Weight, condition 3, but are checked here because a first digest with fewer orders its candidates less well); and every group 1 company has at least one source in the Evidence Registry.
 - **The setup test labels quality, it never blocks.** A first digest run before the setup test passes is run when the operator asks, labelled low quality in a warning block at the top of its sheet, giving the count of conditions not met (each one is listed once, in How you can improve quality today), and stating that nothing guarantees its findings meet those conditions. The Evidence Registry is empty on every fresh setup and fills as profiles are set up, so on a first digest it is disclosed as a known thin input and never named in the low-quality line. Setup's first digest offer names the same conditions as this line.
 - At setup, the profile passes when: the company has a name plus a unique identifier.
 - Before the gate, the run also passes search execution: every group 1 company and every topic returned at least one result about it, of any date; every query used the identifier; and every group 1 company has a live path, meaning a **fetchable** registry source with at least one item in the last 90 days whose **event date is read on the item itself**: its dateline, publication date or the date in its text. A date taken from a search result, an aggregator listing or a page header is a detection date, not an event date, and does not carry the live path (§10.5, rule 4). A source that cannot be retrieved, because it is robots-blocked or repeatedly errors, does not carry a live path on its own, and a row that records an absence carries none at all.
@@ -143,7 +143,7 @@ A failed condition is traced to its cause before it is reported, in this order:
 |---|---|---|---|---|---|---|
 | Direct competitors, with unique identifiers | competitor-list, Competitor Profiles | | ✓ | Search | Critical | At least 3, each placed on deal evidence the operator gave or on the operator's own call (`analysis-rules.md` §1.3), each with a domain or qualifier where the name is ambiguous; at least 8 competitors in all |
 | Evidence Registry sources | Evidence Registry | | ✓ | Search | Critical | At least one source per group 1 company, with an address, and at least one of them fetchable and carrying a dated item in the last 90 days |
-| Watch topics, with what to scan for | watch-list | | ✓ | Search, Fill | Critical | At least 3, each with why, what to scan for and a noise floor |
+| Watch topics, with what to scan for | watch-list | | ✓ | Search, Fill | Critical | At least 3, each with why, what to scan for and a noise floor; where it moves and how often it moves are good practice. After setup, the topic log checks each topic against its results (weekly digest, Step 3) |
 | Theme watches | about-us | ✓ | ✓ | Weight | Critical | At least 3, each passing the theme-watch test in `analysis-rules.md` §3 |
 | Competitor name and identifier | profile request | ✓ | | Search | Critical | Name plus domain or qualifier |
 | Regulation coverage | about-us | ✓ | ✓ | Weight | Important; not asked at setup. When a regulation finding's score depends on our own coverage and the status is missing, the digest asks for it at the gate as one line | Each tracked regulation marked covered, partial, not covered or monitor |
@@ -208,9 +208,9 @@ A failed condition is traced to its cause before it is reported, in this order:
 
 **Every object is found, read and written through the Data table in `configuration.md`, never by memory and never by a backend's internal ID.** The objects, their keys, their fields and the four operations are defined in `docs/data-contract.md`. This section is how a skill applies them.
 
-**Find.** Read the object's row in the Data table: its backend and its location. With `files`, the location is a path inside the data folder, the folder `competitive-intelligence/` in the operator's Claude project; read it by that path with the project's read tool and check that it exists. With `notion`, the location is the exact title in the Notion section; search for it. With `plugin`, the location is a method file shipped in the plugin, read-only. If the data folder, the path or the title does not resolve, stop and name the field in `configuration.md` and the exact value you tried, rather than running thin on a missing resource. When two items share one path, as when a file was uploaded with the same name as one the system wrote, stop and ask the operator which one to keep; never pick one. `configuration.md` lives in the data folder: change it only after the operator confirms the change in chat, and quote the changed lines in the message, in a code block (§1).
+**Find.** Read the object's row in the Data table: its backend and its location. With `files`, the location is a path inside the data folder, the folder `competitive-intelligence/` in the operator's Claude project; read it by that path with the project's read tool and check that it exists (a missing topic log is the one exception, see Resolve before research). With `notion`, the location is the exact title in the Notion section; search for it. With `plugin`, the location is a method file shipped in the plugin, read-only. If the data folder, the path or the title does not resolve, stop and name the field in `configuration.md` and the exact value you tried, rather than running thin on a missing resource. When two items share one path, as when a file was uploaded with the same name as one the system wrote, stop and ask the operator which one to keep; never pick one. `configuration.md` lives in the data folder: change it only after the operator confirms the change in chat, and quote the changed lines in the message, in a code block (§1).
 
-**Resolve before research.** At the start of every run, before any research, find every object the run will read or write, not only the first one it needs. Then check each collection's shape against the field names in the contract: a CSV header or a profile's frontmatter that lacks one of them, or a profiles folder holding files that are not one-per-competitor markdown, is misshaped. When the data folder is on disk and `scripts/check-data.py` and `docs/data-contract.md` are installed with the method, run the script on the data folder and `configuration.md` for this check. It prints one line per store, with its record count and any missing field. Do not open the stores it checks. Read a store only for the records the run needs. Check by reading the headers and frontmatter in three cases: the script is not installed, it prints CANNOT CHECK, or it lists a store as BY READING. In a Claude project the script cannot reach the files, so the check is always by reading. A missing data folder or a missing path stops the run, naming the Data table row, the configured value and the resolved path. A misshaped store stops only the phase that reads or writes it, naming the same three things and the missing fields. A phase that does not use that store carries on. It names the store, its missing fields and the fix where the run reports what it learned. The operator can then fix the store before the phase that needs it. A store that resolves and is well shaped but holds no records does not stop the run: name it in the run's first line, with what it costs per §10, and carry on.
+**Resolve before research.** At the start of every run, before any research, find every object the run will read or write, not only the first one it needs. Then check each collection's shape against the field names in the contract: a CSV header or a profile's frontmatter that lacks one of them, or a profiles folder holding files that are not one-per-competitor markdown, is misshaped. When the data folder is on disk and `scripts/check-data.py` and `docs/data-contract.md` are installed with the method, run the script on the data folder and `configuration.md` for this check. It prints one line per store, with its record count and any missing field. Do not open the stores it checks. Read a store only for the records the run needs. Check by reading the headers and frontmatter in three cases: the script is not installed, it prints CANNOT CHECK, or it lists a store as BY READING. In a Claude project the script cannot reach the files, so the check is always by reading. A missing data folder or a missing path stops the run, naming the Data table row, the configured value and the resolved path. One exception: a missing topic log does not stop the run. The weekly digest creates it on its first write, and the Data table row defaults to `topic-log.csv` when an older `configuration.md` has none. A misshaped store stops only the phase that reads or writes it, naming the same three things and the missing fields. A phase that does not use that store carries on. It names the store, its missing fields and the fix where the run reports what it learned. The operator can then fix the store before the phase that needs it. A store that resolves and is well shaped but holds no records does not stop the run: name it in the run's first line, with what it costs per §10, and carry on.
 
 **Read.** Read a data file whole, by its path, never through a knowledge search. A document is its markdown body. A collection in files is one record per CSV row, with a header row naming the fields, except Competitor Profiles, which is one markdown file per competitor: the fields as frontmatter, the sections as the body. Wherever a rule or template says "database property", read "field": a Notion property is a frontmatter field or a CSV column in files.
 
@@ -218,7 +218,7 @@ A failed condition is traced to its cause before it is reported, in this order:
 
 **Verify.** After each write, read the record or the file back and compare it to the plan line before calling it done. After a write that coincided with a connection warning or a timeout, read back before retrying, since a retry can land the same write twice. On the Notion backend or read layer this read-back is mandatory for toggles, callouts, tables and chips, because Notion markdown fails silently.
 
-**Read layer.** Only the operator and the system read the data. Every other reader reads a read layer: a rendered touch point declared in `configuration.md`, one of Claude Doc, Claude Artifact, Notion or a shared file (`docs/data-contract.md`, Read layers). Runs read the data folder, never a read layer: the two hold the same content, one for readers, one for the system. The data is always written first; then the output is published to each read layer through its adapter, which changes formatting only. Before publishing, read the Read layer addresses collection: publish into the output's existing index when it has one, create the index only when it has none, and append one row per publication. Then hand the operator the link to the edition on each read layer, never the edition as chat text; the ping (Slack or email) links the read layer, never the data folder. Engagement (reactions, comments, views) is captured where people read and logged in the Digest Impact Tracker. A field the read layer cannot expose is manual entry, never guessed.
+**Read layer.** Only the operator and the system read the data. Every other reader reads a read layer: a rendered touch point declared in `configuration.md`, one of Claude Doc, Claude Artifact, Notion or a shared file (`docs/data-contract.md`, Read layers). Runs read the data folder, never a read layer: the two hold the same content, one for readers, one for the system. The data is always written first; then the output is published to each read layer through its adapter, which changes formatting only. Before publishing, read the Read layer addresses collection: publish into the output's existing index when it has one, create the index only when it has none, and append one row per publication. Then hand the operator the link to the edition on each read layer, never the edition as chat text; the short message posted where readers get pinged (Slack, Teams or another tool) links the read layer, never the data folder. Engagement (reactions, comments, views) is captured where people read and logged in the Digest Impact Tracker. A field the read layer cannot expose is manual entry, never guessed.
 
 **Choosing a read layer.** While the read layer line is empty, editions are written to the data folder and shown to the operator in the conversation; nothing is published and nothing blocks. The read layer is asked the first time the operator chooses to share an edition, never earlier and never as a blocker, in one message worded as below:
 
@@ -240,7 +240,67 @@ Every edition will be published in the same place, week after week, so your team
 **Next:** **A.** Claude Doc · **B.** Notion · **C.** Claude Artifact
 ```
 
-The letters keep this order. A shared file is supported but not offered for now; a read layer joins the table, with the next letter, only once its adapter exists and it is offered. The pick is the operator's confirmation: write the read layer and the ping lines to `configuration.md`, then quote the changed lines in the message itself, in a code block, before the edition's link. A file card alone does not show a change. A request to produce one edition in another format is a one-off: produce it from the same source, hand it over, and leave the read layer line and the Read layer addresses collection unchanged.
+The letters keep this order. A shared file is supported but not offered for now; a read layer joins the table, with the next letter, only once its adapter exists and it is offered.
+
+**After the pick.** The pick is the operator's confirmation of the read layer. The next message asks where the short message goes, on its own, worded as below:
+
+```
+**🔔 Who needs the short version?**
+
+The few points that matter most this week, in a few lines. Ready to post in Slack, Teams or your internal communication system.
+
+**Next:** **A.** Slack · **B.** Teams · **C.** Another tool · **D.** Nowhere, the link is enough
+```
+
+The answer sets the ping line: `slack`, `teams`, `other` or `none`. Then write the read layer and the ping lines to `configuration.md`, publish the edition, and confirm in one message that quotes the changed lines in a code block, before the edition's link. A file card alone does not show a change. On Notion, the confirmation is worded as below:
+
+```
+**✅ Saved to your settings**
+
+[the changed lines]
+
+Your edition is published: [link to the edition]
+
+**Next:** **A.** Get the [Slack] post · **B.** Done for this week
+```
+
+On a Claude Doc or a Claude Artifact, publishing the first edition creates the output's page, so the confirmation and Sharing a Claude page are one message, worded as below. The Share this page once message is then not sent for this output.
+
+```
+**✅ Your editions live in a [Claude Doc]**
+
+[the changed lines]
+
+This page will hold every [output name], newest on top. Share it once: open the page, then Share, and choose who can open it. Your readers then keep this link.
+
+[link to the page]
+
+ℹ️ *Every later edition lands on this page. You never share it again.*
+
+**Next:** **A.** I shared it, get the [Slack] post · **B.** Later
+```
+
+In both, [Slack] names the tool the operator picked: Slack or Teams. For another tool, option A reads Get the post. With the ping line `none`, Next on Notion is only **Done for this week**. On a Claude page, option A reads **I shared it**.
+
+**One edition in another format.** The first-share message does not offer it. Readers find every edition on the read layer. A one-off format is made only when the operator asks. A request to produce one edition in another format (a Word file, a Google Doc, a deck) is a one-off: produce it from the same source, hand it over, and leave the read layer line and the Read layer addresses collection unchanged. Hand it over worded as below, naming the format, the output's next edition and the read layer:
+
+```
+Here is your [Word file]. This is a one-time copy. [Next week's edition] goes to your [Claude Doc] as usual.
+```
+
+Asked before any read layer is set, the file is produced, nothing is saved, and the second sentence alone ends the message. The read layer is still asked at the first share.
+
+**Changing where editions live.** A one-off format never changes the read layer. The read layer changes only when the operator asks to publish every edition somewhere else. Setup does not run again. Ask in one message, worded as below, with the new read layer and the current one:
+
+```
+**📤 Change where your editions live**
+
+⚠️ *Past editions don't follow. They stay in your [Claude Doc], and your readers keep the old link for them.*
+
+**Next:** **A.** Switch to [Notion] · **B.** Keep [Claude Doc]
+```
+
+A is the operator's confirmation: write the read layer line and quote the changed line, as above. The next edition publishes on the new read layer, and the first publication there follows the confirmation for that read layer. B changes nothing.
 
 **Sharing a Claude page.** On a Claude Doc or a Claude Artifact, each output has one page. A run cannot share a page: only the operator can. So the first time a run creates an output's page, it hands over the link with this message, once per output:
 
@@ -256,7 +316,7 @@ Open the page, then Share. Choose who can open it: anyone with the link, or your
 
 **Adding an edition on a Claude Artifact.** Each output's page holds every edition as a view (`templates/read-layer-adapters.md`, Claude Artifact, output page). When the output has no page yet, the run creates it from that adapter note's working page, with this edition as its only view, does the first-run step for Copy link, then asks the operator to share it (Sharing a Claude page). Once the page exists, a run adds the new edition and changes nothing else on the page:
 1. Work out the edition's view key from that adapter note. For the weekly digest, it is `week-` followed by the Monday of the run's week in UTC, which this command prints: `date -u -d "$(date -u +%F) -$(( $(date -u +%u) - 1 )) days" +%F`. On 2026-12-01 the key is `week-2026-11-30`.
-2. Save the page's stored file (`index.html`) to a file with the artifact tools (on Claude's artifact tools, `read_file` with `paths`), never by retyping it. When it already holds `id="v-[view key]"`, stop before publishing and tell the operator, worded as below, with the edition's link, `[page address]#[view key]`. Nothing is published, no Read layer addresses row is added and no parity check runs. The Slack post options link that same address.
+2. Save the page's stored file (`index.html`) to a file with the artifact tools (on Claude's artifact tools, `read_file` with `paths`), never by retyping it. When it already holds `id="v-[view key]"`, stop before publishing and tell the operator, worded as below, with the edition's link, `[page address]#[view key]`. Nothing is published, no Read layer addresses row is added and no parity check runs. The post options link that same address.
 3. Make exactly two replacements on the stored page. Insert the new edition's section right after `<div id="editions">`. Replace the stamp line, `<p class="muted" id="stamp">` and its text, with one naming today's date and who published it. Never retype the page, and never create a new artifact for an edition.
 4. Publish with the tools the session has. Where a tool edits the live page with exact replacements, use it. Otherwise save the stored file, make the two replacements in it, and publish that file to the same address. Either way the page keeps one wrapper.
 5. Save the stored file again, as in step 2. It holds one doctype and one more view than before. Removing the new section and putting back the old stamp line gives the file saved in step 2, so every earlier view is unchanged. Run the parity check on this file.
@@ -278,4 +338,4 @@ Each publication adds or updates its Read layer addresses row: Output `competito
 
 ---
 
-*v1.16*
+*v1.20*

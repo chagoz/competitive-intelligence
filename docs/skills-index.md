@@ -41,16 +41,16 @@ anything found at the user path for these five is a snapshot rather than the sou
 **Mode:** two runs in one conversation, research then write, on the cadence in `configuration.md`, plus ad hoc.
 **Human gate:** required, every run, on the top 3 selection, closing only on a restatement the user agrees to.
 **Reads:** `about-us.md`, `analysis-rules.md`, `operating-rules.md`, `language-guidelines.md` Parts 1 and 2, `voice.md`, `competitor-list.md`, `watch-list.md`, `configuration.md`, the latest monthly review, the previous digest's follow-up tracker.
-**Writes:** the digest page, 3 Slack post options, a Digest Impact Tracker entry after posting. Any corporate event or prospect-named company found is written to the profile through the §9 write plan at the end of the research pass, independently of the gate. Changed profiles are republished to each read layer in the write pass (`operating-rules.md` §11, Publishing profiles).
+**Writes:** the digest page, 3 post options for the tool where readers get pinged, a Digest Impact Tracker entry after posting, and one topic log row per watch-list topic through the write plan. Any corporate event or prospect-named company found is written to the profile through the §9 write plan at the end of the research pass, independently of the gate. Changed profiles are republished to each read layer in the write pass (`operating-rules.md` §11, Publishing profiles).
 **Also owns:** the choice between a numbered digest and a Flash Report. A Flash Report replaces the digest only when the findings consolidate around one question, that question has a live business consequence, and the research is mission-depth. Named, not numbered, and it does not break the weekly sequence.
  
 ### 2. Monthly Reality Check
  
 **Trigger:** "run monthly reality check", "run reality check for [month]"
-**Mode:** two runs in one conversation, research then write, on the cadence in `configuration.md`, covering the previous calendar month, plus ad hoc.
+**Mode:** two runs in one conversation, research then write, on the cadence in `configuration.md`, covering the previous calendar month, or the 30 days that end the day before the research pass if you set the monthly review window to rolling, plus ad hoc.
 **Human gate:** required, on the top 3 key learnings selection, closing only on a restatement the user agrees to.
 **Reads:** `about-us.md`, including the Product direction the bets pillar measures against, `analysis-rules.md`, `operating-rules.md`, `evidence-registry.md` for source types, `monthly-review-template.md`, `language-guidelines.md` Parts 1 and 3, `voice.md`, `configuration.md`, the Evidence Registry, Competitor Profiles, the Competitor Employee List, CRM lost-deal data.
-**Writes:** every affected Competitor Profiles entry, all groups, through the §9 write plan at the end of the research pass, per the all-group rule in §7 and the always-true rule in §9, republished to each read layer in the write pass. Then, once the top 3 are selected, **one monthly review** holding the three things and the key learnings, the market lens and the working record in a toggle. Then 3 Slack post options for the review and a tracker row.
+**Writes:** every affected Competitor Profiles entry, all groups, through the §9 write plan at the end of the research pass, per the all-group rule in §7 and the always-true rule in §9, republished to each read layer in the write pass. Then, once the top 3 are selected, **one monthly review** holding the three things and the key learnings, the market lens and the working record in a toggle. Then 3 post options for the review and a tracker row.
  
 *One page per month, not a pair of sibling pages. The Theme Watch activity matrix and the lost-deal table are sections inside the working record toggle, not separate documents.*
  

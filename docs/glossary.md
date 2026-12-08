@@ -16,9 +16,11 @@
 | About us | Your file on who you are: what you are and what you are not, what buyers choose you for, where a competitor could hurt you, who buys, where you lose. It is the lens every signal is judged through |
 | Competitor | Every company your buyers weigh against you, by your own evidence. Not only direct rivals: competitors fall into five groups |
 | Group | How close a competitor is to your business, from 1 · Direct to 5 · Alternatives buyers already use |
+| Pace | How often a topic should move: weekly, monthly or quarterly. On screen: how often it moves |
 | Theme watch | A place where a competitor could hurt you: a dimension where a competitor getting better would cost you deals. On screen: where a competitor could cost you deals. Not the same as a topic you follow |
 | To sort | Where a competitor waits until you place it in its group, after your first edition |
 | Topic | A subject you follow in your watch list, such as a regulation or AI in your field. On screen: topics to follow |
+| Topic log | The file where each weekly digest notes what each topic found, and where it came from. A topic that finds nothing, finds only noise, stays quieter than its pace, or never gets picked comes back to you |
 | Voice | How your company sounds, read from your own material and kept in voice.md. Without it, the system writes in a neutral voice |
 | Watch list | Your file of the topics you follow, with what to look for and what to leave out in each |
 
@@ -55,9 +57,11 @@
 | Flash report | An edition that replaces the weekly digest when a week's research converges on one question with a live business consequence, researched in depth |
 | Mission | One specific question answered on demand, such as research for a customer request. Never scheduled |
 | Monthly review | The monthly edition. The monthly-reality-check skill writes it, after checking every competitor's claims against what users and support pages show |
-| Short message | The hook you post where your team talks, with three signals in one line each and a link to the edition. The system drafts three options |
+| Short message | The hook you post where your team talks, with three signals in one line each and a link to the edition. The system drafts three options, each from a different angle: what happened, the trend, what buyers will hear |
+| Angle | How the three bullets of a short message tell the week: what happened, the trend, or what buyers will hear. Each of the three options takes one angle |
+| Short message intent | What the one 💬 line after the short message's bullets does: none, who it touches, question or action. You set it in configuration.md, and the system asks it under your first short message |
 | Weekly digest | The weekly edition: the three signals you picked, then the topics, the follow-up tracker, the competitor pulse, opportunities and next week's watch list |
-| What's for us | An optional line in the digest that names one action and the team it suits. Off by default in configuration.md |
+| What's for us | An optional line in the digest that names one action and the team it suits. Off by default in configuration.md. The short message's action intent reuses it |
 
 ## Where things live
 

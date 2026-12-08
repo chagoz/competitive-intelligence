@@ -36,7 +36,7 @@ The system runs on a schedule you set, as a scheduled task in your Claude projec
 2. **You pick what matters most to your company.** The three signals you pick lead the edition. This is your one weekly decision.
 3. **You receive two things to share:** a short message that acts as a hook, and the full digest.
 
-**A short message, the hook.** Three signals in one line each, with a link to the digest. The system drafts three options. You post the one you prefer where your team talks: Slack, Microsoft Teams or any other chat tool. Anyone in the company reads it in seconds.
+**A short message, the hook.** Three signals in one line each, with a link to the digest. The system drafts three options, each from a different angle. You post the one you prefer where your team talks: Slack, Microsoft Teams or any other chat tool. Anyone in the company reads it in seconds.
 
 **The full digest, one click away.** Deeper, and still built for a fast read. It always runs in the same order:
 
@@ -47,7 +47,7 @@ The system runs on a schedule you set, as a scheduled task in your Claude projec
 - **Opportunities:** where your company could take a lead.
 - **Next week watch list:** what to look out for.
 
-![Side by side: on the left, the short message posted in a team chat, with three signals in one line each, a Read more link and the team's reactions. On the right, the full digest it links to: the title, a one-line summary of the week, the legend, then the three things to remember, each with its two marks and its source](docs/media/groundline-hook-and-digest.png)
+![Side by side: on the left, the short message posted in a team chat, with three signals in one line each, a question to the channel, a Read more link, the team's reactions and replies. On the right, the full digest it links to: the title, a one-line summary of the week, the legend, then the three things to remember, each with its two marks and its source](docs/media/groundline-hook-and-digest.png)
 
 *Left, the short message your team sees in its chat. Right, the full digest behind its Read more link.*
 
@@ -90,7 +90,7 @@ How the week runs, what you decide and how to read each output: [Using the syste
 |---|---|
 | Notion | A place to publish editions. Without it, your team reads on a Claude Doc or a Claude Artifact |
 | Slack, Microsoft Teams or another chat tool | Where you post the short message that links to each edition. With Slack connected, the system also reads reactions and replies |
-| Your CRM (customer relationship management tool) | Lost deals sharpen the system. Drop a closed-lost export or a list of lost deals at setup, or connect a CRM that has a Claude connector for the monthly pull |
+| Your CRM (customer relationship management tool) | Lost deals sharpen the system. Drop a closed-lost export or a list of lost deals at setup, or connect a CRM that has a Claude connector for the monthly pull. HubSpot, Salesforce, Pipedrive, Zoho CRM, Attio, Close and others have one: [which CRMs work](docs/faq.md#which-crms-can-the-system-read) |
 
 ## What it costs
 

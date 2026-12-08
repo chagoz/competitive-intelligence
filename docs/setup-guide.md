@@ -77,7 +77,7 @@ Where your team reads the editions is chosen later, the first time you share one
 Run through these checks before trusting the system day to day:
 
 - [ ] **Weekly digest test.** Let it finish a full run, check the edition looks right, and that it stopped and asked you to confirm the top 3 before writing anything (it should never skip this).
-- [ ] **Slack test, if connected.** Check the Slack post options it drafts, and that it asks where to post rather than posting automatically.
+- [ ] **Slack test, if connected.** Check the Slack post options it drafts (named after your tool: Teams post options on Teams), and that it asks where to post rather than posting automatically.
 - [ ] **CRM test, if connected.** Run the monthly reality check and confirm the lost-deal table has real numbers in it, not an empty table or an error.
 
 ---

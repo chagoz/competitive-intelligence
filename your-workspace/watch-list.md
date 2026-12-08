@@ -12,11 +12,13 @@ A watch list is not a news feed. It is a defined set of topics the system active
 
 ## What makes a good topic
 
-Each topic needs three things, and skipping the third is the most common failure mode:
+Each topic needs five things. Skipping the noise floor is the most common failure mode:
 
-1. **Why you watch it.** The actual stake, not just interest.
-2. **What you scan for.** Specific, checkable signals, not a vague mandate.
-3. **A stated noise floor.** The thing everyone in your category says or does that would look like a signal but isn't. Every real topic has one, and naming it up front is what stops a quiet vocabulary trend from being reported as a finding. "Everyone claims to be easy to use" is a noise floor. A claim with no observable change behind it scores low; a documented design change, a permission added, a default flipped, scores high.
+1. **Why you watch it.** The actual stake, not just interest. Test: name the team that would act if it moved.
+2. **What you scan for.** Specific, checkable signals, not a vague mandate. Test: two people would agree whether an item counts.
+3. **Where it moves.** At least one named source: a regulator's page, a standards body, a changelog. Test: the run can open it.
+4. **How often it moves.** Weekly, monthly or quarterly. Test: you would be surprised by a longer silence.
+5. **A stated noise floor.** The thing everyone in your category says or does that would look like a signal but isn't. Test: you can name one claim everyone makes that would not count. Every real topic has one, and naming it up front is what stops a quiet vocabulary trend from being reported as a finding. "Everyone claims to be easy to use" is a noise floor. A claim with no observable change behind it scores low; a documented design change, a permission added, a default flipped, scores high.
 
 **A topic can outlive the decision it was opened to inform.** If you open a topic to help decide something, and the decision gets made, don't delete the topic reflexively, ask whether it now serves a different purpose (tracking whether the market moved where you deliberately didn't, for instance) before retiring it.
 
@@ -26,7 +28,7 @@ Each topic needs three things, and skipping the third is the most common failure
 
 ## Your topics
 
-*Two to five, each with why, what, and a noise floor.*
+*Two to five, each with why, what, where, how often, and a noise floor.*
 
 ### Topic 1
 
@@ -34,6 +36,8 @@ Each topic needs three things, and skipping the third is the most common failure
 **What we scan for:**
 **Scores high when:**
 **The noise floor:**
+**Where it moves:**
+**How often it moves:** weekly | monthly | quarterly
 
 ### Topic 2
 
@@ -41,12 +45,16 @@ Each topic needs three things, and skipping the third is the most common failure
 **What we scan for:**
 **Scores high when:**
 **The noise floor:**
+**Where it moves:**
+**How often it moves:** weekly | monthly | quarterly
 
 ---
 
 ## How to use this in your weekly research
 
 Before scanning each cycle, check every topic in order, and treat "nothing this cycle" on a topic as a real, statable finding, not silence.
+
+Each weekly digest logs what each topic found. A topic comes back to you, after your pick, when search finds nothing on it, when everything it finds sits under its noise floor, when it stays quiet for twice its pace, or when you never pick its signals. You choose the fix, or keep it as is.
 
 ---
 
@@ -57,7 +65,7 @@ Ask:
 2. What external forces (regulation, technology, market shifts) most affect your buyers?
 3. Is there a decision your own company is about to make where the market's direction is a useful input? That's a good candidate topic, and it's fine for its purpose to change once the decision is made rather than for the topic to disappear.
 
-Limit to five, and leave a seat open. Every topic needs its own noise floor stated, the count alone won't protect you from noise.
+Limit to five, and leave a seat open. Every topic needs its own noise floor stated, the count alone won't protect you from noise. Give each one a source and a pace too, so a quiet topic can be told from a broken one.
 
 ---
 

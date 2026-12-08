@@ -38,6 +38,41 @@ Setup guides you. It grades each input and names what is missing. It tells you w
 
 No. Notion is supported as a place to publish editions, but the system does not depend on it. Your data lives in your own folder either way.
 
+### Which CRMs can the system read?
+
+Any CRM with a Claude connector, or any CRM that can export a file. Lost deals are optional. Without them, the system runs and says so in the monthly review.
+
+These CRMs had a connector in the [Claude connector directory](https://claude.com/connectors) on 8 December 2026. The directory changes, so check it before setup.
+
+| CRM | Where a lost deal shows | Where the reason sits | What to set in `configuration.md` |
+|---|---|---|---|
+| HubSpot | A deal at a closed lost stage | A built-in lost reason field | Your lost reason field, and a notes field if you have one |
+| Salesforce (beta) | An opportunity at a closed lost stage | No standard field. Most teams add a custom loss reason field | Your loss reason field, and a notes field if you have one |
+| Pipedrive | A deal marked lost | Lost reason, typed freely or picked from a list | Lost reason |
+| Zoho CRM | A deal at a closed lost stage | Reason for loss, picked from a list | Reason for loss, and a notes field if you have one |
+| Attio | A deal at a lost stage | No standard field. Add one | The field you added |
+| Close | An opportunity with a lost status | The lost status itself. Teams often make one lost status per reason | The lost status, and a notes field if you have one |
+| Nutshell, Bigin by Zoho CRM, monday.com and others | Check the connector's description | Check your own fields | Your reason fields |
+
+The system reads the lost deals closed in the month the review covers. From each deal it reads two fields:
+
+- **The reason, from a fixed list.** For example, lost to a competitor on price.
+- **The reason, in free text.** A note or comment.
+
+It finds competitor names in both fields. A deal that names no competitor is still read. It shows what buyers wanted. It also counts meetings and calls for the month, when your CRM holds them.
+
+With a connector, set Status to connected in the Your CRM section of `configuration.md`. Write your two reason fields there. Name your meeting and call objects there too. The system never guesses them.
+
+**No connector.** Export your lost deals as a CSV file and drop it in at setup. Setup reads it to learn who costs you deals. Take the last 12 months. Give it these three columns. Each row is one lost deal. Fill at least one of the two reason columns.
+
+| Column | Value needed | What it holds |
+|---|---|---|
+| `close_date` | No | The day the deal was lost, as YYYY-MM-DD |
+| `lost_reason` | One of the two | The reason from your fixed list |
+| `lost_reason_note` | One of the two | The free-text reason. Write the competitor's name here if you know it |
+
+The monthly lost-deal count needs a connector. Without one, the monthly review leaves the count out. It says so in the review.
+
 ### Does it run in the cloud?
 
 Yes. Scheduled runs happen in your Claude account, so your computer can be off. Your data folder lives in your Claude project, and searches go to the web.

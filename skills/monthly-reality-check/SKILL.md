@@ -1,6 +1,6 @@
 ---
 name: monthly-reality-check
-description: "Runs the company's monthly competitive reality check across two runs in one conversation: a research pass that verifies competitor claims against Layer 2 evidence on every profile at every group, pulls the previous month's lost-deal data from the configured source and stops at the operator's gate, and a later write pass that produces the monthly review and 3 Slack post options. Trigger phrases: 'run monthly reality check', 'run reality check for [month]'. The research pass runs as a scheduled task on the cadence recorded in configuration.md, and ad hoc when triggered."
+description: "Runs the company's monthly competitive reality check across two runs in one conversation: a research pass that verifies competitor claims against Layer 2 evidence on every profile at every group, pulls the lost-deal data for the monthly review window from the configured source and stops at the operator's gate, and a later write pass that produces the monthly review and 3 post options for the tool where readers get pinged. Trigger phrases: 'run monthly reality check', 'run reality check for [month]'. The research pass runs as a scheduled task on the cadence recorded in configuration.md, and ad hoc when triggered."
 ---
 
 # Monthly Reality Check
@@ -49,9 +49,9 @@ If no lost-deal source is connected (§8) or the lost-deal fields are not set, s
 
 ### Step 1, set the period and name the blind spot
 
-**Period:** the previous calendar month. This is a fixed reporting period, not the rolling window in §2.1, and the difference is deliberate: the monthly reports on a month a reader can name.
+**Period:** the monthly review window in `configuration.md` Settings. Calendar, the default: the previous calendar month, first day to last. Rolling: the 30 days that end the day before the research pass. When the setting is missing, use calendar and say so on the sheet. Either way this is a fixed reporting period, not the rolling window in §2.1, and the difference is deliberate: the monthly reports on a period a reader can name.
 
-**The §2.1 blind-spot requirement still applies.** State in one line at the top of the candidate sheet: the period covered, and the gap between the end of the period and the day the research runs. Anything found in that gap is standing evidence on the profile, not a candidate for this month.
+**The §2.1 blind-spot requirement still applies.** State in one line at the top of the candidate sheet: the period covered, with both dates and the window setting, and the gap between the end of the period and the day the research runs. Anything found in that gap is standing evidence on the profile, not a candidate for this month.
 
 If the run covers more than one month's worth of time because a run was missed, say so in that same line.
 
@@ -194,6 +194,8 @@ A version cannot be produced without opening the file, and it catches the failur
 
 One page per month, never a pair of sibling pages. It holds the three things and the key learnings, the market lens section, and the working record inside a toggle. Structure: `monthly-review-template.md`. Voice: `language-guidelines.md` Part 3.
 
+The opening context states the window, with both dates, as Section 1 of the template sets: `Covers 1 November 2026 to 30 November 2026, calendar month.` The check script fails a review without it.
+
 The working record carries what did not make the cut: the two unselected candidates with their reasoning, the lost-deal table, the Theme Watch matrix, coverage gaps, date traps found, and corrections made.
 
 ### Step 4, pre-flight. Against the payload.
@@ -207,15 +209,15 @@ If any item is unchecked, the document is not finished.
 Write the review as a new dated file in its configured location, then publish it to each configured read layer, per `operating-rules.md` §11. When no read layer is set yet and the operator chose to share, ask for it first, per Choosing a read layer in §11; until it is set, show the review in the conversation and publish nothing. **Publishing, per read layer:**
 1. Draw the review from the one source file through that read layer's adapter (`templates/read-layer-adapters.md`): formatting changes, content never does. The yellow highlight, the source blocks and the working record toggle are drawn there, never written per surface.
 2. Find the monthly review's index in the Read layer addresses collection and publish the review under it, adding it to the top of the index; create the index only when the collection has none for this read layer. On a Claude Doc the index is the output's one doc: republish the review into it, on top, and keep the earlier ones below it, per `templates/read-layer-adapters.md`. On a Claude Artifact the index is the output's one page: add the review as one more view, per Adding an edition on a Claude Artifact in `operating-rules.md` §11. When the page already holds this month's review, the run stops there and publishes nothing. Never create a new page for a review: a new page is visible to its owner only, and readers would hit a sign-in wall.
-3. Append one Read layer addresses row for the review, and one for the index when it was just created. When this step just created the output's page on a Claude Doc or a Claude Artifact, ask the operator to share it, per Sharing a Claude page in `operating-rules.md` §11.
+3. Append one Read layer addresses row for the review, and one for the index when it was just created. When this step just created the output's page on a Claude Doc or a Claude Artifact, ask the operator to share it, per Sharing a Claude page in `operating-rules.md` §11. At the first share, that ask is part of the confirmation, per After the pick in §11, and is not sent again.
 4. Read the published review back and run the weekly digest's check script in parity mode against the source (`skills/weekly-digest/digest_check.py`, command below). On a Claude Doc, check only the newest review: the part of the doc above the first line that opens with "Earlier edition". On a Claude Artifact, check only the new review's view: add `--view` with its view key. A FAIL is fixed on that read layer before the link is handed over.
-5. Hand the operator the link to the review on each read layer. The Slack post options link that same address.
+5. Hand the operator the link to the review on each read layer. The post options link that same address.
 
 **Read every write back before calling it done**, the file and the published review. On Notion this is mandatory: Notion markdown fails silently, so inspect any toggle, callout, table or chip in the returned markdown. After a write that coincided with a connection warning or a timeout, read back before retrying; a reconnect can land the same write twice.
 
 ### Step 6, distribution
 
-Draft 3 Slack post options for the review, same mechanism as the digest, each linking the review on the read layer chosen in `configuration.md`, never the data folder, and log a Digest Impact Tracker row with the channel. Do not auto-post. A monthly document with no distribution does not get read, which is why this step is not optional.
+Draft 3 post options for the review, named after the tool where readers get pinged, same mechanism as the digest: three angles, the 💬 line in the Short message intent from `configuration.md`, and the intent line under the options, per `slack-message-template.md`. Each option links the review on the read layer chosen in `configuration.md`, never the data folder, and log a Digest Impact Tracker row with the channel. Do not auto-post. A monthly document with no distribution does not get read, which is why this step is not optional, unless `configuration.md` sets where readers get pinged to `none`: then skip the options and the tracker row.
 
 ---
 
@@ -239,7 +241,7 @@ Real failures from past runs. Each one looked reasonable at the time.
 
 ## Check script
 
-Run the script on the page before the write. It checks shape only. PASS means the shape is complete, not that the content is right.
+Run the script on the page before the write. It checks shape only, the window line included. PASS means the shape is complete, not that the content is right.
 
 ```python
 import re, sys, argparse
@@ -254,6 +256,8 @@ def need(ok, msg):
     if not ok: err.append(msg)
 for i, line in enumerate(t.splitlines(), 1):
     need(chr(8212) not in line, f"em dash on line {i}")
+D = r"\d{1,2} [A-Z][a-z]+ \d{4}"
+need(re.search(rf"Covers {D} to {D}", t), "window line missing: 'Covers [first day] to [last day]' in the opening context")
 for h in [x.strip() for x in a.sections.split("|") if x.strip()]:
     need(h in t, f"section missing: {h}")
 teams = [x.strip() for x in a.teams.split(",") if x.strip()]
@@ -273,4 +277,4 @@ Command: `python3 monthly_check.py page.md --teams "[team names]" --sections "[s
 
 ---
 
-*v14*
+*v17*

@@ -82,6 +82,9 @@ The check reads text only. It cannot see what an image, GIF or video shows.
 If your change adds or replaces one, watch it frame by frame. Confirm that no
 term from your denylist appears on screen.
 
+Videos stay out of the repo. Attach a video to a release on the releases page
+and link to it from there. GIFs and images stay in docs/media/.
+
 ## Why this is strict
 
 Real names reach a public repo through examples, not through data files. The

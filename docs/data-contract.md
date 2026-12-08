@@ -51,6 +51,7 @@ A key is a stable, human-meaningful handle, never a backend's internal ID.
 | Digest Impact Tracker | Collection | edition | not published |
 | Digest Actions | Collection | edition + action | not published |
 | Read layer addresses | Collection | output + edition + read layer | not published |
+| Topic log | Collection | run date + topic | not published |
 
 Content documents (About Us, Watch List, Voice, Configuration, Competitor List) live in the data folder. The system changes them only after the operator confirms the change in chat, with the changed lines shown. Language Guidelines is method, shipped read-only in the plugin, and the Data table names it with the backend `plugin`. Configuration is found at its fixed path in the data folder, since it is the table and is never looked up through itself. The method writes collections and outputs through the write plan (`operating-rules.md` §9). Reactions, comments and views exist only where people read: the read layer captures them and the Digest Impact Tracker logs them.
 
@@ -62,6 +63,8 @@ Content documents (About Us, Watch List, Voice, Configuration, Competitor List) 
 - **Digest Impact Tracker:** Digest, Actions, Actions logged, Age at read (days), All-time comment reactions (read layer), All-time commenters, All-time distinct reactors, All-time page comments (read layer), All-time page views (read layer), All-time reactions (Slack), All-time reactors, All-time read on, All-time replies (Slack), All-time viewers (read layer), Channel, Commenters, Date posted, Emoji breakdown, Link to digest, Measurement status, Read-layer views 1 week, Read-layer views 24h, Page comments 1 week, Page comments 24h, Reactions 1 week, Reactions 24h, Reactors, Slack message link, Thread replies, Total page comments, Total reactions. Date posted is free text, kept as written.
 - **Digest Actions:** Action, Type, Surface, Section, Person, Raised, Link, Status, Outcome, Digest.
 - **Read layer addresses:** Output, Edition, Read layer, Address, Published on. One row per publication; the key is Output plus Edition plus Read layer. The row with Edition `index` holds the address of the page that lists every edition of that output. On a Claude Artifact, an edition row's Address is that page's address plus `#` and the edition's view key (`templates/read-layer-adapters.md`, Claude Artifact, output page); on a Claude Doc, it is the doc's address. Competitor profiles are the exception: Output `competitor profile`, Edition the competitor identifier, and on a Claude Artifact each profile row's Address is the link that opens that profile's view (`templates/read-layer-adapters.md`, Claude Artifact, profile view).
+
+- **Topic log:** Run date, Topic, Results, Found, Signals, Picked, Sources, Cause, Operator choice. One row per watch-list topic per weekly run; the key is Run date plus Topic. Results counts search results about the topic, Found the findings on it that passed the recency gate, Signals those that also passed the noise floor, and Picked the signals the operator picked, empty when the run had no pick. Sources names where each signal came from: the Evidence Registry source, or the page address. Cause is `no source`, `too broad`, `quiet` or `never picked` on the run that flags the topic, empty otherwise. Operator choice is `add source`, `narrow`, `refine`, `retire`, `replace` or `keep` on a flagged row, empty otherwise. Kept in files on every backend.
 
 A relation in Notion is a key reference in files: Company holds the competitor identifier, Digest holds the edition.
 
@@ -90,6 +93,7 @@ employee-list.csv
 digest-impact.csv
 digest-actions.csv
 read-layer-addresses.csv
+topic-log.csv
 outputs/weekly/   outputs/flash/   outputs/monthly/   outputs/missions/   outputs/slack/
                                         one markdown file per output, file name starts with its date
 ```
@@ -124,4 +128,4 @@ A backend is conformant when, for every object in the catalog, it implements the
 
 ---
 
-*v1.8*
+*v1.9*

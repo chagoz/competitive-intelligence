@@ -10,6 +10,8 @@ def need(ok, msg):
     if not ok: err.append(msg)
 for i, line in enumerate(t.splitlines(), 1):
     need(chr(8212) not in line, f"em dash on line {i}")
+D = r"\d{1,2} [A-Z][a-z]+ \d{4}"
+need(re.search(rf"Covers {D} to {D}", t), "window line missing: 'Covers [first day] to [last day]' in the opening context")
 for h in [x.strip() for x in a.sections.split("|") if x.strip()]:
     need(h in t, f"section missing: {h}")
 teams = [x.strip() for x in a.teams.split(",") if x.strip()]

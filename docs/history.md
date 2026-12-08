@@ -62,6 +62,10 @@
 
 ## `rules/language-guidelines.md`
 
+*v19 changes: 💬 joins the header table, for the line to us in the short message. The Slack message rule defines angle and intent, and keeps the bullets on the market and the buyers.*
+
+*v18 changes: 🔔 joins the header table, for where the short message goes, asked right after the read layer choice.*
+
 *v17 changes: Words to avoid adds move, for what the system finds: say signal. Group replaces Tier; group tags are orange for 1 · Direct and grey for every other group. Writing a group records the three forms: 1 · Direct for values, tags and headings; group 1 in method prose; the business name on screen. Tier stays only where a store still uses its old names until they are renamed.*
 
 *v16 changes: the database note adds Latest move graded, which grades the newest move, next to Talk/Implement, which grades the competitor.*
@@ -91,6 +95,14 @@
 *v3 changes: the emoji system moved from Part 2 to Part 1 so it governs every document type, and inline markers made an explicit mandatory pre-flight item.*
 
 ## `rules/operating-rules.md`
+
+*v1.20 changes: §11 the first-share message no longer mentions one-off formats. Leading with them weakens the habit of finding every edition on the read layer. A one-off format is still made when the operator asks.*
+
+*v1.19 changes: §11 Resolve before research: a missing topic log does not stop the run. The weekly digest creates it, at `topic-log.csv` when the Data table has no row for it. §10.1 and the §10.3 input map: a topic's source and pace are good practice, shown as a fix and never counted against the setup test.*
+
+*v1.18 changes: §11 after the read layer pick: a message on its own asks where the short message goes (Slack, Teams, another tool or nowhere), then one confirmation quotes the changed lines before the link. On a Claude Doc or a Claude Artifact, the confirmation and Share this page once are one message. Worded messages for one edition in another format and for changing where editions live. The first-share message adds one line: one edition can be asked for as a Word file or a deck, without changing where editions live. The ping line takes `slack`, `teams`, `other` or `none`; email is another tool. Copy picked in a mock session on 2026-12-07 and 2026-12-08.*
+
+*v1.17 changes: §8 Period reads the monthly review window from `configuration.md` Settings: the previous calendar month by default, or the 30 days that end the day before the research pass when set to rolling.*
 
 *v1.16 changes: group replaces tier. A Notion run treats a field or view under its old name as present and never adds the new name beside it. §9 Old names after an update: a run with a gate that finds an old name offers once, after the pick, to rename it in place with the new tag colours. A yes runs in the write pass, before profiles are republished; a no is kept in the run's record and not asked again. This is the only rename a run makes of what the operator set. Until the rename runs, a value is written in the form the store already uses, so a group never splits. The offer counts every profile, never a sample, and stays one short question on the sheet. In the competitor list, a yes renames only the group headings and titles.*
 
@@ -129,6 +141,8 @@
 *v1.0 changes: split out of `analysis-rules.md` v1.20, where these sections were already §6 to §10. Text moved unchanged and numbering kept; references to the method sections now name `analysis-rules.md`. Earlier history of these sections is in the `analysis-rules.md` version notes.*
 
 ## `skills/ci-system-setup/SKILL.md`
+
+*v24 changes: Part A adds `topic-log.csv` to the data folder. The topic confirmation proposes where each topic moves and how often, read from what setup found, with no new question.*
 
 *v23 changes: the welcome's Read more link points to `docs/using-the-system.md`, which replaces `docs/how-it-works.md`.*
 
@@ -206,6 +220,12 @@
 
 ## `skills/monthly-reality-check/SKILL.md`
 
+*v17 changes: the review's post options follow the digest's: three angles, the 💬 line in the operator's intent, and the intent line under the options. They are named after the tool where readers get pinged.*
+
+*v16 changes: at the first share, the ask to share a new Claude page is part of the read layer confirmation, per `operating-rules.md` §11 After the pick.*
+
+*v15 changes: Step 1 takes the period from the monthly review window setting, calendar by default, and the sheet's period line names both dates and the setting. The review's opening context states the window, and `monthly_check.py` fails a review without that line.*
+
 *v14 changes: group replaces tier, and signal replaces move where it meant what the system finds. What this run learned offers to rename old names, as in operating-rules §9.*
 
 *v13 changes: Step 5 adds the review on a Claude Artifact as one more view on the monthly review's page, stops when the month's review is already there, and checks parity on that view only.*
@@ -231,6 +251,16 @@
 *v3 changes: the research pass writes profiles through the write plan at its end, before the gate and without waiting for it. Bets reading is top tier by default and extendable by user setting. The lost-deal pull runs only when a lost-deal source is connected. Gotchas and the check script replace the do-not list.*
 
 ## `skills/weekly-digest/SKILL.md`
+
+*v28 changes: the three Slack post options are three angles on the same signals, with bullets on the market only. The 💬 line follows the Short message intent in `configuration.md`, asked under the first short message and offered for one edition under every later one. Read more is a link on the words. The closing line is optional. No options when readers get pinged nowhere. No trend option when the signals share no pattern. Who it touches needs a team list in About us. The options are named after the tool where readers get pinged: Slack, Teams, or post options for another tool.*
+
+*v27 changes: the topic pass logs each topic's results, findings, signals, sources and picks to the topic log. Every weekly run checks each topic and names at most one cause, in order: no source (search found nothing twice), too broad (findings but no signal over the quiet window), quieter than its pace (no signal for twice the pace, never fewer than 4 runs), or never picked (signals but no pick in 8 runs). A cause is one numbered decision in What this run learned, worded with its fix. The answer is written to the log, and `watch-list.md` changes only on the operator's yes. A missing source or pace shows as a fix in the improve table. Every weekly run logs, a Flash Report included. A same-day rescan updates the day's row and keeps an answer already given. A flag that does not fit in the three decisions waits for the next run.*
+
+*v26 changes: at the first share, the ask to share a new Claude page is part of the read layer confirmation, per `operating-rules.md` §11 After the pick.*
+
+*v25 changes: a not sure answer to a radar name writes nothing to the list, as only the operator's yes adds a company; the name stays on the radar. Step 7 no longer needs to skip radar names.*
+
+*v24 changes: each New on your radar name is asked about once per run, after the gate, with the method's groups, not sure and not a competitor. The answer is written to `competitor-list.md` on the pick, with the changed lines shown. A name asked there is left out of the sort message at the close of the same run. "To watch" is no longer offered as a group, there or in What this run learned.*
 
 *v23 changes: the Read more links on the first-edition sheet point to `docs/using-the-system.md` (the codes) and `docs/faq.md` (memory), since the FAQ left the README.*
 
@@ -338,6 +368,8 @@
 
 ## `templates/monthly-review-template.md`
 
+*v1.6 changes: Section 1 added. The context line opens with the window the review covers, with both dates and the setting.*
+
 *v1.5 changes: group replaces tier, and signal replaces move where it meant what the system finds.*
 
 *v1.4 changes: the monthly edition is called the monthly review everywhere, replacing monthly page.*
@@ -376,6 +408,8 @@
 
 ## `templates/slack-message-template.md`
 
+*v6 changes: the short message has three goals: interest, value without a click, a conversation. The three options are three angles (what happened, the trend, what buyers will hear), and bullets never talk about us. One 💬 line links the market to the company, in an intent the operator sets: none, who it touches, question (default) or action. The intent is asked under the first short message, and the others are offered for one edition under every later one. Read more is a link on the words, never a raw address. The closing line is optional and no longer what makes options differ. Thread replies are named the signal that matters most in analytics. Decided on 8 December 2026, on a past edition rewritten in each version. The drafts are named after the tool where readers get pinged.*
+
 *v5 changes: the monthly edition is called the monthly review everywhere, replacing monthly page.*
 
 *v4 changes: the link and the view counts point to the read layer, whichever it is.*
@@ -395,6 +429,8 @@
 *v1.0 changes: first version. Beliefs and the operator and system roles taken from the product vision; one home per content, no hardcoded IDs and keeping the layers in step moved here from the README.*
 
 ## `docs/data-contract.md`
+
+*v1.9 changes: the Topic log collection, keyed by run date and topic, kept in files on every backend. Fields: run date, topic, results, found, signals, picked, sources, cause, operator choice.*
 
 *v1.8 changes: Competitor Profiles field Tier becomes Group, Tier rationale becomes Group rationale, and Latest move on, Latest move and Latest move graded become Latest signal on, Latest signal and Latest signal graded. A new Renamed fields table lists the old names, which the checks and skills still read. The body section list names Changelog since last scan, as the profile template does. Renamed fields no longer says values do not change: the group values change too. The first run with a gate offers to rename old names in place. Old values include a bare 1 to 5 and Tier N with a name. In the competitor list, group headings and group titles count as old names. Its other text stays as written. Until the rename runs, every skill writes the store's own form.*
 

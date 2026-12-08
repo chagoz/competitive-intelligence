@@ -28,6 +28,19 @@ Sections 4 and 7 are new as of September 2026. Everything else is the shape the 
 
 ---
 
+## Section 1, header stamp and context
+
+Two grey italic lines. The first is the header stamp. The second is the context, and it opens with the window the review covers, with both dates, then the setting it came from:
+
+- Calendar month: *Covers 1 November 2026 to 30 November 2026, calendar month.*
+- Rolling: *Covers 7 November 2026 to 6 December 2026, rolling month.*
+
+The rolling window is the 30 days that end the day before the research pass, here a pass run on 7 December.
+
+The window comes from the Monthly review window setting in `configuration.md`. A review without this line fails the monthly check.
+
+---
+
 ## Section 2, the three things
 
 Exactly three, confirmed at the editorial gate. Not two, not four. Each is a bold lead sentence carrying the finding, then one or two sentences of explanation, as a numbered list.
@@ -147,4 +160,4 @@ Everything in the `language-guidelines.md` Part 1 checklist, plus:
 
 ---
 
-*v1.5*
+*v1.6*

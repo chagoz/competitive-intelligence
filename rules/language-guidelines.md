@@ -27,9 +27,11 @@ Two craft rules follow from having more than one reader group, and they are gene
 The Slack post is not a teaser. It delivers the core message on its own, efficiently, so someone with thirty seconds gets the actual point of the week, not just curiosity about it. The linked document goes deeper, proof, nuance, full picture, it does not hold the headline hostage to earn a click.
 
 Bad: "Big week for competitors. More inside."
-Good: "Groundline's own users just handed us two sales talking points. Read more →"
+Good: "Claimwise shipped 12 national ECGT transpositions." followed by Read more as a link on the words.
 
 No manufactured suspense. Short, driven, self-contained.
+
+Two words name how the short message varies. An **angle** is how the three bullets tell the week: what happened, the trend, or what buyers will hear. The three options are three angles. An **intent** is what the 💬 line after the bullets does: none, who it touches, question, or action. The operator sets the intent. Bullets talk about the market and the buyers, never about us. Shapes and examples: `slack-message-template.md`.
 
 ---
 
@@ -65,7 +67,9 @@ Every section header carries one.
 | 🔑 | Each setup question | Setup questions and the guided path |
 | ▶️ | The next run | Setup, first digest offer |
 | 👋 | The welcome | Setup, the opening message |
-| 📤 | Where editions live | The read layer choice, at the first share, and sharing a Claude page |
+| 📤 | Where editions live | The read layer choice, at the first share, sharing a Claude page, and changing where editions live |
+| 🔔 | Where the short message goes | The question right after the read layer choice, at the first share |
+| 💬 | The line to us in the short message, and its intent | The short message's line after its bullets, and the question that sets its intent |
 | 🗂️ | Sorting your competitors | First digest, closing message |
 | 📈 | Dated log | Signal history |
 | 💚 | Our documented advantage | Where we win |
@@ -332,4 +336,4 @@ Numbered, divider between each item. Team code-tag kept, decoupled from any dire
 
 ---
 
-*v17*
+*v19*
