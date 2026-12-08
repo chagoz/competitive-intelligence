@@ -97,6 +97,8 @@ Each buyer archetype in `about-us.md` carries a key friction evidenced from real
 
 **Lost-deal pull.** Structured and free-text loss-reason fields named in `configuration.md`. It runs only when a lost-deal source is connected (§8). Query both meetings and calls objects for the period and sum them, dedup scheduling-tool pairs by datetime and title. Zero entries excluded, Unknown column always present. **Unattributed losses are not discarded**; they are read as buyer behaviour and feed the market lens.
 
+**Direct competitors to recheck, §1.3.** Read each group 1 entry's route in `competitor-list.md` against the lost deals of the whole recency window, counted back from the day of the research pass, and the evaluations on its profile. This reads further back than the month's pull: query the lost-deal source for the window, or use the deals-lost line on each profile. A loss counts only on the product areas §1.3 sets. Match a name on the list to its name variants on the profile. Two cases go on the sheet, nothing else. An entry on deal evidence whose latest qualifying loss is outside the recency window, and that no active evaluation names, is proposed for a move down. An entry on the operator's call is flagged when a full recency window has passed since the call's date with no qualifying loss and no active evaluation; the line gives the call's date, its reason when one was given, and what the window found. Neither is ever moved by the run. With no lost-deal source connected, skip this check and say so in one line inside the block: a missing record is not evidence against a direct competitor.
+
 **The market lens, §2.6.** A reading pass over evidence already collected, never its own scan. Four inputs: group 5 platforms and where their offer intersects ours, regulatory movement itself, unattributed losses read as buyer behaviour, and prospect-named companies we do not track.
 
 Build the Theme Watch activity matrix in two blocks that never merge. Block one, our theme watches in the order `about-us.md` lists them. Block two, observed in the market, not ours, labelled as such. No promotion rule. The since-last-cycle column is read off the previous edition; nothing new is stored.
@@ -142,6 +144,7 @@ Open with the period and blind-spot line from Step 1. Then five key learning can
 Then three short blocks, each present even when empty:
 
 - **Proposed threat score changes**, or "none"
+- **Direct competitors to recheck**, or "none", or the one skip line from Step 7: one line per entry from Step 7, ending with the question "Keep it direct, or move it?" A keep on a call restamps the call's date. A keep on a proposed move down records the entry as the operator's call, dated that day. A move names the new group. Each answer runs in the write pass: the group 1 entry in `competitor-list.md` is updated, with one Corrections log line for a move. No answer changes nothing, and the gate still closes on the three learnings.
 - **Registry and record corrections made**, or "none"
 - **What this run learned**, or "none", with one italic line: *We noticed these while reading. Confirm them and future editions use them.*; each item in plain words, what was noticed and what to confirm or change (internally: configuration deltas). When the store still uses old names from before an update, one item here offers to rename them, worded and run as in `operating-rules.md` §9, Old names after an update; a yes runs in the write pass, before any profile is republished.
 
@@ -196,7 +199,7 @@ One page per month, never a pair of sibling pages. It holds the three things and
 
 The opening context states the window, with both dates, as Section 1 of the template sets: `Covers 1 November 2026 to 30 November 2026, calendar month.` The check script fails a review without it.
 
-The working record carries what did not make the cut: the two unselected candidates with their reasoning, the lost-deal table, the Theme Watch matrix, coverage gaps, date traps found, and corrections made.
+The working record carries what did not make the cut: the two unselected candidates with their reasoning, the lost-deal table, the direct competitors to recheck with the operator's answers, the Theme Watch matrix, coverage gaps, date traps found, and corrections made.
 
 ### Step 4, pre-flight. Against the payload.
 
@@ -277,4 +280,4 @@ Command: `python3 monthly_check.py page.md --teams "[team names]" --sections "[s
 
 ---
 
-*v17*
+*v18*

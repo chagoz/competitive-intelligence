@@ -103,6 +103,7 @@ Also records any group change made at this gate, with a pointer to where the rea
 Toggle, titled Working record, [month]. Holds the full research pass:
 
 - The lost-deal table for the period, with the unattributed rows kept and read rather than discarded
+- The direct competitors to recheck, each with the operator's answer, or none
 - The Theme Watch activity matrix
 - The key learning candidates that were not selected, with the reasoning both for and against each, so the cut stays visible
 - Follow-ups closed this cycle
@@ -160,4 +161,4 @@ Everything in the `language-guidelines.md` Part 1 checklist, plus:
 
 ---
 
-*v1.6*
+*v1.7*

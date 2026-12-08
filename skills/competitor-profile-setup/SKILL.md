@@ -60,7 +60,7 @@ Apply source honesty tags and the recency filter to everything. Check the incent
 
 ## Group placement
 
-Apply the gate-keeper rule in `analysis-rules.md` §1: group 1, direct, only on a qualifying loss, which is recent within the user's recency window (default 12 months, set in settings) and on the product area the user defines, or on a named appearance in an active evaluation, or on the operator's own call that it is a direct competitor, recorded as such with its date (`analysis-rules.md` §1.3). A loss that fails either condition is recorded on the profile and does not set the group.
+Apply the gate-keeper rule in `analysis-rules.md` §1: group 1, direct, only on a qualifying loss, which is recent within the user's recency window (default 12 months, set in settings) and on the category in `about-us.md` or a nearby product area listed in `configuration.md` Settings, or on a named appearance in an active evaluation, or on the operator's own call that it is a direct competitor, recorded as such with its date (`analysis-rules.md` §1.3). A loss that fails either condition is recorded on the profile and does not set the group.
 
 **What counts as named in an active evaluation, per the amended section 1.** A company the prospect is demonstrably weighing against us: on a shortlist, quoted alongside us, named in a comparison the buyer is running, or recorded in a deal as an alternative. **A single mention in passing is not that.** A company named once is a profile, not a group placement. It lands in the market lens and it stops there until a second independent mention, a loss, or the operator's call. Otherwise place by the group 2 to 5 criteria in §1. Group 5 is the alternatives buyers already use, the platforms and defaults the category sits on or gets absorbed into, recorded as a market signal, never scored on the threat axis by the system, and keeping a score the operator sets.
 
@@ -108,4 +108,4 @@ Open the write step by restating the confirmed group and the confirmed employee 
 
 ---
 
-*v10*
+*v11*

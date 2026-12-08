@@ -144,6 +144,10 @@ Your topics bring in market signals, whoever is behind them. So a company outsid
 
 The run notices. After you pick the three signals, it asks you to keep the company direct or to move it to another group. Until you answer, your choice stands. The system never changes a group on its own.
 
+### Does my call that a company is direct ever run out?
+
+No. Your call stands until you change it. The monthly check looks at it once a year, by default. It asks you once to keep it or move it when a full recency window passed with no deal lost to it on your category or a nearby product area you listed and no prospect weighing it against you. A keep starts the year again. Without a lost-deal source, it never asks.
+
 ### Does a quiet edition mean a quiet market?
 
 Not necessarily. Before every weekly digest and monthly review, the system checks its own search. It checks that it searched the right places and found enough to choose from. When the search fell short, the candidate sheet says so and names the fix, and a monthly review also notes it in the edition. A quiet market is reported only after that check passes.
