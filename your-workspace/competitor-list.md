@@ -27,6 +27,8 @@
 - **Name and category**, what they actually sell, in your own words
 - **Group rationale**, one line, specific to why this company sits in this group. For a direct competitor, start with the route: a lost deal, an evaluation, or your call, with its date. Name the deal or the evaluation when you know it
 - **Escalation trigger** (groups 2 to 5), the line answering what would move it up
+- **Website**, and the date it was last checked
+- **Former names** and **former websites**, and **absorbed into** when another company bought it and you keep both. The system proposes these when it sees a change (`analysis-rules.md` §2.2.3), and writes them on your yes
 - As evidence accumulates, note things like a name variant you've seen it under, or a correction if you find you'd tracked something in error, both keep the list honest over time
 
 ---

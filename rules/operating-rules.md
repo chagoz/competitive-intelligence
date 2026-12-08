@@ -135,7 +135,7 @@ A failed condition is traced to its cause before it is reported, in this order:
 2. **Search execution.** Inputs pass, but the execution test fails: a company or topic returned nothing about it, a query skipped the identifier, or a group 1 company has no live path. Reported as a finding about the run, naming the company or topic.
 3. **Market.** Inputs and execution both pass, and Fill the gate still fails. Only then is the window reported as quiet.
 
-**A repeated quiet market is a cadence question.** When Fill the gate fails on market grounds for two consecutive windows, the run proposes a cadence or scope change, which the operator sets in `configuration.md`, instead of reporting a quiet market a third time. The human decides.
+**A repeated quiet market is a cadence or scope question.** Each weekly digest's record notes, once per window, whether Fill the gate failed on market grounds. The monthly review is not counted. When it did in as many digests in a row as `configuration.md` sets (Quiet digests before a proposal: 2 by default, or 1), this run included, the run proposes one change. The proposal names the failed condition and the input it rests on, with this run's numbers, such as only 2 candidates passed the window and 2 of your 3 direct competitors published nothing. It offers a slower rhythm, set in `configuration.md`, a wider watch, naming the one input to add (a source for a topic, or more competitors), or no change. The thin-run disclosure still shows on every such digest; the proposal is shown with it, never in its place. A digest below the setup test is a setup failure, never a quiet market. A digest that failed on setup or search execution does not count toward the row, and does not break it. After any answer, the count starts again. The human decides.
 
 ### 10.3 Input map
 
@@ -338,4 +338,4 @@ Each publication adds or updates its Read layer addresses row: Output `competito
 
 ---
 
-*v1.20*
+*v1.21*

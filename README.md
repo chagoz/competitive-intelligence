@@ -4,7 +4,7 @@ Competitive intelligence becomes a rhythm every company runs, not a role only bi
 
 ![A 31-second walkthrough: setup, the pick of three signals at the gate, the digest shared with the team, then the scheduled run](docs/media/groundline-teaser.gif)
 
-*Demo with fictional data. Groundline and every company shown are invented; the EU regulation cited is real. [Watch the full walkthrough, 2:15 (MP4)](docs/media/groundline-long.mp4).*
+*Demo with fictional data. Groundline and every company shown are invented; the EU regulation cited is real. [Watch the full walkthrough, 2:15 (MP4)](https://github.com/chagoz/competitive-intelligence/releases/download/demo-media/groundline-long.mp4).*
 
 Market intelligence on every time lens, from weekly signals to long-term trends. A scheduled system does the watching, a human editor in chief does the gating, and every department reads and acts on the same scored truth.
 
@@ -90,7 +90,7 @@ How the week runs, what you decide and how to read each output: [Using the syste
 |---|---|
 | Notion | A place to publish editions. Without it, your team reads on a Claude Doc or a Claude Artifact |
 | Slack, Microsoft Teams or another chat tool | Where you post the short message that links to each edition. With Slack connected, the system also reads reactions and replies |
-| Your CRM (customer relationship management tool) | Lost deals sharpen the system. Drop a closed-lost export or a list of lost deals at setup, or connect a CRM that has a Claude connector for the monthly pull. HubSpot, Salesforce, Pipedrive, Zoho CRM, Attio, Close and others have one: [which CRMs work](docs/faq.md#which-crms-can-the-system-read) |
+| Your CRM (customer relationship management tool) | Lost deals sharpen the system. Drop a closed-lost export or a list of lost deals at setup, or connect a CRM that has a Claude connector for the monthly pull. Attio, Close, HubSpot, Pipedrive, Salesforce, Zoho CRM and others have one: [which CRMs work](docs/faq.md#which-crms-can-the-system-read) |
 
 ## What it costs
 
@@ -104,7 +104,7 @@ The system runs inside your Claude plan, with no separate bill. What it uses is 
 
 The token count looks high, but about 97% of it is cached rereading: at each step, Claude reads the instructions and the conversation again. Claude bills that rereading at a twentieth of the normal input price. That is why 13 million tokens cost about $5, not $50.
 
-On a Max plan, divide the shares by five or by twenty, depending on which Max plan you have. A weekly digest takes about 15 minutes of run time.
+On a Max plan, divide the shares by five or by twenty, depending on which Max plan you have. The research pass of a weekly digest, up to your pick, takes 9 to 18 minutes of run time. We measured it on seven scheduled runs on a large setup in December 2026. Each run opened about 90 to 125 web pages, and no page was refused by a limit.
 
 Other runs: setup, including building your data folder, takes about 6 million tokens, about $2. The monthly review costs a little more than one weekly digest. A month on a large setup, with four weekly digests and one monthly review, stays under 7% of the Pro weekly limit each week.
 

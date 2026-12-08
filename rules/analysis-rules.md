@@ -186,6 +186,25 @@ Inferred, our own read, explicitly stated as opinion
 
 **A name variant is the same company.** Where a company appears under more than one spelling, the variants resolve to the existing profile rather than opening a second one. The competitor list records the variant so a later run does not re-open it.
 
+### 2.2.3 Reference changed, a company that changed identity
+
+**A tracked company can change identity.** It is renamed, bought by another company, or its website now belongs to someone else. A run that treats the old name or website as permanent reports silence, or reports the wrong company.
+
+**Signs of a change.** The registered website redirects to another company's site, or now shows another business. The company announces a new name, or is bought or merged into another company (a corporate event, §2.5), even when it still sells under its own name. Search finds the name only as a former name of another company. The new owner counts only when it sells to the same customers we do, or in the same category. Any other new owner, such as a private equity fund, a holding company or a company in another category, changes the owner, not the company we track: it is a corporate event (§2.5), recorded on the profile, and asks nothing. Every run that opens a company's website checks it for these signs. A sold company's own website often says nothing about its new owner, so the monthly check also searches every company's name, every group, with "acquired", "merged" and "renamed" over the review period, and over the gap since the last monthly check when one was missed. The weekly digest opens group 1 every week and other groups on a change that clears the eventfulness bar, which an acquisition does; the monthly check opens every profile.
+
+**Look back once per company.** A sale or a rename can happen before a company is tracked, or before this check existed, and no later website visit shows it. So the first weekly digest or monthly check that finds a company with no look-back in any run's record searches its name with "acquired", "merged", "renamed" and "formerly" over the past 12 months, whichever group it is in. The run's record keeps the look-back, done or found, so it runs once per company: on the first run after setup, after this check is added, and for each company added later. A change it finds is handled like any other sign, below, even when it falls outside the window, and when it is dated before the window, the decision line says it was found late. Its date stays the date of the change.
+
+**Re-check in the same run, before scoring.** On any sign, open the registered website, then search the name with "acquired", "renamed" or "formerly". Record what was found, with its source and date: the new name, the buyer, or the website's new owner. When no date can be found, use the date of the earliest source that shows the change, as "by [date]". A finding that cannot be tied to the company's current identity is `🟠 Reported`, per §2.2.2. A company whose identity changed is never reported as quiet. A website that now belongs to another business leaves every query at once, before any answer: the run searches the name with its qualifier from the competitor list.
+
+**One decision per company.** When several changes meet, one decision covers them, in this order: bought, then renamed, then website lost. A sale to an owner that does not count is not a decision, so a rename or a lost website at the same time is still asked. A company renamed and bought gets the bought decision, and its new name is kept as a former name. A company renamed with a new website gets the rename decision, and using the new name also replaces the website. The operator decides; the run never applies a change silently. Content documents change only on the operator's yes, with the changed lines shown. The website's checked date in `competitor-list.md` is written whenever the operator confirms that line, at setup or with a reference changed answer.
+- **Renamed.** The new name becomes the name, and the old one is kept as a former name, so a later run resolves to the same company. The profile is renamed in place, and its Evidence Registry rows and read layer addresses follow the new name.
+- **Website lost.** The old website is kept as a former website. The operator gives the new website, or removes the company: it leaves `competitor-list.md`, and its profile and registry rows are kept as history and no longer scanned.
+- **Bought.** Two ways, the operator's choice, set in `configuration.md` (Absorbed competitors). Neither is a default. When it is not yet chosen, the first bought company asks, and the answer is written there as the setting, with the changed line shown. A buyer not yet on the list is added to the bought company's group, on either path, with a new profile created from the bought company's fields.
+  - **Merge into the buyer.** The bought company's signal history rows move to the buyer's profile, each kept with its date and labelled with the former name. Its name and website are kept as former names of the buyer. Its registry rows move to the buyer; a row whose source the buyer already has is kept once, as the buyer's row, with the other row's notes added. One profile and one group from the merge date: of the two companies' groups, the one with the lower number, since the bought company's threat carries over to the buyer.
+  - **Keep both, linked.** Both profiles stay. The bought one is marked absorbed into the buyer in `competitor-list.md` and on both profiles, each naming the other. It keeps its registry rows and its group until the operator moves it, and the buyer's sources may carry its live path.
+
+**Asked once per sign.** An answer of keep as is is kept in the run's record. The same sign is not asked again; a new kind of sign, or a change that differs from the one recorded in the run's record, asks again. The date a sign is seen never counts as new.
+
 ### 2.3 Talk vs implement verdict
 
 Talk, positioning, visibility, advisory, announcement with nothing shipped
@@ -228,7 +247,7 @@ Every research object in this system is company-indexed. That makes category-lev
 
 **It is a reading pass, not a scan.** It runs monthly, over evidence the reality check has already collected. It never triggers its own research.
 
-**Four inputs, all already collected.**
+**Five inputs, all already collected.**
 
 *5 · Alternatives, per §1.* The platforms the category sits on top of or gets absorbed into. The question per entry is where their offer intersects ours.
 
@@ -236,9 +255,11 @@ Every research object in this system is company-indexed. That makes category-lev
 
 *Unattributed losses, read as buyer behaviour.* A loss that names no vendor still names a want. The CRM is already the permanent store; what was missing was the reading.
 
+*Who owns whom.* The sales, mergers and renames of tracked companies found this month (§2.2.3), every new owner included, investors too, and the companies tracked companies bought (§2.5). Read together, they show where the category is consolidating.
+
 *Prospect-named companies we do not track.* Per §1 these now trigger a profile, and they also stand as a market observation regardless of the group outcome.
 
-*Companies in your space are not a fifth input.* A company found by search and not confirmed by the operator (§1.1) is read here as a market observation when the evidence already collected mentions it. It never becomes a group candidate through this pass.
+*Companies in your space are not an input.* A company found by search and not confirmed by the operator (§1.1) is read here as a market observation when the evidence already collected mentions it. It never becomes a group candidate through this pass.
 
 **Two blocks, never merged.** Our theme watches, owned by `about-us.md`, are the company's strategy anchors. Anything observed that does not fit one of them goes in a separate block labelled *observed in the market, not ours*.
 
@@ -399,4 +420,4 @@ Max 3 per document. Only when: (1) connects to an active OKR, (2) implies a conc
 
 ---
 
-*v1.30*
+*v1.31*

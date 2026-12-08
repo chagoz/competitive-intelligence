@@ -73,6 +73,10 @@ It fails if any term in your denylist appears in a tracked file. Fill the
 denylist with your own real names: your company, your people, your customers
 and deals, and the competitors you actually track.
 
+A term may be fine in one place and a leak in any other. Add `@only` and the
+files where it may appear, separated by spaces and relative to the repo root.
+The check then blocks it everywhere else: `a-tool-name @only README.md docs/faq.md`.
+
 `.release-denylist` is gitignored on purpose. Committing it would publish
 exactly the list it is there to protect.
 

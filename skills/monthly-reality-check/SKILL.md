@@ -87,7 +87,7 @@ Each buyer archetype in `about-us.md` carries a key friction evidenced from real
 
 ### Step 6, corporate events and bets
 
-**Corporate events, §2.5.** Funding, acquisition, partnership, integration, senior hire, ownership change and positioning changes are captured on the profile's Signal history table, typed, with an empty Grade. The recency filter applies to the reporting of an event, not to the event itself, so an older event is legitimate standing evidence with its own date.
+**Corporate events, §2.5.** Funding, acquisition, partnership, integration, senior hire, ownership change and positioning changes are captured on the profile's Signal history table, typed, with an empty Grade. The recency filter applies to the reporting of an event, not to the event itself, so an older event is legitimate standing evidence with its own date. Every company, every group, is also searched by name with "acquired", "merged" and "renamed" over the period set in Step 1, from the end of the last monthly check's period when one was missed, since a sold company's own website often says nothing. A company with no identity look-back in any run's record gets the one-time 12-month look-back here (`analysis-rules.md` §2.2.3), and the run's record keeps it.
 
 **Bets, §2.8.** Where a signal shows a competitor's direction, record a bets reading on the profile. Bets reading shows on group 1 profiles by default, and a user setting extends it to all groups: evidence class, conviction, and distance from us measured against the directions and non-goals in `about-us.md`. All three tags or the bet is excluded rather than shown partial. Where our own direction is silent, log the silence for Product rather than guessing. A bet landing on one of Product's open questions is flagged, not scored. **An excluded bet is recorded as excluded**, because a competitor whose direction cannot be evidenced is a finding about that competitor.
 
@@ -99,7 +99,7 @@ Each buyer archetype in `about-us.md` carries a key friction evidenced from real
 
 **Direct competitors to recheck, §1.3.** Read each group 1 entry's route in `competitor-list.md` against the lost deals of the whole recency window, counted back from the day of the research pass, and the evaluations on its profile. This reads further back than the month's pull: query the lost-deal source for the window, or use the deals-lost line on each profile. A loss counts only on the product areas §1.3 sets. Match a name on the list to its name variants on the profile. Two cases go on the sheet, nothing else. An entry on deal evidence whose latest qualifying loss is outside the recency window, and that no active evaluation names, is proposed for a move down. An entry on the operator's call is flagged when a full recency window has passed since the call's date with no qualifying loss and no active evaluation; the line gives the call's date, its reason when one was given, and what the window found. Neither is ever moved by the run. With no lost-deal source connected, skip this check and say so in one line inside the block: a missing record is not evidence against a direct competitor.
 
-**The market lens, §2.6.** A reading pass over evidence already collected, never its own scan. Four inputs: group 5 platforms and where their offer intersects ours, regulatory movement itself, unattributed losses read as buyer behaviour, and prospect-named companies we do not track.
+**The market lens, §2.6.** A reading pass over evidence already collected, never its own scan. Five inputs: group 5 platforms and where their offer intersects ours, regulatory movement itself, unattributed losses read as buyer behaviour, who owns whom (the sales, mergers and renames found in Step 6), and prospect-named companies we do not track.
 
 Build the Theme Watch activity matrix in two blocks that never merge. Block one, our theme watches in the order `about-us.md` lists them. Block two, observed in the market, not ours, labelled as such. No promotion rule. The since-last-cycle column is read off the previous edition; nothing new is stored.
 
@@ -146,7 +146,7 @@ Then three short blocks, each present even when empty:
 - **Proposed threat score changes**, or "none"
 - **Direct competitors to recheck**, or "none", or the one skip line from Step 7: one line per entry from Step 7, ending with the question "Keep it direct, or move it?" A keep on a call restamps the call's date. A keep on a proposed move down records the entry as the operator's call, dated that day. A move names the new group. Each answer runs in the write pass: the group 1 entry in `competitor-list.md` is updated, with one Corrections log line for a move. No answer changes nothing, and the gate still closes on the three learnings.
 - **Registry and record corrections made**, or "none"
-- **What this run learned**, or "none", with one italic line: *We noticed these while reading. Confirm them and future editions use them.*; each item in plain words, what was noticed and what to confirm or change (internally: configuration deltas). When the store still uses old names from before an update, one item here offers to rename them, worded and run as in `operating-rules.md` §9, Old names after an update; a yes runs in the write pass, before any profile is republished.
+- **What this run learned**, or "none", with one italic line: *We noticed these while reading. Confirm them and future editions use them.*; each item in plain words, what was noticed and what to confirm or change (internally: configuration deltas). When the store still uses old names from before an update, one item here offers to rename them, worded and run as in `operating-rules.md` §9, Old names after an update; a yes runs in the write pass, before any profile is republished. A tracked company whose identity changed (`analysis-rules.md` §2.2.3) is asked about here, worded as in the weekly digest's reference changed decision. The answers run in the write pass, before profiles are republished, and a first merge or keep both answer is also written to Absorbed competitors in `configuration.md`, with the changed line shown.
 
 **Order is mechanical, by threat score, highest first.** That order is not a recommendation. Do not mark any candidate as recommended, preferred, or the obvious three. Do not present a pre-selected set for approval.
 
@@ -280,4 +280,4 @@ Command: `python3 monthly_check.py page.md --teams "[team names]" --sections "[s
 
 ---
 
-*v18*
+*v19*

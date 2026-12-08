@@ -156,11 +156,20 @@
 **Nearby product areas that count for direct:** none
 *A lost deal makes a company direct only when it was for your category, as `about-us.md` names it. List nearby product areas here to count their lost deals too, separated by commas. Leave none to count your category only. Rule: `analysis-rules.md` §1.3.*
 
+**Absorbed competitors:** not yet chosen
+*What happens when a company you track is bought by another. One of:*
+- *merge: its history moves to the buyer's profile, dated and labelled with its former name. One profile from then on.*
+- *keep both: both profiles stay, linked to each other. The bought one keeps its group until you move it.*
+*"not yet chosen" means the system asks at the first bought company and keeps your answer here.*
+
 **Monthly review window:** calendar
 *Which period the monthly review covers. One of:*
 - *calendar (default): the previous calendar month, from its first day to its last.*
 - *rolling: the 30 days that end the day before the research pass.*
 *Every monthly review states its window, with both dates, in its opening context.*
+
+**Quiet digests before a proposal:** 2
+*How many quiet weekly digests in a row, counting the current one, before the digest also proposes one change: a slower rhythm, or a wider watch. With 2, the second quiet digest in a row proposes. 2 (default) or 1. A digest that fell short on setup or on its own search does not count: its sheet already names the fix.*
 
 ---
 

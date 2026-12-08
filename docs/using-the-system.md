@@ -103,6 +103,8 @@ A good topic has five parts. Setup proposes them, and you confirm.
 
 A topic missing a part still runs. Your digest names the missing part, with the fix.
 
+Each week the system opens the sources a topic names under Where it moves first, then searches more widely. When it cannot open one, the sheet says so under What this run learned, with the reason.
+
 ### When does a topic come back to me?
 
 Each weekly digest logs what each topic found. A topic comes back to you, after your pick, for one of four reasons:
@@ -148,9 +150,15 @@ The run notices. After you pick the three signals, it asks you to keep the compa
 
 No. Your call stands until you change it. The monthly check looks at it once a year, by default. It asks you once to keep it or move it when a full recency window passed with no deal lost to it on your category or a nearby product area you listed and no prospect weighing it against you. A keep starts the year again. Without a lost-deal source, it never asks.
 
+### What happens when a competitor is renamed or bought?
+
+The system notices when a company you track changes its name, is bought, or loses its website to another business. It checks the company again in the same run, so it never reports it as quiet, and stops searching a website that now belongs to someone else. The first time it checks a company, it also looks back 12 months, so a sale or a rename from before you tracked it is found too. Then it asks you once what to track. When a company is bought, you choose: merge it into the buyer, or keep both, linked. Your first answer becomes your setting in `configuration.md`, under Absorbed competitors. A company bought by an investor, such as a private equity fund, or by a company outside your market, is not asked about: its new owner is recorded on its profile. Nothing on your list changes without your yes. Each month, the monthly check also searches every competitor for a sale or a new name, because a sold company's own website often says nothing. Your monthly review lists them under Who owns whom, with the trend they show.
+
 ### Does a quiet edition mean a quiet market?
 
 Not necessarily. Before every weekly digest and monthly review, the system checks its own search. It checks that it searched the right places and found enough to choose from. When the search fell short, the candidate sheet says so and names the fix, and a monthly review also notes it in the edition. A quiet market is reported only after that check passes.
+
+When the market stays quiet for two digests in a row, the digest still says so, and also proposes one change: run less often, or widen the watch with a source for a topic or more competitors. You choose, or keep things as they are. Set it to one digest in `configuration.md`, under Quiet digests before a proposal.
 
 ## Sharing with your team
 
