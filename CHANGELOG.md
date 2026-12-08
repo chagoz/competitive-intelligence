@@ -6,6 +6,8 @@
 
 ## December 2026
 
+`1.1.1` · 8 December. **The setup guide says how updates reach you in the Claude app.** With Sync automatically on, your copy updates by itself once your fork has the new version. The guide used to say it never did.
+
 `1.1.0` · 8 December. **Your digest finds the best sources for new law and standards topics, and asks before using them.** When such a topic has no source, the next digest suggests the places that publish first on it, right after your pick. The wide search keeps running either way.
 
 `1.0.1` · 8 December. **The demo pictures use the one circle scale.** The setup recap in the demo marks a missing input with ⭕. Every legend keeps its symbols upright, with only the words in italics.
