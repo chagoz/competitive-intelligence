@@ -54,7 +54,7 @@ Each topic needs five things. Skipping the noise floor is the most common failur
 
 Before scanning each cycle, check every topic in order, and treat "nothing this cycle" on a topic as a real, statable finding, not silence.
 
-Each topic starts with the sources it names under Where it moves, before any wider search. A source the run cannot open is named on the sheet, never skipped quietly.
+Each topic starts with the sources it names under Where it moves, before any wider search. A source the run cannot open is named on the sheet, never skipped quietly. When you add a law or standards topic without a source, the next digest finds the places that publish first on it, and asks before using them. You can leave Where it moves empty and let it do that. Other topics work best on the wide search alone.
 
 Each weekly digest logs what each topic found. A topic comes back to you, after your pick, when search finds nothing on it, when everything it finds sits under its noise floor, when it stays quiet for twice its pace, or when you never pick its signals. You choose the fix, or keep it as is.
 

@@ -103,7 +103,7 @@ A good topic has five parts. Setup proposes them, and you confirm.
 
 A topic missing a part still runs. Your digest names the missing part, with the fix.
 
-Each week the system opens the sources a topic names under Where it moves first, then searches more widely. When it cannot open one, the sheet says so under What this run learned, with the reason.
+Each week the system opens the sources a topic names under Where it moves first, then searches more widely. When it cannot open one, the sheet says so under What this run learned, with the reason. When a law or standards topic has no source yet, the digest finds the places that publish first on it, and asks before using them. The wide search keeps running either way. Other topics stay on the wide search alone, which worked best in our tests.
 
 ### When does a topic come back to me?
 

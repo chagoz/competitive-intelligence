@@ -6,6 +6,10 @@
 
 ## December 2026
 
+`1.1.0` · 8 December. **Your digest finds the best sources for new law and standards topics, and asks before using them.** When such a topic has no source, the next digest suggests the places that publish first on it, right after your pick. The wide search keeps running either way.
+
+`1.0.1` · 8 December. **The demo pictures use the one circle scale.** The setup recap in the demo marks a missing input with ⭕. Every legend keeps its symbols upright, with only the words in italics.
+
 `1.0.0` · 8 December. **Each run tells you when a new version is out, and what it brings.** When a newer version exists, the run opens with one line: the version and what it brings. Say **update** and Claude walks you through the steps, one at a time. After an update that asks something of you, your next run opens once with a short note: what changed, what it gives you, and what you do. Other updates show nothing. Setup ends with one line saying so. Each new version is also published on the repository's releases page: on GitHub, click **Watch**, then **Custom**, then **Releases** to get an email. Version numbers start at 1.0.0 from now on, and the first number rises only when you have something to do.
 
 > **What changed:** each run tells you when a new version is out, and what it brings.
