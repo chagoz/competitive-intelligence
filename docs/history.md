@@ -280,6 +280,8 @@
 
 ## `skills/weekly-digest/SKILL.md`
 
+*v34 changes: a regulation topic (laws, rules, standards, licences) with no source gets a source search in Step 3, repeated each run until the operator picks sources: up to four sources, one per kind, each opened and kept only when an item clears the noise floor within its look-back (three months, twelve for an official body, which counts through one dated item that opens when its list needs a browser; a quiet official body reads as quiet, not unread), asked after the pick as one short block per topic, titled Better sources for the topic (use all, use some, or not now, which asks again next run; the wide search always keeps running). Open search keeps running until the answer. Court decisions, public tenders, official statistics, analyst rankings, patents and trademarks stay on the wide search. A gotcha.*
+
 *v33 changes: checks for updates once the stores resolve, per `operating-rules.md` §12, a Flash Report included. An update line or note opens the run's first message, above the candidate sheet.*
 
 *v32 changes: the gate sheet legend keeps its symbols upright, only the words italic. The parity check reads such a legend.*
