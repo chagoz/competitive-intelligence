@@ -46,12 +46,12 @@ These CRMs had a connector in the [Claude connector directory](https://claude.co
 
 | CRM | Where a lost deal shows | Where the reason sits | What to set in `configuration.md` |
 |---|---|---|---|
-| HubSpot | A deal at a closed lost stage | A built-in lost reason field | Your lost reason field, and a notes field if you have one |
-| Salesforce (beta) | An opportunity at a closed lost stage | No standard field. Most teams add a custom loss reason field | Your loss reason field, and a notes field if you have one |
-| Pipedrive | A deal marked lost | Lost reason, typed freely or picked from a list | Lost reason |
-| Zoho CRM | A deal at a closed lost stage | Reason for loss, picked from a list | Reason for loss, and a notes field if you have one |
 | Attio | A deal at a lost stage | No standard field. Add one | The field you added |
 | Close | An opportunity with a lost status | The lost status itself. Teams often make one lost status per reason | The lost status, and a notes field if you have one |
+| HubSpot | A deal at a closed lost stage | A built-in lost reason field | Your lost reason field, and a notes field if you have one |
+| Pipedrive | A deal marked lost | Lost reason, typed freely or picked from a list | Lost reason |
+| Salesforce (beta) | An opportunity at a closed lost stage | No standard field. Most teams add a custom loss reason field | Your loss reason field, and a notes field if you have one |
+| Zoho CRM | A deal at a closed lost stage | Reason for loss, picked from a list | Reason for loss, and a notes field if you have one |
 | Nutshell, Bigin by Zoho CRM, monday.com and others | Check the connector's description | Check your own fields | Your reason fields |
 
 The system reads the lost deals closed in the month the review covers. From each deal it reads two fields:

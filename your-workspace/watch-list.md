@@ -16,7 +16,7 @@ Each topic needs five things. Skipping the noise floor is the most common failur
 
 1. **Why you watch it.** The actual stake, not just interest. Test: name the team that would act if it moved.
 2. **What you scan for.** Specific, checkable signals, not a vague mandate. Test: two people would agree whether an item counts.
-3. **Where it moves.** At least one named source: a regulator's page, a standards body, a changelog. Test: the run can open it.
+3. **Where it moves.** At least one named source: a regulator's page, a standards body, a changelog. Give its address when you have it. Test: the run can open it.
 4. **How often it moves.** Weekly, monthly or quarterly. Test: you would be surprised by a longer silence.
 5. **A stated noise floor.** The thing everyone in your category says or does that would look like a signal but isn't. Test: you can name one claim everyone makes that would not count. Every real topic has one, and naming it up front is what stops a quiet vocabulary trend from being reported as a finding. "Everyone claims to be easy to use" is a noise floor. A claim with no observable change behind it scores low; a documented design change, a permission added, a default flipped, scores high.
 
@@ -36,7 +36,7 @@ Each topic needs five things. Skipping the noise floor is the most common failur
 **What we scan for:**
 **Scores high when:**
 **The noise floor:**
-**Where it moves:**
+**Where it moves:** *source name, and its address when you have it*
 **How often it moves:** weekly | monthly | quarterly
 
 ### Topic 2
@@ -45,7 +45,7 @@ Each topic needs five things. Skipping the noise floor is the most common failur
 **What we scan for:**
 **Scores high when:**
 **The noise floor:**
-**Where it moves:**
+**Where it moves:** *source name, and its address when you have it*
 **How often it moves:** weekly | monthly | quarterly
 
 ---
@@ -53,6 +53,8 @@ Each topic needs five things. Skipping the noise floor is the most common failur
 ## How to use this in your weekly research
 
 Before scanning each cycle, check every topic in order, and treat "nothing this cycle" on a topic as a real, statable finding, not silence.
+
+Each topic starts with the sources it names under Where it moves, before any wider search. A source the run cannot open is named on the sheet, never skipped quietly.
 
 Each weekly digest logs what each topic found. A topic comes back to you, after your pick, when search finds nothing on it, when everything it finds sits under its noise floor, when it stays quiet for twice its pace, or when you never pick its signals. You choose the fix, or keep it as is.
 

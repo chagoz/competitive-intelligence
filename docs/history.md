@@ -4,6 +4,8 @@
 
 ## `rules/analysis-rules.md`
 
+*v1.31 changes: §2.2.3 Reference changed: signs that a tracked company was renamed, absorbed or lost its domain, a re-check in the same run before scoring, never reported as quiet, and the operator's choice of what is tracked. One decision per company, bought before renamed before website lost; a lost website leaves queries at once; the same sign is not asked twice. For a bought company, merge into the buyer or keep both linked, set in `configuration.md`. A sale to an owner outside our market, an investor included, is recorded and not asked. A one-time 12-month look-back per company, and a monthly search of every company for sales, mergers and renames. §2.6 gains Who owns whom as a fifth input.*
+
 *v1.30 changes: §1.3 counts a loss on the category in `about-us.md` or on a nearby product area the operator lists in `configuration.md` Settings, none by default; the match is operator-tunable, not fixed. §1.3 adds Rechecking the operator's call: a call never expires and is never moved by the system; the monthly reality check flags it once a full recency window passes with no qualifying loss and no active evaluation, and a keep restamps its date. A keep on a proposed move down records the entry as the operator's call, dated that day. Neither a flag nor a move down without a lost-deal source. §1.3 also names every other route into group 1 as out: a stated or inferred placement is confirmed once as a call, and a skip leaves the name to sort.*
 
 *v1.29 changes: §1 is Group criteria and §1.3 Groups: group replaces tier, and signal replaces move where it meant what the system finds. A theme watch is where a competitor could cost the company deals or ground.*
@@ -97,6 +99,8 @@
 *v3 changes: the emoji system moved from Part 2 to Part 1 so it governs every document type, and inline markers made an explicit mandatory pre-flight item.*
 
 ## `rules/operating-rules.md`
+
+*v1.21 changes: §10.2 A repeated quiet market: the number of quiet digests in a row before a proposal is a setting, Quiet digests before a proposal, 2 by default or 1. The proposal names the failed condition and its input with the run's numbers, and offers a slower rhythm, a wider watch or no change. Disclosure still shows on every thin digest. Setup and search failures do not count toward the row, and a digest below the setup test is a setup failure. Weekly digests only, once per window. The count restarts after any answer.*
 
 *v1.20 changes: §11 the first-share message no longer mentions one-off formats. Leading with them weakens the habit of finding every edition on the read layer. A one-off format is still made when the operator asks.*
 
@@ -226,6 +230,8 @@
 
 ## `skills/monthly-reality-check/SKILL.md`
 
+*v19 changes: What this run learned asks about a tracked company whose identity changed, worded as in the weekly digest. Step 6 searches every company for sales, mergers and renames over the month and runs the one-time look-back; the market lens reads them as Who owns whom.*
+
 *v18 changes: Step 7 adds Direct competitors to recheck, read against the lost deals of the whole recency window, not only the month's pull, per `analysis-rules.md` §1.3: an evidence entry whose latest qualifying loss left the recency window is proposed for a move down, and an operator's call with no loss or evaluation for a full window is flagged. The sheet carries them as a block, each asking keep or move; answers run in the write pass and the working record keeps them. A keep on a proposed move down records the entry as the operator's call, dated the day of the answer. Skipped with no lost-deal source.*
 
 *v17 changes: the review's post options follow the digest's: three angles, the 💬 line in the operator's intent, and the intent line under the options. They are named after the tool where readers get pinged.*
@@ -259,6 +265,12 @@
 *v3 changes: the research pass writes profiles through the write plan at its end, before the gate and without waiting for it. Bets reading is top tier by default and extendable by user setting. The lost-deal pull runs only when a lost-deal source is connected. Gotchas and the check script replace the do-not list.*
 
 ## `skills/weekly-digest/SKILL.md`
+
+*v31 changes: What this run learned carries a reference changed decision per company whose identity changed (`analysis-rules.md` §2.2.3): absorbed (merge, keep both linked, or keep as is), renamed, or domain lost. Fixed letters, with *(your setting)* marking the setting's option, and what each answer writes. A decision past the three waits and the company is still not quiet. Step 4 checks every opened website for signs. A gotcha on old names and lost domains. Step 2 reads which companies already had the one-time look-back, and Step 4 runs it for the others; a change found late says so.*
+
+*v30 changes: Step 2 counts the quiet digests in a row from earlier run records. When the market has been quiet for as many digests in a row as `configuration.md` sets (2 by default), What this run learned carries one numbered decision, first among the decisions: run less often, widen the watch with a source for a topic or more competitors, or keep it as is. Never on a first digest; asked with the sheet when fewer than three candidates exist. The run's record notes whether the market was quiet, once per window, and the count restarts after any answer.*
+
+*v29 changes: Step 3 opens the sources a topic names under Where it moves before any open search on it. A named source the run could not read is named in What this run learned, like an unread registry source; an address found for a source named without one is offered there to add. The topic log's Sources says when a signal came from the topic's named source. A source counts as unread for the window when it could not be opened, needs a browser to load, or returned only copies older than the window; a source with one page per tracked item is read page by page. The topic pass now points to the watch list's How to use section, whatever its exact title.*
 
 *v28 changes: the three Slack post options are three angles on the same signals, with bullets on the market only. The 💬 line follows the Short message intent in `configuration.md`, asked under the first short message and offered for one edition under every later one. Read more is a link on the words. The closing line is optional. No options when readers get pinged nowhere. No trend option when the signals share no pattern. Who it touches needs a team list in About us. The options are named after the tool where readers get pinged: Slack, Teams, or post options for another tool.*
 
@@ -375,6 +387,8 @@
 *v3: emoji headers specified per section, which they were not in v1 or v2, and inline markers written in as a mandatory list. The original omission is why the first edition improvised its own symbols.*
 
 ## `templates/monthly-review-template.md`
+
+*v1.8 changes: the market lens ends with Who owns whom, the month's sales, mergers and renames of tracked companies and the trend they show.*
 
 *v1.7 changes: the working record holds the direct competitors to recheck, with the operator's answers.*
 

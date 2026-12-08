@@ -68,15 +68,17 @@ Bold thesis line, then prose. Then the source block, grey italic, carrying both 
 
 *New. Full rule: `analysis-rules.md` §2.6.*
 
-**What it holds.** Three to five observations about the category rather than about a company, drawn from the Theme Watch activity matrix in the working record below.
+**What it holds.** Three to five observations about the category rather than about a company, drawn from the Theme Watch activity matrix in the working record below, then Who owns whom, drawn from the profiles' Signal history and not counted in the three to five.
 
-**Where the observations come from.** Four inputs the cycle already collected: the platforms the category sits on, regulatory movement itself, unattributed losses read as buyer behaviour, and companies named by prospects that we do not track.
+**Where the observations come from.** Five inputs the cycle already collected: the platforms the category sits on, regulatory movement itself, unattributed losses read as buyer behaviour, who owns whom, and companies named by prospects that we do not track.
+
+**Who owns whom.** Always present, as the last paragraph of the section, under the bold title **Who owns whom**. One line per tracked company sold, merged or renamed this month, with its date, its new owner or name, and its source, then one line per company a tracked company bought. A deal between two tracked companies is one line. Then, when two or more changes point the same way, one sentence on the trend, for example several carbon tools joining one owner. A change found late by the look-back is listed once, marked found late. If nothing changed, one grey line: *No tracked company changed owner or name this month.*
 
 **Labelling.** An observation from the not-ours block of the matrix says so in the sentence. Never presented as one of our theme watches. The reader must be able to tell the difference between the market moving and us moving.
 
 **Why it sits here.** After the company learnings and before the opportunities, because an opportunity should be able to draw on both.
 
-**If nothing moved.** One grey line saying so. Do not pad it to reach three. A genuinely quiet category is a finding. For an adjacent, partner or emerging competitor, moved means a change that clears the eventfulness bar (`analysis-rules.md` §1, set in `configuration.md`); a claim with no observable change behind it does not count. Group 1 always appears.
+**If nothing moved.** One grey line saying so, and Who owns whom still follows. Do not pad it to reach three. A genuinely quiet category is a finding. For an adjacent, partner or emerging competitor, moved means a change that clears the eventfulness bar (`analysis-rules.md` §1, set in `configuration.md`); a claim with no observable change behind it does not count. Group 1 always appears.
 
 ---
 
@@ -155,10 +157,11 @@ Everything in the `language-guidelines.md` Part 1 checklist, plus:
 - Every source line carries both axes, the origin chip, the date and the certainty chip
 - No inline marker used as a section header
 - The market lens labels its not-ours observations
+- The market lens ends with Who owns whom, or its grey none line
 - The working record is a toggle, not a sibling page
 - One authority date, in the footer
 - No em dashes, scanned before saving
 
 ---
 
-*v1.7*
+*v1.8*

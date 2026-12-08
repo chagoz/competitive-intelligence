@@ -13,6 +13,8 @@ Status: "locked" = decided, "open" = still being settled.
 | "What's for us" line | off | configuration.md Settings, shape in the slack template; the short message's action intent needs it on | locked |
 | Short message intent | question, asked under the first short message | configuration.md Settings, shapes in the slack template | locked |
 | Monthly review window | calendar: the previous calendar month. Rolling: the 30 days that end the day before the research pass | configuration.md Settings, used by operating-rules §8 | locked |
+| Absorbed competitors | not yet chosen, asked at the first bought company: merge into the buyer, or keep both, linked | configuration.md Settings, used by analysis-rules §2.2.3 | locked |
+| Quiet digests before a proposal | 2: the second quiet weekly digest in a row proposes a slower rhythm or a wider watch. Can be 1 | configuration.md Settings, used by operating-rules §10.2 | locked |
 | Lost-deal pull | on when a source is configured | operating-rules §8 + configuration.md | open (source types) |
 | Nearby product areas that count for direct | none: only the category in about-us.md counts | configuration.md Settings, used by analysis-rules §1.3 | locked |
 | Role word | "operator" (convention, not per-operator) | all skills | locked |
