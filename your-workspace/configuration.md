@@ -153,6 +153,9 @@
 - *action: one action for one team, the edition's What's for us action. Needs the What's for us line switched on.*
 *"not yet chosen" means the system asks under your next short message, with this edition's line in each intent it can write. It asks at most twice, then removes "not yet chosen" and keeps the value. Every later message names the intent it used and offers the others for that edition only. When the intent cannot be written, because About us or the What's for us setting lacks what it needs, the line is left out and the run says why. Shape and examples: `slack-message-template.md`.*
 
+**Nearby product areas that count for direct:** none
+*A lost deal makes a company direct only when it was for your category, as `about-us.md` names it. List nearby product areas here to count their lost deals too, separated by commas. Leave none to count your category only. Rule: `analysis-rules.md` §1.3.*
+
 **Monthly review window:** calendar
 *Which period the monthly review covers. One of:*
 - *calendar (default): the previous calendar month, from its first day to its last.*

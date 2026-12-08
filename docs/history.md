@@ -4,6 +4,8 @@
 
 ## `rules/analysis-rules.md`
 
+*v1.30 changes: §1.3 counts a loss on the category in `about-us.md` or on a nearby product area the operator lists in `configuration.md` Settings, none by default; the match is operator-tunable, not fixed. §1.3 adds Rechecking the operator's call: a call never expires and is never moved by the system; the monthly reality check flags it once a full recency window passes with no qualifying loss and no active evaluation, and a keep restamps its date. A keep on a proposed move down records the entry as the operator's call, dated that day. Neither a flag nor a move down without a lost-deal source. §1.3 also names every other route into group 1 as out: a stated or inferred placement is confirmed once as a call, and a skip leaves the name to sort.*
+
 *v1.29 changes: §1 is Group criteria and §1.3 Groups: group replaces tier, and signal replaces move where it meant what the system finds. A theme watch is where a competitor could cost the company deals or ground.*
 
 *v1.28 changes: §1 Tier 5 keeps a threat score the operator sets. The system still never proposes one.*
@@ -142,6 +144,8 @@
 
 ## `skills/ci-system-setup/SKILL.md`
 
+*v25 changes: a name placed direct in a file with no deal behind it, answered no or skipped at the one-line confirmation, stays to sort, never direct.*
+
 *v24 changes: Part A adds `topic-log.csv` to the data folder. The topic confirmation proposes where each topic moves and how often, read from what setup found, with no new question.*
 
 *v23 changes: the welcome's Read more link points to `docs/using-the-system.md`, which replaces `docs/how-it-works.md`.*
@@ -202,6 +206,8 @@
 
 ## `skills/competitor-profile-setup/SKILL.md`
 
+*v11 changes: a qualifying loss is on the category in `about-us.md` or a nearby product area listed in `configuration.md` Settings, per `analysis-rules.md` §1.3.*
+
 *v10 changes: group replaces tier, and signal replaces move where it meant what the system finds. It reads operating-rules §9 for the form a value takes while a store still uses old names.*
 
 *v9 changes: a new profile on a Claude Artifact is one more view on the profiles page, and gets its latest-move fields from its latest move.*
@@ -219,6 +225,8 @@
 *v3 changes: route-first added. The gate-keeper rule now names the qualifying-loss definition in analysis-rules.md §1, with the recency window as a user setting, default 12 months. The do-not list is replaced by gotchas.*
 
 ## `skills/monthly-reality-check/SKILL.md`
+
+*v18 changes: Step 7 adds Direct competitors to recheck, read against the lost deals of the whole recency window, not only the month's pull, per `analysis-rules.md` §1.3: an evidence entry whose latest qualifying loss left the recency window is proposed for a move down, and an operator's call with no loss or evaluation for a full window is flagged. The sheet carries them as a block, each asking keep or move; answers run in the write pass and the working record keeps them. A keep on a proposed move down records the entry as the operator's call, dated the day of the answer. Skipped with no lost-deal source.*
 
 *v17 changes: the review's post options follow the digest's: three angles, the 💬 line in the operator's intent, and the intent line under the options. They are named after the tool where readers get pinged.*
 
@@ -367,6 +375,8 @@
 *v3: emoji headers specified per section, which they were not in v1 or v2, and inline markers written in as a mandatory list. The original omission is why the first edition improvised its own symbols.*
 
 ## `templates/monthly-review-template.md`
+
+*v1.7 changes: the working record holds the direct competitors to recheck, with the operator's answers.*
 
 *v1.6 changes: Section 1 added. The context line opens with the window the review covers, with both dates and the setting.*
 

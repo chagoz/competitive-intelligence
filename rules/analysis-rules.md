@@ -57,9 +57,13 @@ Each pass cites its source. A check with no source fails. The score is the numbe
 
 **The operator's call.** The operator may place a company in group 1 on their own judgment, as a priority or obvious competitor, with no deal evidence. The call is recorded as such, with its date and a one-line reason when one is given, and it counts as direct everywhere direct counts, the first digest included. Anything can be direct on the operator's call, a tool or a default included: a call on a group 5 kind of entry places it in group 1 and it is then scored like any direct competitor. Losing the qualification, below, does not apply to it: a call stands until the operator changes it.
 
-**What counts as a qualifying loss.** Two conditions, both required. Recent: the deal closed lost within the recency window, counted back from the day the group is reviewed. The window defaults to 12 months and is set in the user's settings, which offer other windows. On the product area: the deal was for the product area the user defines in their settings. A loss that fails either condition stays on the profile with its date and counts in the deals-lost line, but it does not set the group.
+**What counts as a qualifying loss.** Two conditions, both required. Recent: the deal closed lost within the recency window, counted back from the day the group is reviewed. The window defaults to 12 months and is set in the user's settings, which offer other windows. On the product area: the deal was for the category named in `about-us.md`, or for a nearby product area the operator listed in `configuration.md` Settings, under Nearby product areas that count for direct. The default lists none, so only the category counts. A loss that fails either condition stays on the profile with its date and counts in the deals-lost line, but it does not set the group.
 
-**Losing the qualification.** A group 1 company whose most recent qualifying loss passes the recency window, and that is not named in an active evaluation, is proposed for a move down at the next monthly reality check. Proposed, never moved automatically: group changes belong to the human.
+**Losing the qualification.** A group 1 company whose most recent qualifying loss passes the recency window, and that is not named in an active evaluation, is proposed for a move down at the next monthly reality check. Proposed, never moved automatically: group changes belong to the human. When the operator keeps it, it is recorded as the operator's call, dated the day of the answer, with its last loss kept on the entry, and is rechecked as a call from then on.
+
+**Rechecking the operator's call.** A call does not expire, and the system never moves it. The monthly reality check flags a call when a full recency window has passed since the call's date, and no qualifying loss to the company and no active evaluation naming it fall inside the recency window counted back from the day of the check. The flag shows the call's date, its reason when one was given, and what the window found. It asks the operator once to keep the call or move the company. A keep restamps the call's date, so the next flag comes only after another full window. No answer leaves the call as it is, and the flag shows again at the next check. With no lost-deal source connected (`operating-rules.md` §8), neither a flag nor a move down is raised: a missing record is not evidence against a direct competitor.
+
+**Every other route is out.** A group 1 placement inferred from category or likeness, carried over from a file, or stated with no deal, evaluation or call behind it is not a route. Setup confirms such a name once as the operator's call. A no or a skip leaves it under To sort.
 
 **What counts as named in an active evaluation.** A company the prospect is demonstrably weighing against us: named on a shortlist, quoted alongside us, named in a comparison the buyer is running, or recorded in a deal as an alternative under consideration. A single mention in passing is not that.
 
@@ -395,4 +399,4 @@ Max 3 per document. Only when: (1) connects to an active OKR, (2) implies a conc
 
 ---
 
-*v1.29*
+*v1.30*

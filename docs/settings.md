@@ -14,7 +14,7 @@ Status: "locked" = decided, "open" = still being settled.
 | Short message intent | question, asked under the first short message | configuration.md Settings, shapes in the slack template | locked |
 | Monthly review window | calendar: the previous calendar month. Rolling: the 30 days that end the day before the research pass | configuration.md Settings, used by operating-rules §8 | locked |
 | Lost-deal pull | on when a source is configured | operating-rules §8 + configuration.md | open (source types) |
-| Qualifying-loss category match | fixed exact-match | analysis-rules §1 | open |
+| Nearby product areas that count for direct | none: only the category in about-us.md counts | configuration.md Settings, used by analysis-rules §1.3 | locked |
 | Role word | "operator" (convention, not per-operator) | all skills | locked |
 
 ## Operator content
