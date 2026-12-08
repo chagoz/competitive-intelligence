@@ -88,9 +88,11 @@ Every section header carries one.
 
 **🌐 added September 2026.** The market lens had no symbol, so an edition borrowed 🔴, which is an inline marker meaning high threat. A symbol carrying two meanings breaks the rule the whole visual language rests on.
 
-**🔑 and ▶️ added November 2026, for the setup snapshot.** Setup readiness grades inputs 🟢 Good · 🟡 Thin · ⚪ Missing, which reuses two inline marker colours, 🟡 and ⚪. Accepted as a setup-only exception, because readiness never shows next to a threat score; the legend sits above the table.
+**🔑 and ▶️ added November 2026, for the setup snapshot.** They mark its sections; the setup grades follow the one circle scale below.
 
-**❗, ➕ and ℹ️ added November 2026, for the first digest.** The low-quality warning first marked a good-practice gap 🟡, which already means moderate threat in the scores a few lines below. ➕ replaced it, so no symbol carries two meanings on one sheet. The markers now sit in the digest's How you can improve quality today table, with the legend above it like any other.
+**One circle scale, December 2026.** A coloured circle on a threat score or a setup grade means a level of attention, the same in every output: 🔴 and ⭕ act now, 🟡 keep an eye on it, ⚪ calm, nothing happening, 🟢 ready. Threat uses 🔴 High, 🟡 Moderate and ⚪ Low. Setup readiness uses 🟢 Good, 🟡 Thin and ⭕ Missing. 🟢 means Good input and only that: it never marks a threat, and ⚪ never marks an input. ⭕ is hollow because something is absent, and it is an alert. Missing used to be ⚪, which also meant calm for a threat, so a stranger could read a gap as fine; it moved to ⭕, and the setup exception is gone. ⚪ draws no attention on purpose: a Low threat tag is grey on every read layer. 🟡 means keep an eye on it in both places, so a moderate threat and a thin input share it on purpose: the level is the same. Certainty keeps its own chips, ✅ 🟠 ◽, always written with their word.
+
+**❗, ➕ and ℹ️ added November 2026, for the first digest.** The low-quality warning first marked a good-practice gap 🟡, which already means moderate threat in the scores a few lines below. ➕ replaced it, so no symbol carries two meanings on one sheet. A thin setup input keeps 🟡, since it asks for the same level of attention (One circle scale, above). The markers now sit in the digest's How you can improve quality today table, with the legend above it like any other.
 
 #### Inline markers, mandatory and never skipped
 
@@ -99,8 +101,10 @@ Every section header carries one.
 | Symbol | Means |
 |---|---|
 | 🔴 | High threat, 4 to 5 |
-| 🟡 | Moderate threat, 3 |
+| 🟡 | Moderate threat, 3; in the setup recap, Thin input |
 | ⚪ | Low threat, 1 to 2 |
+| ⭕ | Setup readiness: Missing, an alert, the input is not there yet (setup recap only) |
+| 🟢 | Setup readiness: Good, the input is enough (setup recap only) |
 | 🗣️ | Verdict: Talk, announced or claimed, nothing verified as shipped |
 | 🔧 | Verdict: Implement, verified as running or shipped |
 | 🔥 | Flame-level signal, the sharpest thing in the document |
@@ -170,7 +174,7 @@ If any item is unchecked, the document is not finished.
 
 ### Visual language legend rule
 
-Any table, matrix, or element using colour codes or symbols gets a grey italic legend directly above it, before the element, not below. Reading order: know the code, then read the table.
+Any table, matrix, or element using colour codes or symbols gets a grey italic legend directly above it, before the element, not below. Reading order: know the code, then read the table. The symbols in a legend stay upright: only the words are italic, since italic slants and blurs an emoji. On a surface that cannot mix the two in one line, the legend is set upright.
 
 Example score legend: 🗣️ Talk (announced, not shipped) · 🔧 Implement (verified, shipped) · 🔴 High (4-5) · 🟡 Moderate (3) · ⚪ Low (1-2)
 
@@ -336,4 +340,4 @@ Numbered, divider between each item. Team code-tag kept, decoupled from any dire
 
 ---
 
-*v19*
+*v20*

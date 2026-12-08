@@ -41,6 +41,8 @@ Route before reading anything else. The routing is the same in every skill: conf
 
 **If a configuration value is missing, unconfirmed, or does not match the workspace:** find the object through the Data table in `configuration.md`, per `operating-rules.md` §11, show what you found, and ask the operator to confirm before proceeding. If the data folder, the path or the Notion title does not resolve, stop and name the field in `configuration.md` and the exact value you tried, rather than running thin on a missing resource. **Change `configuration.md` only after the operator confirms in chat**, per `operating-rules.md` §11. Never fetch a record by a remembered ID. **Resolve every store before research**, per `operating-rules.md` §11. It says how to check each store's shape, and what a missing, misshaped or empty store stops.
 
+**Check for updates once the stores resolve**, per `operating-rules.md` §12, reading the installed version kept in the latest earlier run's record. When an update line or an update note is due, it opens the run's first message, above everything else. Otherwise nothing about updates shows. The check never stops the run, asks nothing, and writes only the installed version, in the run's record.
+
 ### Step 1, set the window
 
 Set the window per `analysis-rules.md` §2.1. It runs from where the previous window ended to the moment this run starts, so read the previous digest's window before assuming a Tuesday to Monday shape.
@@ -154,7 +156,7 @@ The warning is one line with the counts, never a list: the list lives once, in H
 - Then a divider (`---`), the title **First edition scan [window start date] to [window end date]**, then one italic line on what the scan does not cover, *Anything published after [window end date] is not in this edition.*, then one italic line, *Here are the insights we caught. Pick the three most interesting for your team: they lead the edition.*, then the legend of the codes the candidates use, in italic, with a Read more link to the Reading the outputs section of `docs/using-the-system.md`, built from the System repository address in `configuration.md`, or, while that line is missing or still the example, from the `repository` field of the plugin's `.claude-plugin/plugin.json` (a full address, since the sheet is read outside the repo):
 
 ```
-*🗣️ Talk: announced, not shipped · 🔧 Implement: shipped · 🔴 High · 🟡 Moderate · ⚪ Low threat · Self-declared: the company's own words · Independent, verified: a third party* [Read more]([System repository]/blob/main/docs/using-the-system.md#reading-the-outputs)
+🗣️ *Talk: announced, not shipped* · 🔧 *Implement: shipped* · 🔴 *High* · 🟡 *Moderate* · ⚪ *Low threat* · *Self-declared: the company's own words* · *Independent, verified: a third party* [Read more]([System repository]/blob/main/docs/using-the-system.md#reading-the-outputs)
 ```
 
 and the candidates. The check script reads this title in place of the window line.
@@ -507,7 +509,7 @@ if a.mode == "parity":
     for i, line in enumerate(r.splitlines(), 1):
         need(chr(8212) not in line, f"rendered: em dash on line {i}")
     need(heads(t) == heads(r), f"section headings differ: source {heads(t)} vs rendered {heads(r)}")
-    legends = lambda x: [" ".join(re.sub(r"^\s*(?:>\s*)?(?:\d+\.\s+|[-*]\s+)?", "", l).replace("**", "").strip(" *_").split()) for l in x.splitlines() if " · " in l and not re.search(r"\d/5", l)]
+    legends = lambda x: [" ".join(re.sub(r"^\s*(?:>\s*)?(?:\d+\.\s+|[-*]\s+)?", "", l).replace("*", "").strip(" _").split()) for l in x.splitlines() if " · " in l and not re.search(r"\d/5", l)]
     need(legends(t) == legends(r), "legend lines differ between source and rendered")
     need([" ".join(x.split()) for x in scores(t)] == [" ".join(x.split()) for x in scores(r)], "scores or their order differ between source and rendered")
     marks = lambda x: re.findall(r"✏|🚩|✅|💚|⚠|So what for us", x.replace("\ufe0f", ""))
@@ -559,4 +561,4 @@ Command, parity, after publishing to a read layer: `python3 digest_check.py pari
 
 ---
 
-*v31*
+*v33*

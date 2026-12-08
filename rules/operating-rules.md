@@ -338,4 +338,31 @@ Each publication adds or updates its Read layer addresses row: Output `competito
 
 ---
 
-*v1.21*
+## 12. Updates
+
+**Which runs check.** The weekly digest, a flash report, the monthly reality check, a competitive mission and a competitor profile setup check for updates once, at the start of the run, after the stores resolve and before any research. Setup does not check: it tells the operator in one line that runs will say when a new version is out.
+
+**What the run reads.** Three versions, each the `version` field of a `.claude-plugin/plugin.json`:
+- **Installed:** the plugin's own `plugin.json`.
+- **Last run:** the installed version kept in the latest earlier record of a weekly digest, a flash report or a monthly reality check. A record from before this check keeps none.
+- **Newest:** the `plugin.json` on the main branch of the repository named in the `repository` field of the plugin's own `plugin.json`, never the System repository line, which can name a fork that lags behind. On GitHub, read it from its raw address: `https://raw.githubusercontent.com/[owner]/[repository]/main/.claude-plugin/plugin.json`.
+
+Versions compare number by number, so 1.10.0 is newer than 1.9.0. The record of a weekly digest, a flash report or a monthly reality check keeps the installed version. A competitive mission and a competitor profile setup keep none: they show the update line only, never an update note.
+
+**What a version number means.** The first number rises for a major update: the operator has something to do, or the system judges differently. The middle number rises for a minor update: something new or changed that the operator sees, with nothing to do. The last number rises for a fix. `CONTRIBUTING.md` owns the scheme.
+
+**After a major update, the run opens with its update note.** When the installed version's first number is higher than the last run's, the run's first message opens with the update note of each major version in between, taken from `CHANGELOG.md` in the plugin, oldest first. Each note opens with one line, `**New in version [version]:** [its headline]`, the headline being the bold first sentence of its entry. Its three lines follow, What changed, What it gives you and What you do, copied as written. It shows once, since this run's record keeps the new version. A minor update or a fix shows nothing. A run whose last run kept no version shows nothing.
+
+**Before an update, one line.** When the newest version is higher than the installed one, the run's first message opens with one line, above any update note. On a run with a gate, the line and the note open the candidate sheet, since a scheduled research pass shows nothing before it.
+
+`**Update available.** Version [newest] is out: [headline]. Say **update** and I'll walk you through it.`
+
+The headline is the bold first sentence of an entry in the repository's `CHANGELOG.md`, read from its raw address. It comes from the highest major version above the installed one, when there is one, since that update asks something of the operator. Otherwise it comes from the newest version above the installed one whose last number is 0, since a fix rarely means anything to the operator, or from the newest version when every version above is a fix. When a major version lies above the installed one, the line opens `**Update available, with something for you to do.**` instead. When the headline cannot be read, the line gives the version and the invitation only.
+
+**Walking through an update.** When the operator says update, at any point in the conversation, show the steps of Getting updates in the plugin's `docs/setup-guide.md`, one at a time. Start with the Claude app steps, since most operators install there. Show one step, in plain words, and wait for the operator to say done before the next. When the operator says they use Claude Code or installed from a file, switch to those steps. After the last step, say that the next run will open on the new version, with its note when it asks something of them. Never say an update is done: the system cannot see the operator's plugin settings. The walk-through changes no file and does not hold up the run: when it comes before the pick, the gate still waits for the pick.
+
+**Nothing extra otherwise.** When the versions are equal, or when the newest version cannot be read (no connection, a blocked address, a missing field), the run shows nothing about updates and goes on. An update check never stops a run, never asks a question, and never changes a file.
+
+---
+
+*v1.22*

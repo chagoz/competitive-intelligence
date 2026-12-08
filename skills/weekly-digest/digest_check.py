@@ -79,7 +79,7 @@ if a.mode == "parity":
     for i, line in enumerate(r.splitlines(), 1):
         need(chr(8212) not in line, f"rendered: em dash on line {i}")
     need(heads(t) == heads(r), f"section headings differ: source {heads(t)} vs rendered {heads(r)}")
-    legends = lambda x: [" ".join(re.sub(r"^\s*(?:>\s*)?(?:\d+\.\s+|[-*]\s+)?", "", l).replace("**", "").strip(" *_").split()) for l in x.splitlines() if " · " in l and not re.search(r"\d/5", l)]
+    legends = lambda x: [" ".join(re.sub(r"^\s*(?:>\s*)?(?:\d+\.\s+|[-*]\s+)?", "", l).replace("*", "").strip(" _").split()) for l in x.splitlines() if " · " in l and not re.search(r"\d/5", l)]
     need(legends(t) == legends(r), "legend lines differ between source and rendered")
     need([" ".join(x.split()) for x in scores(t)] == [" ".join(x.split()) for x in scores(r)], "scores or their order differ between source and rendered")
     marks = lambda x: re.findall(r"✏|🚩|✅|💚|⚠|So what for us", x.replace("\ufe0f", ""))

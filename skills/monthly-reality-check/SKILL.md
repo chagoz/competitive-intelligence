@@ -43,6 +43,8 @@ Route before reading anything else.
 
 **If a configuration value is missing, unconfirmed, or does not match the workspace:** find the object through the Data table in `configuration.md`, per `operating-rules.md` §11, show what you found, and ask the operator to confirm before writing anything. If the data folder, the path or the Notion title does not resolve, stop and name the field in `configuration.md` and the exact value you tried, rather than running thin on a missing resource. **Change `configuration.md` only after the operator confirms in chat**, per `operating-rules.md` §11. **Resolve every store before research**, per `operating-rules.md` §11. It says how to check each store's shape, and what a missing, misshaped or empty store stops.
 
+**Check for updates once the stores resolve**, per `operating-rules.md` §12, reading the installed version kept in the latest earlier run's record. When an update line or an update note is due, it opens the run's first message, above everything else. Otherwise nothing about updates shows. The check never stops the run, asks nothing, and writes only the installed version, in the run's record.
+
 On the Notion backend, if any edit fails with "can't edit page on block with an archived ancestor," stop and flag it. Do not silently write elsewhere. This usually means the title matched more than one page and the wrong one got confirmed. On the files backend, the same rule holds for a path that resolves to more than one file.
 
 If no lost-deal source is connected (§8) or the lost-deal fields are not set, skip the lost-deal pull entirely and say so explicitly in the output. Never fail the whole run over a missing pull.
@@ -280,4 +282,4 @@ Command: `python3 monthly_check.py page.md --teams "[team names]" --sections "[s
 
 ---
 
-*v19*
+*v20*

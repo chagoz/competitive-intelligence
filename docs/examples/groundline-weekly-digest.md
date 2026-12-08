@@ -8,7 +8,7 @@
 
 *🌿 A loud week on ECGT, the EU directive on Empowering Consumers for the Green Transition. Covering 23 to 29 November 2026. Anything from 30 November to publication is not covered yet.*
 
-*Legend: 🗣️ Talk (announced, not shipped) · 🔧 Implement (verified, shipped) · 🔴 High 4-5 · 🟡 Moderate 3 · ⚪ Low 1-2.*
+*Legend:* 🗣️ *Talk (announced, not shipped)* · 🔧 *Implement (verified, shipped)* · 🔴 *High 4-5* · 🟡 *Moderate 3* · ⚪ *Low 1-2.*
 
 ---
 
