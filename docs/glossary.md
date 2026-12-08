@@ -44,6 +44,7 @@
 | Signal | Something a competitor or your market did, found by the system, with its date and its source |
 | Talk and Implement | The first mark on a signal: is it real yet? 🗣️ Talk means announced or claimed, with nothing verified as shipped. 🔧 Implement means verified as shipped |
 | High, Moderate, Low | The second mark on a signal: how much it could hurt you. 🔴 High is 4 to 5, 🟡 Moderate is 3, ⚪ Low is 1 to 2 |
+| Good, Thin, Missing | How setup grades each input before your first digest. 🟢 Good is enough, 🟡 Thin needs a little more, ⭕ Missing is an alert: it is not there yet. The circles mean the same level of attention as on a threat score |
 | Self-declared and Independent, verified | The source tags: who is speaking. Self-declared is the company's own words, such as its site, its press release or its post. Independent, verified is a third party with no reason to favour the company |
 | Corporate event | Funding, an acquisition, a partnership, a senior hire. Recorded with its date, never scored |
 | Scored truth | The shared picture every department reads: each signal with its two marks, so everyone reads the same facts with the same weight |

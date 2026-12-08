@@ -6,6 +6,16 @@
 
 ## December 2026
 
+`1.0.0` · 8 December. **Each run tells you when a new version is out, and what it brings.** When a newer version exists, the run opens with one line: the version and what it brings. Say **update** and Claude walks you through the steps, one at a time. After an update that asks something of you, your next run opens once with a short note: what changed, what it gives you, and what you do. Other updates show nothing. Setup ends with one line saying so. Each new version is also published on the repository's releases page: on GitHub, click **Watch**, then **Custom**, then **Releases** to get an email. Version numbers start at 1.0.0 from now on, and the first number rises only when you have something to do.
+
+> **What changed:** each run tells you when a new version is out, and what it brings.
+>
+> **What it gives you:** you never run an old copy without knowing it.
+>
+> **What you do:** nothing. Following the releases on GitHub is optional.
+
+`0.15.0` · 8 December. **One circle scale: each circle means the same level of attention everywhere.** 🔴 and ⭕ ask you to act now, 🟡 to keep an eye on it, ⚪ is calm, 🟢 is ready. A missing setup input is now ⭕, an alert, so ⚪ only ever means a calm Low threat and a gap never reads as fine. Symbols in a legend stay upright, only the words are italic.
+
 `0.14.2` · 8 December. **The release check can allow a term in named files only.** Add `@only` and the files after a denylist term: it passes there and blocks everywhere else. CRM names are now listed in alphabetical order.
 
 `0.14.1` · 8 December. **The full walkthrough link points to the Demo media release.** The video now opens from the releases page.

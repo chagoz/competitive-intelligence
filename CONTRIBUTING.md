@@ -49,16 +49,41 @@ you would hand to a user.
 `main` carries one version, in `.claude-plugin/plugin.json`. An installed copy
 compares it with its own version to tell that an update exists.
 
-- **Patch**, 0.1.0 to 0.1.1: a fix that changes nothing the system decides,
-  such as a broken link.
-- **Minor**, 0.1.0 to 0.2.0: a change to what the system does or what an
-  operator sees.
-- **Major**, 0.x to 1.0: a change that asks operators to change their own
-  files.
+Each number says what the update asks of an operator:
+
+- **Major**, 1.4.2 to 2.0.0: the operator has something to do, such as adding
+  a line to their own files, or the system judges differently, such as a new
+  rule for placing or scoring a competitor.
+- **Minor**, 1.4.2 to 1.5.0: something new or changed that the operator sees,
+  with nothing to do.
+- **Fix**, 1.4.2 to 1.4.3: a fix that changes nothing the system decides, such
+  as a broken link.
 
 Raise the version in `plugin.json` and add its `CHANGELOG.md` entry in the same
-commit. The entry starts with the version and the date. Each file keeps its own
-version stamp, which is separate.
+commit. The entry starts with the version and the date, then one bold sentence:
+its headline. Write the headline for operators: runs show it to them when the
+version is out. Each file keeps its own version stamp, which is separate.
+
+A major entry also carries its update note, three lines under the entry. Runs
+show it once to every operator who updates (`rules/operating-rules.md` §12), so
+write it for them, in plain words:
+
+```
+> **What changed:** one sentence.
+>
+> **What it gives you:** one sentence.
+>
+> **What you do:** the one step, or "Nothing, the next run does it for you."
+```
+
+## Publishing a release
+
+When the version in `plugin.json` changes on the public repository's main
+branch, a GitHub workflow (`.github/workflows/publish-release.yml`) publishes a
+GitHub release named after the version. Its notes are that version's
+`CHANGELOG.md` entry, with a link to Getting updates. Operators who follow the
+repository's releases get them by email. The workflow runs only on the public
+repository: a fork or a private copy never publishes.
 
 ## Before you open a pull request
 

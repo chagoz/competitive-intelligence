@@ -118,7 +118,7 @@ These are templates. Setup writes your own copies into the data folder in your C
 | File | What it holds |
 |---|---|
 | `analysis-rules.md` | Who counts as a competitor and in which group, how research is done, how signals are scored, and how the market is read as a whole |
-| `operating-rules.md` | The gate, how the five skills work together, lost-deal data, how findings are saved to your profiles, sufficiency |
+| `operating-rules.md` | The gate, how the five skills work together, lost-deal data, how findings are saved to your profiles, sufficiency, data access, updates |
 | `language-guidelines.md` | Voice, structure, formatting, and the symbols every document uses |
 
 ### `templates/`

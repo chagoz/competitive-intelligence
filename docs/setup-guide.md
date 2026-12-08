@@ -90,16 +90,22 @@ What a run costs, by the size of your setup, and which plan to choose: [What it 
 
 ## Getting updates
 
-Updates do not reach you on their own. To get one:
+**Each run tells you when a new version is out.** It opens with one line naming the version and what it brings. Say **update** and Claude walks you through the steps below, one at a time. To get an email too, follow the releases: on this repository's GitHub page, click **Watch**, then **Custom**, tick **Releases** and click **Apply**.
+
+**The version number tells you what an update asks of you.** A version has three numbers, such as 1.4.2. The first rises when you have something to do, or when the system judges differently. After such an update, your next run opens once with a short note: what changed, what it gives you, and what you do. The middle number rises for something new you will see, with nothing to do. The last one rises for a fix.
+
+**In the Claude app**, updates do not reach you on their own. To get one:
 
 1. On GitHub, open your fork and click **Sync fork**.
 2. In Claude, open **Customize**, then **Plugins**, then **Competitive intelligence**.
 3. Click **...**, then **Check for updates**, and wait for "Update available".
 4. Click **Update**.
 
+**In Claude Code**, you can switch on auto-update once and updates arrive on their own: type `/plugin`, open **Marketplaces**, pick this one and switch on auto-update. Without it, type `/plugin marketplace update competitive-intelligence` to get one. If your marketplace is a fork, click **Sync fork** on GitHub first, with auto-update on or off. An update only brings what your fork holds. A run still names a newer version until your copy has it.
+
 If you installed from a file, download the new version from this repository and upload it again in **Customize**, **Plugins**.
 
-To see which copy you run, open the **Files** tab: its top line says when it was synced. Read that date, not the version number. Your data folder sits in your project, outside the plugin, so an update never touches it. Then check [CHANGELOG.md](../CHANGELOG.md): when an update adds a setting, the system proposes the line for your configuration.md.
+To see which copy you run, open the **Files** tab: its top line says when it was synced. Your data folder sits in your project, outside the plugin, so an update never touches it. Then check [CHANGELOG.md](../CHANGELOG.md): when an update adds a setting, the system proposes the line for your configuration.md.
 
 When an update renames a field or a value, your files keep working. Your next digest offers once to rename them for you, and changes nothing unless you say yes.
 

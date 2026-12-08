@@ -66,6 +66,8 @@
 
 ## `rules/language-guidelines.md`
 
+*v20 changes: one circle scale. 🔴 and ⭕ act now, 🟡 keep an eye on it, ⚪ calm, 🟢 ready. A missing setup input becomes ⭕, so ⚪ means only a calm Low threat, and the setup-only exception is gone. Legend symbols stay upright, only the words italic.*
+
 *v19 changes: 💬 joins the header table, for the line to us in the short message. The Slack message rule defines angle and intent, and keeps the bullets on the market and the buyers.*
 
 *v18 changes: 🔔 joins the header table, for where the short message goes, asked right after the read layer choice.*
@@ -99,6 +101,8 @@
 *v3 changes: the emoji system moved from Part 2 to Part 1 so it governs every document type, and inline markers made an explicit mandatory pre-flight item.*
 
 ## `rules/operating-rules.md`
+
+*v1.22 changes: §12 Updates. Every run but setup checks for updates at its start. When a newer version is out, the run opens with one line naming it, with the headline of the highest major version above the installed one, or of the newest, and invites the operator to say update. On update, the run walks the operator through the Getting updates steps one at a time, Claude app first, and changes no file. After a major update, a weekly digest, flash report or monthly check opens once with that version's update note from the changelog: what changed, what it gives you, what you do. Their records keep the installed version; a mission and a profile setup keep none and show the line only. The newest version is read from the repository in the plugin's own manifest, never from a fork. With no connection or equal versions, nothing shows. The check never stops a run, asks nothing and changes no file.*
 
 *v1.21 changes: §10.2 A repeated quiet market: the number of quiet digests in a row before a proposal is a setting, Quiet digests before a proposal, 2 by default or 1. The proposal names the failed condition and its input with the run's numbers, and offers a slower rhythm, a wider watch or no change. Disclosure still shows on every thin digest. Setup and search failures do not count toward the row, and a digest below the setup test is a setup failure. Weekly digests only, once per window. The count restarts after any answer.*
 
@@ -147,6 +151,10 @@
 *v1.0 changes: split out of `analysis-rules.md` v1.20, where these sections were already §6 to §10. Text moved unchanged and numbering kept; references to the method sections now name `analysis-rules.md`. Earlier history of these sections is in the `analysis-rules.md` version notes.*
 
 ## `skills/ci-system-setup/SKILL.md`
+
+*v27 changes: Phase 2 Part A step 6, Updates, one line: setup closes Part A by saying that the next run tells the operator when a new version is out and shows how to get it. It asks nothing.*
+
+*v26 changes: the closing recap grades inputs 🟢 Good · 🟡 Thin · ⭕ Missing, on the one circle scale, with the symbols upright in the legend.*
 
 *v25 changes: a name placed direct in a file with no deal behind it, answered no or skipped at the one-line confirmation, stays to sort, never direct.*
 
@@ -198,6 +206,8 @@
 
 ## `skills/competitive-mission/SKILL.md`
 
+*v8 changes: checks for updates once the stores resolve, per `operating-rules.md` §12.*
+
 *v7 changes: group replaces tier, and signal replaces move where it meant what the system finds.*
 
 *v6 changes: names where method and data files are; changes `configuration.md` only after the operator confirms.*
@@ -209,6 +219,8 @@
 *v3 changes: route-first added. Profile write-back moves to the write plan at the end of the research pass. The do-not list is replaced by gotchas.*
 
 ## `skills/competitor-profile-setup/SKILL.md`
+
+*v12 changes: checks for updates once the stores resolve, per `operating-rules.md` §12.*
 
 *v11 changes: a qualifying loss is on the category in `about-us.md` or a nearby product area listed in `configuration.md` Settings, per `analysis-rules.md` §1.3.*
 
@@ -229,6 +241,8 @@
 *v3 changes: route-first added. The gate-keeper rule now names the qualifying-loss definition in analysis-rules.md §1, with the recency window as a user setting, default 12 months. The do-not list is replaced by gotchas.*
 
 ## `skills/monthly-reality-check/SKILL.md`
+
+*v20 changes: checks for updates once the stores resolve, per `operating-rules.md` §12.*
 
 *v19 changes: What this run learned asks about a tracked company whose identity changed, worded as in the weekly digest. Step 6 searches every company for sales, mergers and renames over the month and runs the one-time look-back; the market lens reads them as Who owns whom.*
 
@@ -265,6 +279,10 @@
 *v3 changes: the research pass writes profiles through the write plan at its end, before the gate and without waiting for it. Bets reading is top tier by default and extendable by user setting. The lost-deal pull runs only when a lost-deal source is connected. Gotchas and the check script replace the do-not list.*
 
 ## `skills/weekly-digest/SKILL.md`
+
+*v33 changes: checks for updates once the stores resolve, per `operating-rules.md` §12, a Flash Report included. An update line or note opens the run's first message, above the candidate sheet.*
+
+*v32 changes: the gate sheet legend keeps its symbols upright, only the words italic. The parity check reads such a legend.*
 
 *v31 changes: What this run learned carries a reference changed decision per company whose identity changed (`analysis-rules.md` §2.2.3): absorbed (merge, keep both linked, or keep as is), renamed, or domain lost. Fixed letters, with *(your setting)* marking the setting's option, and what each answer writes. A decision past the three waits and the company is still not quiet. Step 4 checks every opened website for signs. A gotcha on old names and lost domains. Step 2 reads which companies already had the one-time look-back, and Step 4 runs it for the others; a change found late says so.*
 

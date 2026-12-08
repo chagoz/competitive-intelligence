@@ -81,7 +81,7 @@ How the week runs, what you decide and how to read each output: [Using the syste
 
 | Way | What it means |
 |---|---|
-| From GitHub, recommended | Needs a GitHub account. You fork this repository and add your fork as a plugin marketplace in Claude. Updates arrive in a few clicks |
+| From GitHub, recommended | Needs a GitHub account. You fork this repository and add your fork as a plugin marketplace in Claude. Updates arrive in a few clicks, and each run tells you when one is out. To get an email too, follow this repository's releases: **Watch**, then **Custom**, then **Releases** |
 | From a file | Possible, not recommended. You download the plugin and upload it in Claude, and you lose the updates: you download it again for each new version |
 
 **Optional**

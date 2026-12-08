@@ -1,6 +1,6 @@
 {
   "name": "competitive-intelligence",
-  "version": "0.14.2",
+  "version": "1.0.0",
   "description": "A competitive intelligence system: it watches your market on schedule, a human gates what matters, and every department reads the result.",
   "repository": "https://github.com/chagoz/competitive-intelligence"
 }
