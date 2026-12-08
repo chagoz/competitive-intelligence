@@ -94,7 +94,7 @@ What a run costs, by the size of your setup, and which plan to choose: [What it 
 
 **The version number tells you what an update asks of you.** A version has three numbers, such as 1.4.2. The first rises when you have something to do, or when the system judges differently. After such an update, your next run opens once with a short note: what changed, what it gives you, and what you do. The middle number rises for something new you will see, with nothing to do. The last one rises for a fix.
 
-**In the Claude app**, updates do not reach you on their own. To get one:
+**In the Claude app**, your copy follows your fork. With **Sync automatically** on, it updates by itself once your fork has the new version. To get one sooner, or if a run still names a newer version:
 
 1. On GitHub, open your fork and click **Sync fork**.
 2. In Claude, open **Customize**, then **Plugins**, then **Competitive intelligence**.
