@@ -64,6 +64,8 @@ The question names one signal and asks about what the team sees, never about wha
 
 ## Asking the intent, and offering the others
 
+*In the weekly digest, the ask and the intent lines below wait for its improvements message, after the result (`skills/weekly-digest/SKILL.md`, Phase 3), and the paste tip sits under the final post. The hook shows the options only.*
+
 **At the first short message.** While the setting still reads "not yet chosen", the three options come first, written with the default, question. Then one message, worded as below, shows this edition's line in each intent that can be carried. Intents that cannot be carried are named with what they need.
 
 ```
@@ -136,4 +138,4 @@ Track total reactions with emoji breakdown, thread reply count, and the read lay
 
 ---
 
-*v6*
+*v7*

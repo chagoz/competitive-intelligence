@@ -76,6 +76,10 @@ part that carries the most reading value in a document built around verdicts.*
   what changed and what the superseded reading was. Keep the old reading visible rather than
   deleting it.
 - A grey italic score legend sits directly above the first section that uses the markers.
+- A story line under any finding that is a step of a visible story, the same line as in the
+  weekly digest (`digest-template-structure.md`, Inline markers). In section 5, a company
+  with a visible story on the topic is read through its steps: a claim, then an event, then
+  a delivery, says more than one verdict.
 
 ## The strategy brief rule
 
@@ -122,4 +126,4 @@ unreadable. Use dividers and bold paragraph titles for structure below H2.
 
 ---
 
-*v7*
+*v8*

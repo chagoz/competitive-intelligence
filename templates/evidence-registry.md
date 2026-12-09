@@ -32,6 +32,7 @@ This file defines the types. The database holds the instances.
 | Review-site category | Which categories a vendor chose to be listed and compared under. Present state only, no retrievable history | Medium | Quarterly | Low |
 | Public company register | Ownership, filings, headcount, accounts. Often the only independent window on a private company with no pressroom and no reviews | High | Quarterly | Medium |
 | Analyst coverage | Framing that shapes enterprise shortlists. Already a scoring trigger, so it needs a source behind it | High | Quarterly | Medium |
+| System check | Not a source. What the system learned and must not relearn: the one-time identity look-back per company, each radar name with the times it was seen, and each story with its step count (`docs/data-contract.md`, Run memory). Research never scans it, and no cleanup drops it | | | |
 | Partner-facing surface | Only when your market has more than one side (for example buyers and sellers): whether a help centre exists for the other side, whether it is free, what they get back | High | Quarterly | Medium |
 
 **When a review site does not cover your category at all**, record it once as a category-level finding, not as one absence row per company, and recheck quarterly in case the category shifts. The same holds for a finding that buyers in the category do not post publicly at all. Do not re-search company by company. If another review base does carry your companies, list it in this table instead.
@@ -76,4 +77,4 @@ Replace nothing here. This file is method and travels as is. Build your own rows
 
 ---
 
-*v2.1*
+*v2.3*

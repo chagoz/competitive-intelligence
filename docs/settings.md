@@ -16,6 +16,7 @@ Status: "locked" = decided, "open" = still being settled.
 | Absorbed competitors | not yet chosen, asked at the first bought company: merge into the buyer, or keep both, linked | configuration.md Settings, used by analysis-rules §2.2.3 | locked |
 | Quiet digests before a proposal | 2: the second quiet weekly digest in a row proposes a slower rhythm or a wider watch. Can be 1 | configuration.md Settings, used by operating-rules §10.2 | locked |
 | Lost-deal pull | on when a source is configured | operating-rules §8 + configuration.md | open (source types) |
+| Archive window | 6 months: older history moves to `archive/` in the monthly review's write pass, on the operator's yes | configuration.md Settings, used by docs/data-contract.md Archive | locked |
 | Nearby product areas that count for direct | none: only the category in about-us.md counts | configuration.md Settings, used by analysis-rules §1.3 | locked |
 | Role word | "operator" (convention, not per-operator) | all skills | locked |
 
@@ -28,6 +29,8 @@ Status: "locked" = decided, "open" = still being settled.
 | Reader groups / teams | about-us.md |
 | Loss patterns | about-us.md |
 | Competitor list and group placement | competitor-list.md |
+| Names you answered "not a competitor" | competitor-list.md, Not competitors |
+| Answers that change nothing else (keep as is, keep after a quiet market, keep old names) | configuration.md, Your answers |
 
 ## Workspace wiring
 

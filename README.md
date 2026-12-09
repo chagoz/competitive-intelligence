@@ -62,7 +62,7 @@ Each signal carries two marks: whether it is real yet, and how much it could hur
 - **Every month, a monthly review.** It checks every competitor's claims against what users and support pages show, and adds the long-term view.
 - **When one question takes over, a flash report.** It replaces the weekly digest when a week's research converges on one question with a live business consequence, researched in depth.
 - **On demand, a mission.** It answers one specific question, such as research for a customer request.
-- **Always, your competitor profiles.** Every run updates them, so the picture of each competitor stays current.
+- **Always, your competitor profiles.** Every run updates them, so the picture of each competitor stays current. Each profile links a competitor's signals into stories: a problem it writes about, then a webinar, then a feature. A story shows once it has three steps, and your digest follows each new step.
 
 ![The weekly digest, the monthly review and a mission side by side, then the competitor profiles list where one competitor rises, then its full profile](docs/media/groundline-system.gif)
 
@@ -110,7 +110,7 @@ Other runs: setup, including building your data folder, takes about 6 million to
 
 **Which plan.** Pro runs the system at every size above. Its real constraint is the 5-hour window: a large weekly digest takes up to a fifth of it. Schedule the digest at an hour when you do not work in Claude, such as early morning. Choose Max if you track many direct competitors, run the system for more than one company, or already use most of your Pro week for other work. When you reach a limit, Claude pauses until the limit resets, unless you turn on usage credits.
 
-**What drives the cost.** Direct competitors first: the system reads each of them every week, quiet or not, while other competitors are read only when something changes. Then web searches, whose results are long. Then the length of the conversation, since each step re-reads what came before.
+**What drives the cost.** Direct competitors first: the system reads each of them every week, quiet or not, while other competitors are read only when something changes. Then web searches, whose results are long. Then the length of the conversation, since each step re-reads what came before. Your history does not add to it over time: once a month, after your yes, anything older than six months moves to an archive the weekly digest never reads.
 
 *Shares measured on 26 November 2026, with Opus 5.5. API prices from platform.claude.com, checked on 7 December 2026. Plan limits and prices change, so check your own Settings, Usage page.*
 

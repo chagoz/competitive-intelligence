@@ -6,6 +6,10 @@ rules/operating-rules.md (operations). A reference passes when the section
 exists, and, if it names a rules file, exists in that file. Version-note
 lines and the CHANGELOG are history and are skipped.
 
+It also fails on the retired wording "the run's record", which named no home:
+what a run keeps goes in the run record, the Evidence Registry or settings
+(docs/data-contract.md, Run memory).
+
 Usage: python3 scripts/check-refs.py [repo_root]   exits 1 on any failure
 """
 import re, sys, pathlib
@@ -29,6 +33,7 @@ def is_history(line):
     s = line.lstrip()
     return s.startswith("*v") and "changes" in s
 
+RETIRED = re.compile(r"\bruns?['\u2019]s? records?\b", re.I)
 fails, count = [], 0
 for f in sorted(root.rglob("*")):
     rel = f.relative_to(root).as_posix()
@@ -37,6 +42,8 @@ for f in sorted(root.rglob("*")):
     for n, line in enumerate(f.read_text().splitlines(), 1):
         if is_history(line):
             continue
+        if f.suffix == ".md" and RETIRED.search(line) and "retired wording" not in line:
+            fails.append(f"{rel}:{n}: retired wording \"{RETIRED.search(line).group(0)}\": name the run record's part, the Evidence Registry or settings")
         for m in ref.finditer(line):
             named, sec = m.group(1), m.group(2)
             count += 1

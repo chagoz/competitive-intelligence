@@ -54,7 +54,14 @@
 
 ### To sort
 
-*Names you gave at setup and have not placed yet. Read like groups 2 to 4 until your first digest closes by asking you to place each one, with what the run found on it.*
+*Names you gave at setup and have not placed yet. Read like groups 2 to 4 until your first digest closes by asking you to place each one, with what the run found on it. A name may carry a short setup note, such as "Looks close to you".*
+
+
+---
+
+## Not competitors
+
+*Names you answered "not a competitor" when they showed on New on your radar. They are not on your list, never scanned and never shown there again. One line each: `- [name], [date]`. Remove a line to see the name again.*
 
 
 ---

@@ -18,7 +18,7 @@ The data folder: `competitive-intelligence/` in the operator's Claude project, p
 - **Scheduling.** Scheduled tasks created in the project run in the cloud and reach the data folder with the computer off.
 - **Reads and writes.** A file is read whole, by its path, never through a knowledge search. A file the system wrote is replaced in place. A file uploaded by hand cannot be replaced, so setup creates every data file itself, and two items at one path stop the run with a question.
 - **Changes the operator makes.** The content documents and `configuration.md` change only after the operator confirms the change in chat, with the changed lines shown.
-- **Size.** A project holds about 10 MB of text: on 27 November 2026, 826 kB of data in this layout used 8% of a project's capacity. A real workspace grew by about 50 kB a week, estimated from its data after 19 weekly runs, so that is several years of weekly runs.
+- **Size.** A project holds about 10 MB of text: on 27 November 2026, 826 kB of data in this layout used 8% of a project's capacity. A real workspace grew by about 50 kB a week, estimated from its data after 19 weekly runs, so that is several years of weekly runs. Every run reads the live data, so the archive below keeps it about six months long.
 
 Notion can still be the backend for any object, and backends can be mixed per object, so moving between them is never forced in one go.
 
@@ -52,12 +52,13 @@ A key is a stable, human-meaningful handle, never a backend's internal ID.
 | Digest Actions | Collection | edition + action | not published |
 | Read layer addresses | Collection | output + edition + read layer | not published |
 | Topic log | Collection | run date + topic | not published |
+| Run record | Document, dated | run date + kind | not published |
 
 Content documents (About Us, Watch List, Voice, Configuration, Competitor List) live in the data folder. The system changes them only after the operator confirms the change in chat, with the changed lines shown. Language Guidelines is method, shipped read-only in the plugin, and the Data table names it with the backend `plugin`. Configuration is found at its fixed path in the data folder, since it is the table and is never looked up through itself. The method writes collections and outputs through the write plan (`operating-rules.md` §9). Reactions, comments and views exist only where people read: the read layer captures them and the Digest Impact Tracker logs them.
 
 ## Fields per collection
 
-- **Competitor Profiles:** Name, AI-native, Category, Evidence sources, Last updated, LinkedIn, Talk/Implement, Threat score, Group, Group rationale, Tracked Employees, Website. Derived fields, written by every run that changes the profile and never required for a profile to be well shaped: Latest signal on, Latest signal, Latest signal graded (`templates/competitor-profile-template.md`, The profiles hub). A profile's frontmatter keys are these names, or the same names in snake_case (`talk_implement`); the checks read both. Body sections, not fields: At a glance, Changelog since last scan, Bets reading, What they claim, What they actually do, Signal history, Working record.
+- **Competitor Profiles:** Name, AI-native, Category, Evidence sources, Last updated, LinkedIn, Talk/Implement, Threat score, Group, Group rationale, Tracked Employees, Website. Derived fields, written by every run that changes the profile and never required for a profile to be well shaped: Latest signal on, Latest signal, Latest signal graded (`templates/competitor-profile-template.md`, The profiles hub). A profile's frontmatter keys are these names, or the same names in snake_case (`talk_implement`); the checks read both. Body sections, not fields: At a glance, Changelog since last scan, Bets reading, Stories, What they claim, What they actually do, Signal history, Working record. Signal history columns: Date, Type, What happened, Grade, Source, Story (`templates/competitor-profile-template.md`).
 - **Competitor Employee List:** Name, Company, Role, Seniority score, LinkedIn activity score, Combined score, LinkedIn URL, Last reviewed.
 - **Evidence Registry:** Source, Check frequency, Company, Last checked, Notes, Priority, Source URL, Source type. Source is the record's name; the key is Company plus Source.
 - **Digest Impact Tracker:** Digest, Actions, Actions logged, Age at read (days), All-time comment reactions (read layer), All-time commenters, All-time distinct reactors, All-time page comments (read layer), All-time page views (read layer), All-time reactions (Slack), All-time reactors, All-time read on, All-time replies (Slack), All-time viewers (read layer), Channel, Commenters, Date posted, Emoji breakdown, Link to digest, Measurement status, Read-layer views 1 week, Read-layer views 24h, Page comments 1 week, Page comments 24h, Reactions 1 week, Reactions 24h, Reactors, Slack message link, Thread replies, Total page comments, Total reactions. Date posted is free text, kept as written.
@@ -96,13 +97,79 @@ read-layer-addresses.csv
 topic-log.csv
 outputs/weekly/   outputs/flash/   outputs/monthly/   outputs/missions/   outputs/slack/
                                         one markdown file per output, file name starts with its date
+runs/                                   one run record per run, file name starts with its date (Run memory, below)
+archive/                                what left the live files, at the same paths and in the same format (Archive, below)
 ```
+
+## Run memory
+
+*A run picks up where the last one stopped: it never asks an answered question again, and its counts over time are right. Nothing new holds this. Each fact has one home, chosen by what it is.*
+
+| What | Home | Shape |
+|---|---|---|
+| An operator decision | `configuration.md`, Your answers, or the setting it changes | One line per answer, dated |
+| A name the operator answered "not a competitor" | `competitor-list.md`, Not competitors | One line per name, dated |
+| Something the system learned about a company | Evidence Registry, a row of Source type `System check` | One row per company and check |
+| A count the method needs | Counted from what runs already read, never stored twice | |
+| What a run did | The run record in `runs/` | One file per run |
+
+**Operator decisions.** An answer that changes a list or a setting is written there, as today, and nowhere else. An answer that changes nothing else is one dated line under Your answers in `configuration.md`, in one of four shapes: `- Keep as is: [company], [the sign], [date]`; `- Quiet market: [keep | slower rhythm | wider watch], [date]`; `- Old names: keep, [date]`; `- Not a story: [company], [story], [date]` (`analysis-rules.md` §2.10). A name answered not a competitor is one line under Not competitors in `competitor-list.md`: `- [name], [date]`. The date is the day of the answer. The answer itself is the operator's confirmation of that line. The run confirms it in one line, at the level We decide, you can change it (`language-guidelines.md` M14): what is kept, and where to change it, such as `Noted: Sorrel stays as it is, and I won't ask again. To change it, edit Your answers in configuration.md.` The line itself is not quoted, unlike other changes to a content document. A later run reads the line and does not ask again. The operator may edit or delete a line: the next run follows the file. A file set up before this version lacks the section: the run adds it, with the template's heading and italic line (`your-workspace/configuration.md`, `## Your answers` after Settings; `your-workspace/competitor-list.md`, `## Not competitors` after Your groups), or above the file's closing signature line when that place is missing, the first time it writes a line there.
+
+**System checks.** A fact the system learned and must not relearn is an Evidence Registry row with Source type `System check`. Three exist:
+- Source `Identity look-back`: Company, Last checked (the date of the one-time 12-month look-back, `analysis-rules.md` §2.2.3), Notes (what it found, or nothing found).
+- Source `Radar`: Company (the radar name), Last checked (the date of the last run that showed it), Notes (`Seen N times`, this run included). Updated by each run that shows the name on New on your radar. A name later placed in a group or under Not competitors keeps its row as history.
+
+A `System check` row's key is Company plus Source, as for every registry row. An Identity look-back row is a line of the end-of-research write plan (`operating-rules.md` §9). A Radar row is written when the run lists the name to the operator, once per window: a rescan of the same window does not add to Seen again, and a name never listed, such as on a run whose gate never closes, is not counted. On Notion, where Company is a relation to Competitor Profiles, a Radar row's Source reads `Radar: [name]` and Company stays empty, since a radar name has no profile.
+
+A third check, Source `Story: [name]`: Company, Last checked (the date of the story's newest step), Notes (`Steps N, first [date]`, the date of its oldest step as written on its row: a day, a month, a quarter or a year). One row per story per company, written once the story has two steps (`analysis-rules.md` §2.10). Written through the write plan by the run that adds a step, and kept when the archive moves the Signal history rows behind it, so the count survives.
+
+Research never reads a `System check` row as a source to scan, and no cleanup moves, merges or drops one as a broken source. Check frequency and Priority stay empty. A note on how a real source is read, such as an official body read one item at a time, goes in that source's own row, under Notes.
+
+**Counts.** Quiet digests in a row are counted from the Quiet market line of the newest weekly run records (`weekly-[N]`), newest first: yes counts, not counted is skipped, and no, a record with no such line, or a record dated on or before the newest Quiet market line under Your answers ends the count. The update check reads the Installed version line of the newest weekly, flash or monthly run record that has one. Neither reads more than a few small files, and neither is stored anywhere else.
+
+**The run record.** One file per run: `runs/[date]-[kind].md`, where kind is `weekly-[N]`, `flash`, `monthly` or `mission`, and a second run of the same kind on the same day adds `-2`. The run creates it with its first line when research starts, adds Progress as research goes, the Quiet market line when the sheet is shown, and Asked, Log and the Installed version line as the run reaches them (on the weekly digest, the improvements message comes after the write, so its answers and the Installed version line land below the Log), and never changes what is already written. An earlier run record is never changed, except by its archive stub (Archive, below). It is the run log: the operator reads it from the Details line or by asking (Asked about memory, `operating-rules.md` §11), and no run reads it beyond the two counts above and, after an interruption, its own Progress. Its parts, each added below the last as the run reaches it:
+- `Run: [kind], [date]. Window: [window].`
+- `Progress`: while research runs, what is done so far (the topics, companies and sources already read), so an interrupted run resumes from there instead of starting again.
+- `Quiet market: yes`, `no` or `not counted`, weekly digests only, once the sheet is shown (`operating-rules.md` §10.2): yes when Fill the gate failed on market grounds, not counted when the digest fell short on setup or on its own search. A rescan of the same window adds a new Quiet market line below the last part, and the last one counts.
+- `Installed version: [version]`, weekly digests, flash reports and monthly checks only: added once a due update note has been shown, or with the Log when none was due (`operating-rules.md` §12).
+- `Asked`: each question shown, its suggested option (`none` when the question marks none), the answer, and whether the suggested option was taken as is.
+- `Log`: each file read with its version stamp; the full write plan (§9); each source not read and each group skipped, with the reason; the registry and record corrections made; when each phase started and ended.
+
+A sentence in a skill or a rule that keeps something "in the run record" names one of these parts. `scripts/check-refs.py` fails on the retired wording "the run's record", which named no home.
+
+**A data folder with no run records yet** runs as before: the run creates `runs/` and its record. With no Your answers line and no `System check` row, every question may be asked once and every radar name counts as seen once.
+
+## Archive
+
+*Every run reads the live data, so a run costs more as the data ages. The archive keeps the live data to a fixed length. Nothing is ever deleted.*
+
+**The window.** Six months by default: the Archive window in `configuration.md` Settings, six months when the line is missing. Anything older moves to `archive/`.
+
+| Object | What archives | What never does |
+|---|---|---|
+| Competitor Profiles | Signal history rows older than the window, except the newest row. Dated notes of the Working record (a `####` block whose title carries a date) older than the window | The fields, every other section, undated rows, the newest note that holds open questions |
+| Digest Impact Tracker | Rows posted before the window | |
+| Digest Actions | Landed and Dropped rows raised before the window | Open and In progress rows |
+| Weekly digest, Flash report, Monthly review, Mission report, Slack post | Outputs dated before the window, except the newest of each | |
+| Run records | Records dated before the window, except the newest | |
+| Evidence Registry, Competitor Employee List, Read layer addresses, Topic log, the content documents | | All of it |
+
+**Where it goes.** To `archive/`, at the same path, in the same plain format: `profiles/acme.md` moves to `archive/profiles/acme.md`. A later move adds to the archive file. Nothing is deleted.
+
+**What stays behind.** Each live file keeps one summary line for what left it:
+- A profile, under its Signal history table: `*Before [date]: N signals and N working record notes in archive/profiles/[file]. Corporate events: ...*`, naming its three newest corporate events.
+- A tracker, as one row with Status, or Measurement status, `archived`. That row is a pointer: no run counts it or reads it as a record.
+- An output or a run record, as a one-line stub that replaces its file, the one exception to never overwriting an output or a record. The stub keeps the numbering: `*Moved to archive/[path] on [date].*` Later runs need nothing more from it: what they remember lives in `configuration.md`, `competitor-list.md` and the Evidence Registry, which never archive.
+
+**Who reads it.** A weekly digest and a flash report never read `archive/`. The monthly review reads it for any check that looks back further than the Archive window: Direct competitors to recheck and the trend condition. Any run the operator asks to may read it too.
+
+**When it moves.** At the end of the monthly review's write pass, shown in one message with what would move, and only after the operator's yes (`skills/monthly-reality-check/SKILL.md`, Phase 2, Step 7). Unlike the §9 write plan, it never runs before an answer. When the data folder is on disk, `scripts/archive-data.py` makes the move; in a Claude project the run makes it by reading. Run twice, the second run moves nothing. On Notion, the same parts move to a page titled Archive under the home page, and a select that lacks the value `archived` gets it.
 
 ## The four operations
 
 - **find(name).** Locate an object by its handle: a path in the data folder, or an exact title in Notion. Fails loud when the handle does not resolve.
 - **read(resource, filter?).** A document's body, or a collection's records, optionally filtered.
-- **append(collection, record) / write(document, body).** Add a record, or write a document. An output is always a new dated file, never an overwrite.
+- **append(collection, record) / write(document, body).** Add a record, or write a document. An output or a run record is always a new dated file, never an overwrite, except its archive stub (Archive, above). A run record also takes its parts one after another, each added below the last.
 - **update(collection, key, changes).** Change one record by its key, leaving every other record and field as it was.
 
 ## Adapter conformance
@@ -128,4 +195,4 @@ A backend is conformant when, for every object in the catalog, it implements the
 
 ---
 
-*v1.9*
+*v1.11*

@@ -83,7 +83,7 @@ Readers engage more with what sounds like their own company. The voice file make
 
 ### Can I run my first edition before setup is complete?
 
-Yes. It runs at low quality and says so at the top. It also says what to add to reach full quality. Your first edition looks back 12 months, since there is no earlier one to start from. After that, each edition covers the time since the last one.
+Yes. It runs at low quality and its status says so. After the digest, it says what to add to reach full quality. Your first edition looks back 12 months, since there is no earlier one to start from. After that, each edition covers the time since the last one.
 
 ### Do I have to maintain the system every week?
 
@@ -110,7 +110,7 @@ What to do when nobody reacts: [Nobody reacts to the post](using-the-system.md#n
 
 The source of truth is a plain data folder in your Claude project, competitive-intelligence/: markdown for documents and profiles, CSV for the registries and trackers. Every skill finds each object through the Data table in configuration.md, which lists where each kind of record lives, and the contract in docs/data-contract.md, never through a tool. The formats are what keep the data yours: every file is plain text you can export and take anywhere.
 
-Only you and the system use that folder. Handing the system over means handing over the folder.
+Only you and the system use that folder. Handing the system over means handing over the folder. History older than six months moves to an archive inside it ([What happens when history is archived?](#what-happens-when-history-is-archived)).
 
 Everyone else reads a read layer: the place where each edition is published as a document, such as a Claude Doc, Notion or a Claude Artifact. Competitor profiles are published there too, reached from a profiles hub. On a Claude Artifact, the hub and every profile live on one page, shared once; elsewhere each profile has a page of its own. Each output works the same way on a Claude Artifact: one page, shared once, with a link for each edition. You choose it the first time you share an edition, so it never blocks setup. You can change it later. Switching never touches the data. Past editions stay where they were published. Pick the place your team will keep reading.
 
@@ -134,9 +134,28 @@ Your team reads only what you publish, where you choose. This repo has no tracki
 
 No. Your data folder is the source of truth. Published pages are copies for your readers. The next run reads the folder, not the page.
 
+### What happens when history is archived?
+
+Every run reads your data folder, so a folder that only grows makes every run slower and more expensive. Once a month, at the end of your monthly review, the system asks one question: move history older than six months to the archive?
+
+- **Where it goes.** To the folder archive/ inside your data folder, competitive-intelligence/archive/. Each file keeps its name and its format, so you can open it like any other file.
+- **What moves.** Once older than six months: profile signals, the dated notes at the bottom of each profile, closed actions, old rows of the digest impact tracker, past editions and old run logs.
+- **What never moves.** Your competitors' fields, your evidence registry, your employee list, your topic log, open actions and the newest edition of each output.
+- **What stays behind.** Each file keeps a one-line summary of what left it. A profile names its three newest archived corporate events, such as funding or an acquisition. An old edition or run log keeps one line, so numbering stays right.
+- **Who still reads it.** Your monthly review, whenever it looks back further than six months, such as when it checks whether a direct competitor is still direct. Weekly digests never read it. You can also ask what was archived, and where.
+- **Nothing is deleted.** You can open the archive at any time.
+- **Your choice.** Say no, or nothing, and nothing moves. You can change the six months in configuration.md, under Archive window.
+
 ### Is this the same as Claude's memory?
 
 No, it works alongside it. Claude has its own memory across conversations. The system also builds its own. Every run writes what it learned into your competitor profiles. Your evidence registry grows as profiles are set up. Each signal is kept with its date, its source and how sure the system is of it. That memory lives in your data folder ([Where does my data live?](#where-does-my-data-live)). It survives any conversation, and it travels with the folder when you hand the system over. Each new run starts from it. It can tell a new signal from an old one, follow up on what it flagged before, and spot a competitor going quiet.
+
+It also remembers what you answered, so it never asks the same thing twice. Each fact has one home:
+- **Your decisions.** An answer that changes a list or a setting goes there. An answer that changes nothing else, such as keep as is, is one dated line under Your answers in configuration.md. A name you answered "not a competitor" goes under Not competitors in competitor-list.md.
+- **What the system learned.** Rows of the type System check, kept in your evidence registry but never checked as sources: each company's one-time check for a sale or rename, and how many times a new name showed on your radar.
+- **What each run did.** One small file per run in runs/: the files it read, what it changed, the sources it could not open. Its run log.
+
+None of this shows in a run's messages. Ask when you want it, in your own words: "what do you remember from last week?", "why didn't you ask me about this again?", "what did the last run skip?". The answer names the file it comes from, says so when nothing is kept, and offers to change an old answer.
 
 ## Something broke
 

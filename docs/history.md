@@ -4,6 +4,14 @@
 
 ## `rules/analysis-rules.md`
 
+*v1.35 changes: §2.10 Stories over time: steps a company takes towards one thing, linked on Signal history, shown from the third step, counted in a `Story:` row of the Evidence Registry, and named across companies by the monthly review. §2.5 adds Event, a graded kind of signal. A problem article opens a story only once it is answered; an event, a delivery, a partnership or acquisition that carries the thing, or a first named customer can answer it. The follow-up tracker escalates on a visible story's new step. Stories move no score. Source: an investigation of a real workspace on 9 December 2026, where claims, events and features formed stories that nothing linked.*
+
+*v1.34 changes: §3 step 1 says the corporate event half of a split announcement is never a candidate of its own, with a fictional example; step 5 says a finding no trigger matches scores 1, left out of the Weight check.*
+
+*v1.33 changes: §2.2.3 keeps the one-time look-back as an Evidence Registry row of Source type `System check`, and a keep as is answer as a dated line under Your answers in `configuration.md`. §1.3 Losing the qualification reads losses and evaluations older than the Archive window from `archive/`.*
+
+*v1.32 changes: §3 gains the order to follow when more than one scoring rule applies, a score for regulation that moves on its own, and a rule to take the lower number inside a band, raised only by a lost deal or a documented friction; the classification table's gate column now matches the candidate sheet, and only group 1 corporate events, Positioning aside, show on it. §2.2 gains relayed announcements and certainty of the date; a note that a source's dates are unreliable counts only when written on the profile or registry and quoted, and lives on the source's Evidence Registry row. Source: the scoring baseline of 9 December 2026, where three blind scorers on the same evidence disagreed on these points.*
+
 *v1.31 changes: §2.2.3 Reference changed: signs that a tracked company was renamed, absorbed or lost its domain, a re-check in the same run before scoring, never reported as quiet, and the operator's choice of what is tracked. One decision per company, bought before renamed before website lost; a lost website leaves queries at once; the same sign is not asked twice. For a bought company, merge into the buyer or keep both linked, set in `configuration.md`. A sale to an owner outside our market, an investor included, is recorded and not asked. A one-time 12-month look-back per company, and a monthly search of every company for sales, mergers and renames. §2.6 gains Who owns whom as a fifth input.*
 
 *v1.30 changes: §1.3 counts a loss on the category in `about-us.md` or on a nearby product area the operator lists in `configuration.md` Settings, none by default; the match is operator-tunable, not fixed. §1.3 adds Rechecking the operator's call: a call never expires and is never moved by the system; the monthly reality check flags it once a full recency window passes with no qualifying loss and no active evaluation, and a keep restamps its date. A keep on a proposed move down records the entry as the operator's call, dated that day. Neither a flag nor a move down without a lost-deal source. §1.3 also names every other route into group 1 as out: a stated or inferred placement is confirmed once as a call, and a skip leaves the name to sort.*
@@ -66,6 +74,10 @@
 
 ## `rules/language-guidelines.md`
 
+*v22 changes: 🧵 marks a story. Event rows and story steps carry their grade marker.*
+
+*v21 changes: ❗ and ➕ mark rows of the weekly digest's improvements message, since How you can improve quality today left the sheet.*
+
 *v20 changes: one circle scale. 🔴 and ⭕ act now, 🟡 keep an eye on it, ⚪ calm, 🟢 ready. A missing setup input becomes ⭕, so ⚪ means only a calm Low threat, and the setup-only exception is gone. Legend symbols stay upright, only the words italic.*
 
 *v19 changes: 💬 joins the header table, for the line to us in the short message. The Slack message rule defines angle and intent, and keeps the bullets on the market and the buyers.*
@@ -101,6 +113,12 @@
 *v3 changes: the emoji system moved from Part 2 to Part 1 so it governs every document type, and inline markers made an explicit mandatory pre-flight item.*
 
 ## `rules/operating-rules.md`
+
+*v1.25 changes: §11 Resolve before research: every store a run creates on its first write (topic log, Read layer addresses, an output folder such as outputs/monthly/) is missing without stopping the run. Before, only the topic log was, so a first monthly review stopped on its own missing folder. §10.1 Weight leaves out a finding no trigger matched.*
+
+*v1.24 changes: §11 gains Run memory and Asked about memory: operator decisions in `configuration.md` Your answers and `competitor-list.md` Not competitors, what the system learned in Evidence Registry rows of Source type `System check`, what a run did in its run record in `runs/`, shown only from the Details line or a question. §9 Old names keeps a no under Your answers; §10.2 counts quiet digests from weekly run records and restarts from any Quiet market line under Your answers; §12 reads the Installed version line of the newest weekly, flash or monthly run record that has one. §11 Write lets an output's archive stub replace its file, and §11 Read treats a tracker row whose status is `archived` as a pointer to `archive/`, never a record (`docs/data-contract.md`, Archive).*
+
+*v1.23 changes: on the weekly digest, the low-quality label is the status block's Quality line, the update line and note are the first row of the improvements message after the result, and old names are offered there too. §10.2: a search execution failure gets one second search before it is reported; only what it does not close is shown.*
 
 *v1.22 changes: §12 Updates. Every run but setup checks for updates at its start. When a newer version is out, the run opens with one line naming it, with the headline of the highest major version above the installed one, or of the newest, and invites the operator to say update. On update, the run walks the operator through the Getting updates steps one at a time, Claude app first, and changes no file. After a major update, a weekly digest, flash report or monthly check opens once with that version's update note from the changelog: what changed, what it gives you, what you do. Their records keep the installed version; a mission and a profile setup keep none and show the line only. The newest version is read from the repository in the plugin's own manifest, never from a fork. With no connection or equal versions, nothing shows. The check never stops a run, asks nothing and changes no file.*
 
@@ -151,6 +169,8 @@
 *v1.0 changes: split out of `analysis-rules.md` v1.20, where these sections were already §6 to §10. Text moved unchanged and numbering kept; references to the method sections now name `analysis-rules.md`. Earlier history of these sections is in the `analysis-rules.md` version notes.*
 
 ## `skills/ci-system-setup/SKILL.md`
+
+*v28 changes: the Evidence Registry's Source type gains `System check`. On Notion, Digest Impact Tracker's Measurement status and Digest Actions' Status gain the value `archived`, used by the archive's pointer row.*
 
 *v27 changes: Phase 2 Part A step 6, Updates, one line: setup closes Part A by saying that the next run tells the operator when a new version is out and shows how to get it. It asks nothing.*
 
@@ -206,6 +226,8 @@
 
 ## `skills/competitive-mission/SKILL.md`
 
+*v9 changes: keeps a run record in `runs/`.*
+
 *v8 changes: checks for updates once the stores resolve, per `operating-rules.md` §12.*
 
 *v7 changes: group replaces tier, and signal replaces move where it meant what the system finds.*
@@ -219,6 +241,8 @@
 *v3 changes: route-first added. Profile write-back moves to the write plan at the end of the research pass. The do-not list is replaced by gotchas.*
 
 ## `skills/competitor-profile-setup/SKILL.md`
+
+*v13 changes: setup links its Signal history rows into stories and types events as Event.*
 
 *v12 changes: checks for updates once the stores resolve, per `operating-rules.md` §12.*
 
@@ -241,6 +265,14 @@
 *v3 changes: route-first added. The gate-keeper rule now names the qualifying-loss definition in analysis-rules.md §1, with the recency window as a user setting, default 12 months. The do-not list is replaced by gotchas.*
 
 ## `skills/monthly-reality-check/SKILL.md`
+
+*v24 changes: Step 6 links rows into stories, older ones included, and reads stories as evidence for bets. The market lens lists stories that built and market stories, and the run record's Log counts market stories. Step 8 writes the Story cells and `Story:` rows.*
+
+*v23 changes: Step 9 says which line comes first when fewer than five learnings survive, that the case for and against lives in Why this one and the weak line (no seventh field), that in-period group 1 corporate events show after the scored learnings and do not count toward five, that the Quality line uses the weekly words and names one reason in a fixed order, and gives the pick question for three or fewer learnings. Source: three blind monthly runs on frozen November evidence, 9 December 2026.*
+
+*v22 changes: keeps a run record in `runs/`; the one-time look-back is an Evidence Registry `System check` row, and `System check` rows are never cleaned as broken sources. Phase 2, Step 7 moves what is older than the archive window to `archive/`, after distribution: a decision block that says where it goes and links the FAQ, moved only on the operator's answer, then a result block. On disk, `scripts/archive-data.py` makes the move. Direct competitors to recheck and the trend condition read `archive/` for the part of their window older than the archive window.*
+
+*v21 changes: equal threat scores follow the weekly digest's tie-break.*
 
 *v20 changes: checks for updates once the stores resolve, per `operating-rules.md` §12.*
 
@@ -279,6 +311,16 @@
 *v3 changes: the research pass writes profiles through the write plan at its end, before the gate and without waiting for it. Bets reading is top tier by default and extendable by user setting. The lost-deal pull runs only when a lost-deal source is connected. Gotchas and the check script replace the do-not list.*
 
 ## `skills/weekly-digest/SKILL.md`
+
+*v39 changes: Step 7 links each new Signal history row to its story and types events as Event, through the write plan, with the story's `Story:` row. Phase 3 names a story that became visible this run, at the level You decide when ready, with Not a story as the way out. `scripts/check-data.py` accepts `Story:` System check rows, Notes `Steps N, first [date]` with N of 2 or more.*
+
+*v38 changes: the health line names what is missing in a fixed order (setup inputs, a research pass that stopped early, groups, sources, the identity look-back, then the time covered), and the Details Quality line gives the first of them as its one reason. The check script reads Signal history rows dated to the month (2026-10) as well as to the day, so the latest-signal check no longer skips them.*
+
+*v37 changes: keeps a run record in `runs/` (sheet, answers, log), reads radar counts and look-backs from Evidence Registry `System check` rows, answers from Your answers in `configuration.md` and Not competitors in `competitor-list.md`; a not a competitor answer stops a name showing on the radar; Step 2 no longer reads earlier records for source proposals. A weekly digest and a flash report never read `archive/`. An archived edition's stub still counts toward the digest number.*
+
+*v36 changes: the run does the core job first. The pick sheet shows a status block (window, read, not read, quality), the signals and the pick question, nothing else. After the yes, the hook message (the post options) comes first, then the digest and the chosen post in one result message. Every improvement waits for one message after the result: the setup gaps, unread sources in detail, radar names, decisions, source proposals, names to sort and the update line, as rows of the improvement matrix. Versions, closing lines and log notes stay in the run's record. The digest file is plain Markdown, never HTML tags; the check script fails on them, and on improvement blocks left on the sheet. New Step 5.1: no pick list before the search is complete; a search that stopped early sends one status message and resumes where it stopped (routing: search resume). A gap caused by the search (a direct competitor with no dated item, a named source not read, a group not scanned, fewer than four signals) gets one targeted second search before scoring, most important gaps first; the sheet shows only the gaps still open after it. The sheet opens on a title that says the task ("Pick three signals to lead digest #[N].") and one health line; the four-line readout shows only when the operator replies "details". A store found at its usual path with no Data table row is used without a question before the search; saving it is a row of the improvements message.*
+
+*v35 changes: Step 9 says how many candidates show (the first five scored, a 1 or 2 only to reach four, then group 1 corporate events, Positioning aside) and gives a tie-break for equal scores. How you can improve quality today gains a ❗ row for a group 1 company with no live path, which never opens the low-quality warning. Source: the scoring baseline of 9 December 2026.*
 
 *v34 changes: a regulation topic (laws, rules, standards, licences) with no source gets a source search in Step 3, repeated each run until the operator picks sources: up to four sources, one per kind, each opened and kept only when an item clears the noise floor within its look-back (three months, twelve for an official body, which counts through one dated item that opens when its list needs a browser; a quiet official body reads as quiet, not unread), asked after the pick as one short block per topic, titled Better sources for the topic (use all, use some, or not now, which asks again next run; the wide search always keeps running). Open search keeps running until the answer. Court decisions, public tenders, official statistics, analyst rankings, patents and trademarks stay on the wide search. A gotcha.*
 
@@ -344,6 +386,10 @@
 
 ## `templates/competitor-profile-template.md`
 
+*v16 changes: Signal history gains a Story column and the Event type. A Stories section (🧵) shows each story with three steps or more, on every form.*
+
+*v15 changes: a Signal history row dated only by month or year never counts as the newest, for the latest-signal fields.*
+
 *v14 changes: group replaces tier, and signal replaces move where it meant what the system finds.*
 
 *v13 changes: the positioning block names one descriptor when nothing changed: "unchanged since [date]". The profiles hub shows Latest move graded, the newest move's grade, and three latest-move fields carry it on every read layer; Talk/Implement stays on the profile, off the hub, until its method is defined.*
@@ -372,6 +418,8 @@
 
 ## `templates/digest-template-structure.md`
 
+*v9 changes: a story line under any signal that is a step of a visible story. A visible story's new step escalates its follow-up row.*
+
 *v8 changes: group replaces tier, and signal replaces move where it meant what the system finds.*
 
 *v7 changes: the monthly edition is called the monthly review everywhere, replacing monthly page.*
@@ -388,11 +436,17 @@
 
 ## `templates/evidence-registry.md`
 
+*v2.3 changes: the System check type also holds each story with its step count.*
+
+*v2.2 changes: Source type `System check`, not a source: the one-time identity look-back and the radar names with their seen counts.*
+
 *v2.1 changes: a review site that does not cover the category is recorded once as a category finding rather than as one row per company, and Gartner Peer Insights added as a review base. Also recorded: a document change that names a database field is not done until the database has the field, after the v2.0 source types were declared here and never added to the live select.*
 
 *v2.0 changes: all per-company URL tables removed. This file is now method only, and the live database is the sole authoritative source for addresses. Four source types added: positioning descriptor, review-site category, public company register and partner-facing surface. Date traps found in earlier runs written in as standing rules rather than left in a working record. Careers and pricing rows extended to name the infrastructure-versus-experience read they support.*
 
 ## `templates/flash-report-template.md`
+
+*v8 changes: the story line under a finding that is a step of a visible story, and section 5 reads a company through its story.*
 
 *v7 changes: group replaces tier, and signal replaces move where it meant what the system finds.*
 
@@ -406,7 +460,13 @@
 
 *v3: emoji headers specified per section, which they were not in v1 or v2, and inline markers written in as a mandatory list. The original omission is why the first edition improvised its own symbols.*
 
+## `templates/operator-message-blocks.md`
+
+*v0.2 changes: the status block, the decision block, the Details line and the improvement matrix are in force, since setup, the weekly digest and the monthly check already use them; the rest, and the M rules they follow, stay draft until reviewed.*
+
 ## `templates/monthly-review-template.md`
+
+*v1.9 changes: the market lens gains Stories that built, with market stories first.*
 
 *v1.8 changes: the market lens ends with Who owns whom, the month's sales, mergers and renames of tracked companies and the trend they show.*
 
@@ -452,6 +512,8 @@
 
 ## `templates/slack-message-template.md`
 
+*v7 changes: in the weekly digest, the intent ask and the intent lines wait for the improvements message after the result, and the paste tip sits under the final post. The hook shows the options only.*
+
 *v6 changes: the short message has three goals: interest, value without a click, a conversation. The three options are three angles (what happened, the trend, what buyers will hear), and bullets never talk about us. One 💬 line links the market to the company, in an intent the operator sets: none, who it touches, question (default) or action. The intent is asked under the first short message, and the others are offered for one edition under every later one. Read more is a link on the words, never a raw address. The closing line is optional and no longer what makes options differ. Thread replies are named the signal that matters most in analytics. Decided on 8 December 2026, on a past edition rewritten in each version. The drafts are named after the tool where readers get pinged.*
 
 *v5 changes: the monthly edition is called the monthly review everywhere, replacing monthly page.*
@@ -473,6 +535,10 @@
 *v1.0 changes: first version. Beliefs and the operator and system roles taken from the product vision; one home per content, no hardcoded IDs and keeping the layers in step moved here from the README.*
 
 ## `docs/data-contract.md`
+
+*v1.11 changes: the Signal history columns are named, with Story. A third System check, `Story: [name]`, keeps a story's step count through the archive. Your answers gains Not a story.*
+
+*v1.10 changes: Run memory added: one home per fact (settings, Evidence Registry `System check` rows, a run record per run in `runs/`), with the run record's parts. Archive added. What archives and what never does, per object; a six-month window the operator can change in `configuration.md`; `archive/` at the same paths in the same format, nothing deleted; one summary line left in each live file; weekly digests and flash reports never read it; the move happens in the monthly review's write pass on the operator's yes. Size notes the archive.*
 
 *v1.9 changes: the Topic log collection, keyed by run date and topic, kept in files on every backend. Fields: run date, topic, results, found, signals, picked, sources, cause, operator choice.*
 

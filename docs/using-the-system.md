@@ -10,11 +10,12 @@ Knowing what the companies your buyers compare you with are doing, early enough 
 
 ### The weekly rhythm
 
-1. **The system watches.** On a schedule, it reads your competitors and the topics you follow, and dates every signal it finds.
-2. **You get a short list.** The signals worth your attention, each with why it matters and where it comes from.
+1. **The system watches.** On a schedule, it reads your competitors and the topics you follow, and dates every signal it finds. If the search stops before the end, or misses a source, a competitor or a group, it searches again. You get signals to pick only from a complete search.
+2. **You get a short list.** One line on how the run went, then the signals worth your attention, each with why it matters and where it comes from.
 3. **You pick three.** The three signals that matter most to your business lead the edition.
-4. **We write the edition.** Each week's issue of your digest is an edition. The system drafts it around your three, in your company's voice.
+4. **We write the edition.** Each week's issue of your digest is an edition. You choose the hook, the short message for your team. Then the system writes the edition around your three, in your company's voice, and hands you both.
 5. **You share it.** Your team reads the same intelligence and acts on it.
+6. **You sharpen the next run, when you want.** Suggestions come once, at the end, in one short table. Ignore it and nothing changes.
 
 ![One week on a timeline, in two lanes. The system runs the research on Monday afternoon and shortlists the strongest signals. On Tuesday morning you choose the week's three signals, the system writes the digest and the hook, and you validate both. You post the hook before 9:15. After you post, the system logs reactions and replies](media/groundline-weekly-flow.png)
 
@@ -30,7 +31,7 @@ Knowing what the companies your buyers compare you with are doing, early enough 
 
 - **Once, at setup:** who your competitors are and which of them are direct, where a competitor could cost you deals, and which topics to follow. About 10 minutes if you drop files, about 25 if you answer questions.
 - **Every week:** the three signals that lead the edition. A few minutes. Your direct competitors are read in full in every digest; adjacent, partner and emerging competitors are reported when a dated change clears the eventfulness bar.
-- **Every month:** the three learnings that lead the monthly review. A few minutes more.
+- **Every month:** the three learnings that lead the monthly review. A few minutes more. Then one yes to move history older than six months to the archive.
 - **Now and then:** when a run notices something that does not match your setup, such as a competitor that now looks direct, it asks you to confirm.
 
 ### What you receive
@@ -69,7 +70,7 @@ No. Competitor is the umbrella word for every company your buyers weigh against 
 
 #### Will the system find my competitors for me?
 
-You know who your buyers compare you with. Your lost deals and your sales team are the evidence. So setup asks you for the list. It can propose up to five companies it found while reading what you gave it. It adds none without your yes. Once editions run, a block called New on your radar can show companies the run found while reading. It shows at most three, each tied to your topics, to a place where a competitor could hurt you, or to your buyers and your job. After you pick the three signals, the system asks about each one once. You place it in one of the five groups, say you are not sure, or say it is not a competitor. When you pick a group, your list changes straight away. You see the lines that changed. Not sure adds nothing. The company can show on the radar again. Not a competitor adds nothing either. The system never adds a company to your list on its own.
+You know who your buyers compare you with. Your lost deals and your sales team are the evidence. So setup asks you for the list. It can propose up to five companies it found while reading what you gave it. It adds none without your yes. Once editions run, a suggestion called New on your radar can show companies the run found while reading, after your digest. It shows at most three, each tied to your topics, to a place where a competitor could hurt you, or to your buyers and your job. When you open that suggestion, the system asks about each one once. You place it in one of the five groups, say you are not sure, or say it is not a competitor. When you pick a group, your list changes straight away. You see the lines that changed. Not sure adds nothing. The company can show on the radar again. Not a competitor adds nothing either. The system never adds a company to your list on its own.
 
 #### I can't name 8 competitors from memory. What do I do?
 
@@ -81,7 +82,7 @@ More names help, as long as each one is qualified. What matters most is how crit
 
 #### What does "to sort after your first digest" mean?
 
-Setup only asks which of your competitors are direct. Every other name waits under "to sort", except the tools or defaults you name as alternatives buyers already use. After your first edition, the system shows what it found on each one. You then place each name in its group.
+Setup only asks which of your competitors are direct. Every other name waits under "to sort", except the tools or defaults you name as alternatives buyers already use. After your first edition, the system shows what it found on each one, with a short note when a name looks close to you or far from what you do. You then place each name in its group.
 
 #### What is a "place where a competitor could hurt you"?
 
@@ -103,11 +104,11 @@ A good topic has five parts. Setup proposes them, and you confirm.
 
 A topic missing a part still runs. Your digest names the missing part, with the fix.
 
-Each week the system opens the sources a topic names under Where it moves first, then searches more widely. When it cannot open one, the sheet says so under What this run learned, with the reason. When a law or standards topic has no source yet, the digest finds the places that publish first on it, and asks before using them. The wide search keeps running either way. Other topics stay on the wide search alone, which worked best in our tests.
+Each week the system opens the sources a topic names under Where it moves first, then searches more widely. When it cannot open one, the sheet's status names it, and the suggestions at the end give the reason. When a law or standards topic has no source yet, the digest finds the places that publish first on it, and offers them at the end, after your digest. The wide search keeps running either way. Other topics stay on the wide search alone, which worked best in our tests.
 
 ### When does a topic come back to me?
 
-Each weekly digest logs what each topic found. A topic comes back to you, after your pick, for one of four reasons:
+Each weekly digest logs what each topic found. A topic comes back to you, in the suggestions after your digest, for one of four reasons:
 
 | What the log shows | What it means | What you can do |
 |---|---|---|
@@ -140,11 +141,11 @@ Each source says who is speaking. Self-declared means the company's own words: i
 
 ### Why are there companies on my candidate sheet that I never listed?
 
-Your topics bring in market signals, whoever is behind them. So a company outside your list can show up because of what it did on a topic you follow. Up to three companies the evidence ties to you are also listed under New on your radar. None of them joins your list unless you say so.
+Your topics bring in market signals, whoever is behind them. So a company outside your list can show up because of what it did on a topic you follow. Up to three companies the evidence ties to you are also offered after your digest, under New on your radar. None of them joins your list unless you say so.
 
 ### One of my direct competitors changed its business. What happens?
 
-The run notices. After you pick the three signals, it asks you to keep the company direct or to move it to another group. Until you answer, your choice stands. The system never changes a group on its own.
+The run notices. After your digest, it suggests a check: keep the company direct, or move it to another group. Until you answer, your choice stands. The system never changes a group on its own.
 
 ### Does my call that a company is direct ever run out?
 
@@ -152,13 +153,17 @@ No. Your call stands until you change it. The monthly check looks at it once a y
 
 ### What happens when a competitor is renamed or bought?
 
-The system notices when a company you track changes its name, is bought, or loses its website to another business. It checks the company again in the same run, so it never reports it as quiet, and stops searching a website that now belongs to someone else. The first time it checks a company, it also looks back 12 months, so a sale or a rename from before you tracked it is found too. Then it asks you once what to track. When a company is bought, you choose: merge it into the buyer, or keep both, linked. Your first answer becomes your setting in `configuration.md`, under Absorbed competitors. A company bought by an investor, such as a private equity fund, or by a company outside your market, is not asked about: its new owner is recorded on its profile. Nothing on your list changes without your yes. Each month, the monthly check also searches every competitor for a sale or a new name, because a sold company's own website often says nothing. Your monthly review lists them under Who owns whom, with the trend they show.
+The system notices when a company you track changes its name, is bought, or loses its website to another business. It checks the company again in the same run, so it never reports it as quiet, and stops searching a website that now belongs to someone else. The first time it checks a company, it also looks back 12 months, so a sale or a rename from before you tracked it is found too. Then, after your digest, it asks you once what to track. When a company is bought, you choose: merge it into the buyer, or keep both, linked. Your first answer becomes your setting in `configuration.md`, under Absorbed competitors. A company bought by an investor, such as a private equity fund, or by a company outside your market, is not asked about: its new owner is recorded on its profile. Nothing on your list changes without your yes. Each month, the monthly check also searches every competitor for a sale or a new name, because a sold company's own website often says nothing. Your monthly review lists them under Who owns whom, with the trend they show.
+
+### How does the system read where a competitor is heading?
+
+Through stories. A story is several signals from one company towards one thing, over weeks or months. A company may first write about a problem buyers have, then show a webinar on it, then ship a feature that solves it. Each of those is a step. The system links each new signal to its story on the competitor's profile. You and your readers see a story only once it has three steps, on the profile under 🧵 Stories, and as one line under each new step in your digest. After your digest, a new story is named once, and you can say it is not a story. Your monthly review lists the stories that built that month, first those that several competitors tell. A story never changes a threat score. Details are in rules/analysis-rules.md §2.10.
 
 ### Does a quiet edition mean a quiet market?
 
-Not necessarily. Before every weekly digest and monthly review, the system checks its own search. It checks that it searched the right places and found enough to choose from. When the search fell short, the candidate sheet says so and names the fix, and a monthly review also notes it in the edition. A quiet market is reported only after that check passes.
+Not necessarily. Before every weekly digest and monthly review, the system checks its own search. It checks that it searched the right places and found enough to choose from. When the search fell short, the candidate sheet's status says so, the suggestions after the digest name the fix, and a monthly review also notes it in the edition. A quiet market is reported only after that check passes.
 
-When the market stays quiet for two digests in a row, the digest still says so, and also proposes one change: run less often, or widen the watch with a source for a topic or more competitors. You choose, or keep things as they are. Set it to one digest in `configuration.md`, under Quiet digests before a proposal.
+When the market stays quiet for two digests in a row, the digest still says so, and the suggestions after it propose one change: run less often, or widen the watch with a source for a topic or more competitors. You choose, or keep things as they are. Set it to one digest in `configuration.md`, under Quiet digests before a proposal.
 
 ## Sharing with your team
 

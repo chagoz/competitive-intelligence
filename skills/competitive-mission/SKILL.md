@@ -67,7 +67,9 @@ For whatever competitors the mission touches, read their Competitor Profiles ent
 
 **Find every object through the Data table, per `operating-rules.md` §11. If the data folder, a path or a Notion title does not resolve, stop and name the field and the exact value you tried, rather than running thin on a missing resource. Change configuration.md only after the operator confirms in chat**, per `operating-rules.md` §11. **Resolve every store before research**, per `operating-rules.md` §11. It says how to check each store's shape, and what a missing, misshaped or empty store stops.
 
-**Check for updates once the stores resolve**, per `operating-rules.md` §12. When an update line is due, it opens the run's first message, above everything else. Otherwise nothing about updates shows. This skill shows no update note and keeps no version. The check never stops the run, asks nothing, and changes no file.
+**Check for updates once the stores resolve**, per `operating-rules.md` §12. When an update line is due, it opens the run's first message, above everything else. Otherwise nothing about updates shows. This skill shows no update note. The check never stops the run, asks nothing, and changes no file.
+
+**Keep the run record**, per `operating-rules.md` §11, Run memory: create `runs/[date]-mission.md` when research starts, with its first line (Window `none` unless the mission sets one), add Asked and Log as the mission goes, and read each addition back. Nothing about it shows in a message.
 
 ---
 
@@ -117,4 +119,4 @@ Apply language-guidelines.md Part 1 regardless of structure: source honesty, rec
 
 ---
 
-*v8*
+*v9*

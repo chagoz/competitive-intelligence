@@ -19,15 +19,28 @@ for i, line in enumerate(t.splitlines(), 1):
 teams = [x.strip() for x in a.teams.split(",") if x.strip()]
 topics = [x.strip() for x in a.topics.split(",") if x.strip()]
 if a.mode == "sheet":
-    need(re.search(r"^Window: .*\d{1,2}:\d{2}.* to .*\d{1,2}:\d{2}", t, re.M) or (re.search(r"^\*\*First edition scan .+ to .+\*\*", t, re.M) and "looks back 12 months" in t), "window line missing or not written as timestamps (or, on a first digest, the First edition scan title with its dates)")
-    for topic in topics:
-        need(re.search(re.escape(topic), t, re.I), f"no line for topic '{topic}'")
+    lines = [l for l in t.splitlines() if l.strip()]
+    need(len(lines) > 1 and re.match(r"^\*\*🎯 Pick three signals to lead (digest #\d+|your first digest)\.\*\*$", lines[0]), "the sheet must open on its title: Pick three signals to lead digest #[N].")
+    need(len(lines) > 1 and re.match(r"^\d+ signals? found, .+ to .+?\. (Good run\.|(Thin|Weak) run: [^.]+(\.[^.]+)*\.)$", lines[1].rstrip()), "the title needs one health line: [n] signals found, [dates]. Good run. | Thin run: ... | Weak run: ...")
+    # The sheet does one job, the pick: improvement blocks wait for the message after the result.
+    for banned in ["How you can improve quality today", "What this run learned", "New on your radar", "We're building your memory", "Writing layer read", "Low quality run", "What do you want to do next"]:
+        need(banned not in t, f"sheet carries '{banned}', which belongs after the result")
+    need(not re.search(r"^(Window|Read|Not read|Quality):", t, re.M), "the full readout waits for a request: the sheet shows the health line only")
+    need(not re.search(r"Search incomplete", t), "an incomplete search shows no pick list")
+    need(len(lines) > 1 and lines[-1].startswith("Details: "), "the sheet ends on a Details line")
     cands = re.split(r"^(?:\*\*)?[A-Z]\.(?:\*\*)? ", t, flags=re.M)[1:]
     for n, c in enumerate(cands, 1):
+        if "Folded:" in c.split("\n", 1)[0]:
+            continue
         for f in ["Event date:", "Score:", "Source:"]:
             need(f in c, f"candidate {n}: field '{f}' missing")
         need(re.search(r"Source:(\*\*)? \[(Self-declared|Independent, verified)\].*https?://", c), f"candidate {n}: source needs origin tag and URL")
 if a.mode == "payload":
+    # The source file is plain Markdown: a Markdown preview shows an HTML tag as text.
+    body = re.sub(r"(?s)```.*?```", "", t)
+    for i, line in enumerate(body.splitlines(), 1):
+        m = re.search(r"</?(?:i|b|em|strong|br|code|span|p|div|u|mark|font)\b[^>]*>", line, re.I)
+        need(not m, f"HTML tag {m.group(0) if m else ''} in the source file: write it in Markdown")
     for h in [x.strip() for x in a.sections.split("|") if x.strip()]:
         need(h in t, f"section missing: {h}")
 if a.mode == "parity":
@@ -68,7 +81,7 @@ if a.mode == "parity":
         # The latest-signal fields must match the newest Signal history row, when the profile has that table.
         fd = {k: v.strip().strip('"') for k, v in fields}
         sh = re.search(r"(?s)^## [^\n]*Signal history\n(.*?)(?=^## |\Z)", t, re.M)
-        srows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in (sh.group(1) if sh else "").splitlines() if re.match(r"\|\s*\d{4}-\d{2}-\d{2}\s*\|", l)]
+        srows = [[c.strip() for c in l.strip().strip("|").split("|")] for l in (sh.group(1) if sh else "").splitlines() if re.match(r"\|\s*\d{4}-\d{2}(-\d{2})?\s*\|", l)]
         if srows and "latest_signal_on" in fd:
             top = max(srows, key=lambda c: c[0])
             need([fd.get("latest_signal_on", ""), fd.get("latest_signal", ""), fd.get("latest_signal_graded", "")] == [top[0], top[2], top[3]], f"latest-signal fields differ from the newest Signal history row: {top[0]}, {top[2]}, {top[3]}")

@@ -50,6 +50,8 @@ Read from the data folder, and the method files the plugin ships:
 
 **Corporate events.** Funding, acquisition, partnership, integration, senior hire, ownership change. These are exempt from the recency filter on the event date, so capture the last twelve months at setup and write them to the Signal history table, typed, with an empty Grade.
 
+**Stories, §2.10.** Link the setup's Signal history rows into stories, using the Story column, and type each webinar, summit, demo day, launch event or talk at a conference as Event. A story with two steps or more gets its `Story: [name]` row in the Evidence Registry; from three steps it shows in the Stories section from the start. A new profile names stories from its own rows only.
+
 **Absence is a finding, and it meets the bar in §2.2.1 before it is written as Confirmed.** Check whether the claim is bounded or unbounded first. One authoritative path is enough for a bounded claim, no G2 listing checked on G2. An unbounded claim needs two independent paths, both named, with the scope written in: not found on their site or in search, never does not exist. A guessed URL returning 404 proves the guess was wrong, not that the thing is absent.
 
 A company with no help centre, no reviews and no pressroom is telling you something. Record each absent source type with its search trail rather than leaving it blank.
@@ -110,4 +112,4 @@ Open the write step by restating the confirmed group and the confirmed employee 
 
 ---
 
-*v12*
+*v13*

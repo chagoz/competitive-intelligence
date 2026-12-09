@@ -31,10 +31,10 @@
 | Research pass | The first half of a run: the system researches and scores, then stops at the gate |
 | Candidate sheet | The list of signals the system brings you before the gate, more than there are slots |
 | Gate | The moment the system stops and waits for you. You pick the signals that lead the edition. No edition and no message goes out before that |
-| Write pass | The second half of a run, after your pick: the system writes the edition and the message options |
+| Write pass | The second half of a run, after your pick: the system drafts the message options, then writes the edition |
 | Sufficiency | The system's check of its own search before every edition: it looked in the right places, it found enough to choose from, and it can rank what it found against what matters to you |
 | Eventfulness bar | The line a change must clear before an adjacent, partner or emerging competitor (groups 2 to 4) is reported. Restated claims and cosmetic rebrands never clear it. You can set it in configuration.md |
-| New on your radar | A block that shows at most three companies a run found while reading, each tied to your topics, to a place where a competitor could hurt you, or to your buyers. None joins your list unless you say so |
+| New on your radar | A suggestion, after the digest, that shows at most three companies a run found while reading, each tied to your topics, to a place where a competitor could hurt you, or to your buyers. None joins your list unless you say so |
 | Evidence registry | The sources the system checks for each competitor, how often, and when each was last checked. On screen: sources we check |
 
 ## Scores and source tags
@@ -43,6 +43,8 @@
 |---|---|
 | Signal | Something a competitor or your market did, found by the system, with its date and its source |
 | Talk and Implement | The first mark on a signal: is it real yet? 🗣️ Talk means announced or claimed, with nothing verified as shipped. 🔧 Implement means verified as shipped |
+| Story | Several signals from one competitor towards one thing, over weeks or months, such as a problem it writes about, then a webinar, then a feature. Shown from its third step |
+| Event | A moment a competitor stages to show or explain something: a webinar, a summit, a demo day, a launch event. A kind of signal, graded Talk or Implement |
 | High, Moderate, Low | The second mark on a signal: how much it could hurt you. 🔴 High is 4 to 5, 🟡 Moderate is 3, ⚪ Low is 1 to 2 |
 | Good, Thin, Missing | How setup grades each input before your first digest. 🟢 Good is enough, 🟡 Thin needs a little more, ⭕ Missing is an alert: it is not there yet. The circles mean the same level of attention as on a threat score |
 | Self-declared and Independent, verified | The source tags: who is speaking. Self-declared is the company's own words, such as its site, its press release or its post. Independent, verified is a third party with no reason to favour the company |
@@ -68,6 +70,9 @@
 
 | Word | What it means here |
 |---|---|
+| Archive | The folder archive/ inside your data folder. Once a month, after your yes, history older than the archive window (six months by default) moves there. Nothing is deleted, and weekly digests never read it |
 | Data folder | The folder competitive-intelligence/ in your Claude project. It holds your files, your profiles and your past editions. It is the source of truth |
 | Fork | Your own copy of this repository on GitHub, which you then fill with your company |
 | Read layer | The place where an edition is published as a document for your readers, such as a Claude Doc, Notion or a Claude Artifact |
+| Run log | One small file per run in runs/, in your data folder: what the run read, changed and could not open. Shown only when you ask |
+| Your answers | A section of configuration.md: one dated line per answer that changes nothing else, so you are never asked twice |
