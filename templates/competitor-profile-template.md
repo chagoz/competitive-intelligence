@@ -56,6 +56,7 @@ Section order, each header carrying its emoji from the Part 1 table. **Reality c
 | 1 | What changed since the last scan | `## 🔄 Changelog since last scan` |
 | 2 | The gap between claim and evidence | `## 🤷 Reality check` |
 | 2b | Where they are going, group 1 by default, extendable by user setting | `## 🗺️ Bets reading` |
+| 2c | What they build towards over time, when a story has three steps | `## 🧵 Stories` |
 | 3 | Their claims, Layer 1 | `## 🗣️ What they claim` |
 | 4 | Verified evidence, Layer 2 | `## 🔧 What they actually do` |
 | 5 | Our documented advantage | Green callout, 💚 icon, **Where we win** |
@@ -78,6 +79,8 @@ Section order, each header carrying its emoji from the Part 1 table. **Reality c
 **Why this is short.** Every gap already carries its evidence in the chips and the link. Restating who said it, when, and how sure we are, in prose above a line that says exactly that, is duplication that makes the section unreadable. A reader who wants the detail opens the source.
 
 **What does not belong here.** Speculation about why a competitor's documents disagree, unless it changes what a seller does. And any gap whose verdict is about the limits of our own evidence rather than about them, for example "unassessable rather than absent". Those are coverage limits and they go in Open questions.
+
+**Stories.** Each visible story (`analysis-rules.md` §2.10): a story with three steps or more, and no Not a story line for it under Your answers in `configuration.md`. Each story is a title-pair. The bold title is the story name, then a dot and the step count with the month of the first step, such as **Label checks without asking suppliers** · 4 steps since March 2026. The next line lists the steps, oldest first, separated by a dot: the date, then a few words, such as *12 March, article on supplier fatigue · 2 April, demo webinar · 30 April, beta in release notes · 14 May, launch event*. A step that shipped carries 🔧 and a claim 🗣️. An event carries its own grade marker, and a corporate event step carries none. No story with fewer than three steps shows. With no visible story, the section is left out, with no empty heading.
 
 **What they claim.** Opens with the positioning block, below. Then the claims table, latest item first. Columns: Claim/Signal, Source, Origin & certainty (chips), Verdict/Notes. Show the top 5 by date. Older rows go in a toggle titled "Older claims", holding their own table. No legend above the table; the chips self-label.
 
@@ -121,22 +124,25 @@ Line 3 appears only when there is something to read: a gap between the descripto
 
 *The audit record. One table, most recent first, on every profile regardless of group. Replaces the graded-bullet format used before September 4, 2026.*
 
-| Date | Type | What happened | Grade | Source |
-|---|---|---|---|---|
-| 2026-05-12 | Acquisition | Acquired an analytics start-up | | `Self-declared` `✅ Confirmed` company newsroom |
-| 2026-05-06 | Signal | Reviewers report the partner portal could be more intuitive | 🔧 Implement | `Self-declared` `✅ Confirmed` G2 |
+| Date | Type | What happened | Grade | Source | Story |
+|---|---|---|---|---|---|
+| 2026-05-14 | Event | Launch event for automatic label checks | 🔧 Implement | `Self-declared` `✅ Confirmed` company events page | Label checks without asking suppliers |
+| 2026-05-12 | Acquisition | Acquired an analytics start-up | | `Self-declared` `✅ Confirmed` company newsroom | |
+| 2026-05-06 | Signal | Reviewers report the partner portal could be more intuitive | 🔧 Implement | `Self-declared` `✅ Confirmed` G2 | |
 
 **Columns.**
 
 *Date*, ISO format, most recent first. This is the exception to the prose date style elsewhere on the page, made so the table sorts and parses consistently.
 
-*Type*, one of eight, closed: **Funding · Acquisition · Partnership · Integration · Senior hire · Ownership change · Positioning · Signal.** Signal is the catch-all for everything that is not a corporate event or a positioning change. Anything that does not fit one of the seven stays a Signal rather than earning a new type. Full definition: `analysis-rules.md` §2.5.
+*Type*, one of nine, closed: **Funding · Acquisition · Partnership · Integration · Senior hire · Ownership change · Positioning · Event · Signal.** Event is a moment the company stages or takes part in to show or explain something: a webinar, a summit, a demo day, a launch event, a talk at a conference. Signal is the catch-all for everything else that is not a corporate event or a positioning change. Anything that does not fit stays a Signal rather than earning a new type. Full definition: `analysis-rules.md` §2.5.
 
 *What happened*, one clause. Not a paragraph. If it needs more, the detail belongs in the reality check or the changelog, not here.
 
-*Grade*, 🗣️ Talk or 🔧 Implement with its marker, written as text, not as a chip. **Left empty on the seven non-Signal types**, which have no talk-versus-implement state. An empty Grade there is correct and complete, not an unfinished verdict.
+*Grade*, 🗣️ Talk or 🔧 Implement with its marker, written as text, not as a chip. Signal and Event rows carry one. **Left empty on the seven other types**, which have no talk-versus-implement state. An empty Grade there is correct and complete, not an unfinished verdict.
 
 *Source*, origin and certainty chips followed by the source name, linked where public.
+
+*Story*, the name of the story the row is a step of (`analysis-rules.md` §2.10), written exactly as the story's other rows write it. Empty when the row is not a step. A table written before this column existed gets it at the next change, with empty cells on the older rows. A run may fill an older row's cell when it links that row to a story.
 
 **All groups.** The medium form gains this section as its last standing section, same header, same table, same rules. Group 5 is the single exception: two short paragraphs, no headers, so an event there is written into the prose.
 
@@ -158,6 +164,7 @@ Opens with one grey italic scan-context line. No form label.
 | 3 | What's actually true | `## 🔧 What's actually true` | The Layer 2 outside view, dated, source-honesty tagged. Reality-check-owned, refreshed monthly for all groups. If nothing this cycle: "No in-window signal, baseline only." in grey. |
 | 4 | Where they touch us | `## ⚖️ Where they touch us` | Lead with the discovery in a title-pair (the key angle), then good-at and fall-short bullet blocks. The line a seller actually needs. |
 | 5 | What would change the picture | `## ⚡ What would change the picture` | The escalation trigger, one concrete line. |
+| 5b | What they build towards over time | `## 🧵 Stories` | Same rule as group 1: only a story with three steps or more, left out when there is none. |
 | 6 | Dated log | `## 📈 Signal history` | The same table as group 1. Added September 2026, because a corporate event at a group 2 or group 4 company had nowhere to go. |
 
 **The changelog is not optional on the medium form.** It was missing from v5 and earlier, so medium-form profiles carried their newest findings inside whichever section happened to fit. A reader could not tell what was current. Same section, same emoji, same rule as group 1, just shorter.
@@ -182,7 +189,7 @@ The hub serves one job: who each competitor is, their latest signal, and whether
 
 - **Two orders, both sorts, never grouped.** By threat: Threat score high to low, then group. By group: group 1 first, then Threat score high to low.
 - **Each row links to its profile.** The profile opens on its own, so a reader can share or extract one competitor at a time.
-- **Latest signal** is the newest Signal history row: its date, then what happened. When two rows share that date, the first one listed counts. A group 5 profile has no table, so its latest signal is the newest dated event in its two paragraphs.
+- **Latest signal** is the newest Signal history row: its date, then what happened. When two rows share that date, the first one listed counts. A row dated only by month or year never counts as the newest. A group 5 profile has no table, so its latest signal is the newest dated event in its two paragraphs.
 - **Latest signal graded** is that row's grade, Talk or Implement, empty when the row has none. It is not the profile's Talk/Implement field, which grades the competitor as a whole.
 - **The three are fields too:** Latest signal on (the row's date), Latest signal (what happened) and Latest signal graded. Every run that changes a profile rewrites them from its latest signal as defined above, so the hub reads the same on every read layer. The check script compares them with the newest Signal history row; a group 5 profile has no table, so its fields are checked against the read layers only. A profile written before these fields existed gets them at its next change.
 - **Talk/Implement stays on the profile, off the hub,** until its method is defined.
@@ -195,7 +202,8 @@ The hub serves one job: who each competitor is, their latest signal, and whether
 
 - Every verdict chip in a table: `🗣️ Talk` or `🔧 Implement`.
 - Every reality-check verdict line: same, in the quote block.
-- Every Signal history row typed Signal carries its grade marker. The seven other types carry none, deliberately.
+- Every Signal history row typed Signal or Event carries its grade marker. The seven other types carry none, deliberately.
+- Every graded step in a Stories line carries its marker, 🗣️ or 🔧.
 - Certainty chips wherever origin is given: `✅ Confirmed` · `🟠 Reported` · `◽ Inferred`.
 - 🔥 on the sharpest signal, if there is one.
 - 🚩 for a gate awaiting a human, ✅ once closed.
@@ -218,4 +226,4 @@ Threat scores are **not** restated in the page body. The Threat score field carr
 
 ---
 
-*v14*
+*v16*

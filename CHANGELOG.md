@@ -6,6 +6,24 @@
 
 ## December 2026
 
+`2.4.0` · 9 December. **Your profiles show where each competitor is heading, as stories.** A story is several signals from one competitor towards one thing: a problem it writes about, then a webinar, then a feature. Each new signal is linked to its story on the profile. A story shows once it has three steps, under 🧵 Stories on the profile, and as one line under each new step in your digest. After your digest, a new story is named once, and you can say it is not one. Your monthly review lists the stories that built, first those told by several competitors. Webinars, summits and launch events now have their own type, Event. A story never changes a threat score.
+
+`2.3.0` · 9 December. **The weekly and monthly sheets read the same each time you run them on the same evidence.** On the monthly sheet, news such as a partnership or a funding round from your direct competitors now shows after the other learnings, as on the weekly sheet. When the month is thin, it gives one reason, always picked in the same order, and a short month asks you to keep what it found. The line under the weekly sheet's title lists what was not read, always in the same order. A signal that matches nothing on your watch list now shows as Low 1, saying so, instead of a guessed score. A first monthly review no longer stops because its own folder does not exist yet.
+
+`2.2.0` · 9 December. **The system remembers your answers, and costs the same in its second year as in its first.** A question you answered is not asked again: an answer that changes nothing else is one dated line under Your answers in configuration.md, and a name you call not a competitor leaves your radar for good. Each run keeps a short log in runs/. None of it shows unless you ask, for example "what do you remember from last week?". Once a month, after your monthly review, one question asks to move history older than six months to an archive folder. Nothing is deleted, and you can change the six months in configuration.md.
+
+`2.1.0` · 9 December. **The weekly run does the digest first, improvements after.** Your sheet opens with a clear title and one line on how the run went, then the signals and the pick. After your yes, you choose the post, then get the digest and the post ready to paste. You never pick from a half-done search: if the search stops early, you see its status, and the run finishes it before showing your signals. Every suggestion to sharpen the next run comes once, at the end, in one table you can ignore. The digest file shows clean in a Markdown preview, with no stray tags.
+
+`2.0.0` · 9 December. **Your digest scores the same evidence the same way every time.** When two scoring rules disagree, the system now follows one written order. Candidates with the same score follow a fixed order too. A law that moves with no competitor behind it gets its score from your regulation coverage table. In tests, three separate runs on the same evidence gave the same scores and the same order. Your sheet shows up to five scored signals. A signal scored 1 or 2 appears only when fewer than four score higher. A corporate event, such as a funding round, appears on the sheet only for your direct competitors. When a direct competitor published nothing dated in 90 days on any source we read, How you can improve quality today names it, so silence is never read as a quiet market.
+
+> **What changed:** scores, the order of your candidates and which ones show follow one written set of rules.
+>
+> **What it gives you:** the same evidence gives the same scores and order, so a change on your sheet means the market moved.
+>
+> **What you do:** Nothing, the next run does it for you.
+
+`1.2.0` · 9 December. **Setup and the monthly check speak shorter, one question at a time.** Each message opens with its result, shows a short status, asks one thing and says what happens if you do not answer. Setup no longer asks the four checks on each competitor: they wait for your first sorting. The monthly sheet hides empty blocks, keeps weaker learnings to one line you can still pick, asks the direct recheck in its own message after your pick, and says plainly when a month is thin and why.
+
 `1.1.1` · 8 December. **The setup guide says how updates reach you in the Claude app.** With Sync automatically on, your copy updates by itself once your fork has the new version. The guide used to say it never did.
 
 `1.1.0` · 8 December. **Your digest finds the best sources for new law and standards topics, and asks before using them.** When such a topic has no source, the next digest suggests the places that publish first on it, right after your pick. The wide search keeps running either way.

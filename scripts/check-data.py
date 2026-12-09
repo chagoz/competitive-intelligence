@@ -174,7 +174,10 @@ def check_csv(name, path, want):
         rows = list(csv.reader(f))
     header = [h.strip() for h in rows[0]] if rows else []
     lacking = [k for k in want if k not in header]
-    records = max(len(rows) - 1, 0)
+    # A row whose status is "archived" points to archive/ (docs/data-contract.md, Archive): not a record.
+    status = [i for i, h in enumerate(header) if h in ("Status", "Measurement status")]
+    pointer = lambda r: any(i < len(r) and r[i].strip().lower() == "archived" for i in status)
+    records = sum(1 for r in rows[1:] if not pointer(r))
     label = os.path.basename(path)
     if lacking:
         print(f"MISSHAPED {name}: {label}, {records} records, missing fields: {', '.join(lacking)}")
@@ -182,6 +185,56 @@ def check_csv(name, path, want):
     note = " (empty)" if records == 0 else ""
     print(f"OK        {name}: {label}, {records} records{note}")
     return 0
+
+
+def check_run_memory(data, registry_path):
+    """Run memory (docs/data-contract.md): System check rows and run records."""
+    problems = 0
+    if registry_path and os.path.isfile(registry_path):
+        with open(registry_path, encoding="utf-8-sig", newline="") as f:
+            rows = list(csv.DictReader(f))
+        system = [r for r in rows if (r.get("Source type") or "").strip() == "System check"]
+        bad = []
+        for r in system:
+            src = (r.get("Source") or "").strip()
+            if src not in ("Identity look-back", "Radar") and not re.fullmatch(r"Story: \S.*", src):
+                bad.append(f"{src or '(no Source)'}: not a known system check")
+            elif src == "Radar" and not re.fullmatch(r"Seen \d+ times?", (r.get("Notes") or "").strip()):
+                bad.append(f"Radar {r.get('Company', '').strip()}: Notes must read Seen N times")
+            elif src.startswith("Story: ") and not re.fullmatch(r"Steps ([2-9]|\d{2,}), first \d{4}(-\d{2}(-\d{2})?|-Q[1-4])?", (r.get("Notes") or "").strip()):
+                bad.append(f"{src} {r.get('Company', '').strip()}: Notes must read Steps N, first [date]")
+            if (r.get("Priority") or "").strip() or (r.get("Check frequency") or "").strip():
+                bad.append(f"{src} {r.get('Company', '').strip()}: Priority and Check frequency stay empty")
+        looks = sum(1 for r in system if (r.get("Source") or "").strip() == "Identity look-back")
+        radar = sum(1 for r in system if (r.get("Source") or "").strip() == "Radar")
+        stories = sum(1 for r in system if (r.get("Source") or "").strip().startswith("Story: "))
+        if bad:
+            print(f"MISSHAPED Run memory: {len(bad)} System check row(s): " + "; ".join(bad[:5]))
+            problems += 1
+        else:
+            print(f"OK        Run memory: {looks} identity look-backs, {radar} radar names, {stories} stories in the Evidence Registry")
+    runs = os.path.join(data, "runs")
+    if not os.path.isdir(runs):
+        print("NOT YET   Run records: runs/ not found. The next run creates it.")
+        return problems
+    first = re.compile(r"^Run: (weekly-\d+|flash|monthly|mission)(-\d+)?, \d{4}-\d{2}-\d{2}\. Window: .+\.$")
+    names = sorted(n for n in os.listdir(runs) if n.endswith(".md"))
+    wrong = []
+    for n in names:
+        text = open(os.path.join(runs, n), encoding="utf-8").read().lstrip()
+        line = text.split("\n", 1)[0].strip()
+        if line.startswith("*Moved to archive"):
+            continue
+        m = first.match(line)
+        stem = n[:-3]
+        if not m or not re.match(r"^\d{4}-\d{2}-\d{2}-", n) or stem[:10] != line.split(", ")[1][:10] or not re.fullmatch(re.escape(m.group(1)) + r"(-\d+)?", stem[11:]):
+            wrong.append(n)
+    if wrong:
+        print(f"MISSHAPED Run records: {', '.join(wrong[:5])}: the file name starts with its date and the first line reads Run: [kind], [date]. Window: [window].")
+        problems += 1
+    else:
+        print(f"OK        Run records: {len(names)} files" + (f", latest {names[-1]}" if names else " (empty)"))
+    return problems
 
 
 def check_outputs(name, path):
@@ -253,6 +306,11 @@ def main():
             by_reading += 1
         else:
             problems += check_csv(name, path, fields[name])
+
+    reg = table.get("Evidence Registry", ("files", "evidence-registry.csv"))
+    if reg[0] != "files":
+        print(f"BY READING Run memory: the Evidence Registry is on {reg[0]}, so its System check rows are checked by reading")
+    problems += check_run_memory(data, os.path.join(data, reg[1]) if reg[0] == "files" else "")
 
     # The competitor list is a content document; its group headings are a renamed field too (contract, Renamed fields).
     clist = table.get("Competitor List", ("files", "competitor-list.md"))

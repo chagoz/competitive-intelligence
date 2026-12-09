@@ -72,6 +72,7 @@ Every section header carries one.
 | 💬 | The line to us in the short message, and its intent | The short message's line after its bullets, and the question that sets its intent |
 | 🗂️ | Sorting your competitors | First digest, closing message |
 | 📈 | Dated log | Signal history |
+| 🧵 | A story, steps linked over time | Stories on a profile, a story line in the digest and the monthly review |
 | 💚 | Our documented advantage | Where we win |
 | ⚠️ | Our exposure, or where not to fight | Where they are ahead |
 | 🧭 | Where overlap sits and where it stops | Our angle, short-form profiles |
@@ -85,6 +86,8 @@ Every section header carries one.
 | 🌲 | Seasonal edition marker | Summer or holiday edition |
 
 **On 🔍 and 💥, deliberately widened rather than split.** Follow-up tracker and Open questions are the same family, things still live. Competitor pulse and What is hot elsewhere are the same family, activity across competitors. One symbol each.
+
+**🧵 added December 2026, for stories.** A story is a thread of steps over time (`analysis-rules.md` §2.10). No symbol in this table meant a link across dates, and 📈 already means the dated log itself.
 
 **🌐 added September 2026.** The market lens had no symbol, so an edition borrowed 🔴, which is an inline marker meaning high threat. A symbol carrying two meanings breaks the rule the whole visual language rests on.
 
@@ -115,15 +118,16 @@ Every section header carries one.
 | ✅ | Certainty: Confirmed, high confidence regardless of origin |
 | 🟠 | Certainty: Reported, credible but not fully verified |
 | ◽ | Certainty: Inferred, our own read stated as opinion |
-| ❗ | Setup gap: critical correction, an input ranked Critical is missing (How you can improve quality today only) |
-| ➕ | Setup gap: good practice, an input ranked Important or Refinement is missing (How you can improve quality today only) |
+| ❗ | Setup gap: critical correction, an input ranked Critical is missing (rows of the weekly digest's improvements message) |
+| ➕ | Setup gap: good practice, an input ranked Important or Refinement is missing (rows of the weekly digest's improvements message) |
 | ℹ️ | Information the operator should know, not a verdict (first-digest notes) |
 
 **Where inline markers are required, without exception:**
 
 - Every **Verdict** cell in a claims table. Write `🗣️ Talk` or `🔧 Implement`, never the bare word.
 - Every **Verdict** line in a reality check gap block.
-- Every entry in a **Signal history**, on the talk or implement grade.
+- Every entry in a **Signal history** typed Signal or Event, on the talk or implement grade.
+- Every graded step in a **story** line, 🗣️ or 🔧.
 - Every **two-axis score** wherever it is displayed. Format: `🔧 Implement · 🔴 High 5/5`. Both axes, both markers, always together.
 - Every **gate or decision** state, 🚩 open or ✅ closed.
 
@@ -340,4 +344,77 @@ Numbered, divider between each item. Team code-tag kept, decoupled from any dire
 
 ---
 
-*v20*
+## PART 4, MESSAGES TO THE OPERATOR
+
+*Draft, 2026-12-08, not yet in force. Every message a skill shows the operator during a run: the gate sheet, questions, status, results and suggestions. Not the digest, the review or the post, which Parts 1 to 3 own. The shapes the rules point to live in `templates/operator-message-blocks.md`. Why these rules exist: the risk of a noisy message is a tired operator and a gate approved without judging.*
+
+Each rule is written so a reviewer, human or agent, can check it on a captured run. **Check** says how.
+
+### What reaches the screen
+
+**M1. The first line says what happened or what is needed.** A result, a status or the one decision. Never a file list, a version line or a narration of the run.
+Check: the first line opens a result, status or decision block.
+
+**M2. A status block shows the run's health, short.** At most four lines: the window, what was read, how many sources could not be read, how many signals. It asks nothing. A pick sheet uses the short form: one health line under the title, with the full readout on request.
+Check: four lines or fewer, one line on a pick sheet, no question mark.
+
+**M3. A failure that could explain a thin result is always shown.** A source not read, a group not scanned, a research pass stopped early. One line each, in the status block or right under it. In the short form, a few words in the health line name them.
+Check: every unread source or skipped group in the run record is named or counted on screen, and named in the full readout.
+
+**M4. Information that asks for nothing stays off the screen.** These go to the run log only: writing-layer versions, template versions, timing, plugin updates with no action, the memory notice, files read, the write plan.
+Check: none of these words or lines appears in the message.
+
+**M5. The version stamp shows only on a mismatch.** When a run read a wrong or missing version of a writing-layer file, one line says so. Otherwise the stamp stays in the run log.
+Check: a versions line on screen comes with a mismatch in the run record.
+
+**M6. Two levels, no more.** Level one is the message. Level two is the run log, reached from one Details line at the end. No third level.
+Check: one Details line at most, and no link from the run log to another layer of notes.
+
+**M7. Context comes after the action.** An option's consequence is shown before the choice only when it changes which option to pick. Everything else is said once the choice is made.
+Check, judgment: for each consequence line before a choice, would the choice change without it?
+
+**M8. No narration of the method.** No sentence describes what the run did step by step, or why the method works.
+Check: no sentence opens on "I read", "I checked", "This run looked", "Writing layer read", or explains a rule.
+
+### How a question is asked
+
+**M9. One kind of question per message.** Several items of the same kind may share one question, numbered, such as sorting five competitors. Two different kinds of question are never open at once.
+Check: one decision block per message.
+
+**M10. Every question uses the decision block.** A bold line that says the point, then one option per line: a letter, one to three words naming the result, and the suggested option marked. The three-word limit applies to labels we write, never to a term the method defines, such as a group name.
+Check: options on separate lines, labels of three words or fewer, one option marked suggested where a suggestion exists.
+
+**M11. Every question says what silence does.** "You decide now" questions say the run waits. "You decide when ready" questions say the setup stays as it is.
+Check: one line on silence in every decision block.
+
+**M12. A code has one meaning.** A reply such as "A" or "2B" can only point to one option. Words count the same as the code: "merge" equals "A. Merge".
+Check: no two open questions share letters; the skill reads the label words as an answer.
+
+**M13. The pick of three is never split and never pre-selected.** The candidates come in score order, with no option marked.
+Check: no candidate marked suggested.
+
+### Who decides
+
+**M14. Each decision sits at one level.**
+- *You decide now:* the pick, choosing the post, sharing a page, adding a company to the list. The run waits.
+- *You decide when ready:* identity changes, radar names, flagged topics, a quiet market, better sources, rule coverage, old names, schedule lines. They go in the improvement matrix, never in a question mid-run.
+- *We decide, you can change it:* closing lines, the 💬 line, scheduling, analytics. Said in one line after the fact.
+Check: no "when ready" item asked before the digest is delivered.
+
+**M15. Improvements come once, at the end, in one matrix.** Action, what it improves, the time it takes. Sorted by impact, actions under five minutes flagged, at most eight rows. Rows of the same kind are merged into one. Beyond eight, the rest fold into one counted line ("3 more ways, ask to see them"), per M17.
+Check: one matrix per run, after the result; eight rows or fewer; no two rows with the same action.
+
+### Length
+
+**M16. Length to be set by test.** A word limit per block is tested on a real run before it becomes a rule. Until then: a status block in four lines, a decision block in five lines plus its options, a result block in three lines.
+Check: line counts per block.
+
+**M17. Fewer, better options. Fold the rest, never hide it.** Content is disclosed in proportion to its quality. An option reaches the operator in full only when it passes its quality bar; below the bar it is folded to one line, never deleted, and the operator can ask for its detail. When nothing passes, the message says so and shows the best option with its weak point.
+- **Pick sheet (the human gate).** At least three candidates are always shown in full, so the pick of three stays a real choice (M13). A candidate beyond those three that is weak shows one line: claim, score, and why it is weak. It stays pickable on the same footing as the others, and the pick question says so: the operator can pick any candidate, folded or not. Weak, draft definition: Low threat, or event date not confirmed inside the window, or company identity not confirmed, or a single self-declared source with no link.
+- **Post options.** A post is shown only when its angle is real: the trend option when the three signals share a pattern, the buyer option when each signal maps to a question a buyer asks. Each shown post differs from the others in more than wording, and every link in it works.
+- **Everything else.** Folded items are counted in the message ("2 weaker options folded") and opened from the Details line.
+Check: every option shown in full names the bar it passed; the pick sheet shows at least three in full; folded items are counted.
+
+---
+
+*v22*

@@ -52,6 +52,7 @@
 | Digest Actions | Collection | edition + action | files | `digest-actions.csv` |
 | Read layer addresses | Collection | output + edition + read layer | files | `read-layer-addresses.csv` |
 | Topic log | Collection | run date + topic | files | `topic-log.csv` |
+| Run record | Document, dated | run date + kind | files | `runs/` |
 
 *Backend is `files`, `notion` or `plugin`, set per row. With `files`, the location is a path inside the data folder. With `plugin`, it is a method file shipped in the plugin, read-only. With `notion`, the location is the exact title named in the Notion section below, and the skills search it by that title. Both backends can be mixed, so moving from one to the other is never forced in one go.*
 
@@ -170,6 +171,15 @@
 
 **Quiet digests before a proposal:** 2
 *How many quiet weekly digests in a row, counting the current one, before the digest also proposes one change: a slower rhythm, or a wider watch. With 2, the second quiet digest in a row proposes. 2 (default) or 1. A digest that fell short on setup or on its own search does not count: its sheet already names the fix.*
+
+**Archive window:** 6 months
+*How much history a weekly digest reads. Older profile signals and working record notes, closed actions, tracker rows and past editions move to `archive/` once a month, after you say yes. Nothing is deleted, and the monthly review can still read them. A number of months. Rule: `docs/data-contract.md`, Archive.*
+
+---
+
+## Your answers
+
+*Answers you gave that change nothing else, kept so you are never asked the same thing twice. One dated line each, written by the run when you answer, in one of four shapes: `- Keep as is: [company], [the sign], [date]`, `- Quiet market: [keep, slower rhythm or wider watch], [date]`, `- Old names: keep, [date]`, `- Not a story: [company], [story], [date]`. Edit or delete a line and the next run follows it. Empty until you answer. Rule: `docs/data-contract.md`, Run memory.*
 
 ---
 

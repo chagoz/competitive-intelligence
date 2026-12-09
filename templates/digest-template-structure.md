@@ -43,12 +43,17 @@ Seasonal editions add 🌲 to the opening subtitle rather than replacing a secti
 - Every Follow-up tracker row carries its status and, where a verdict moved, the marker that moved.
 - 🔥 on the sharpest signal of the week, no highlight, followed by the So what for us callout.
 - Quiet competitors get one grey line and no markers at all, because there is nothing to score.
+- A story line, when a signal in this edition is a step of a visible story (`analysis-rules.md` §2.10): one line right under that signal, wherever it shows, in Three things or in the competitor's pulse entry. It reads `🧵 [story name] · step [N] since [month year]: [the earlier steps, oldest first, a few words each]`, such as `🧵 Label checks without asking suppliers · step 4 since March 2026: supplier fatigue article, demo webinar, beta`. A story below three steps never shows. A story the operator called not a story never shows.
 
 A score written without its markers is unfinished. Check this last, before saving.
 
 ## Reasoning behind the order
 
 Top 3 first because the fast reader (C-level) may read nothing else. AI and Regulation before Competitor Pulse because they are cross-cutting themes, not company-specific, and deserve their own scan pass rather than being buried inside a competitor's paragraph. Opportunities near the end but before the watch list, because it is the section the scanning reader (Product/Marketing) is actively hunting for, it needs to be findable without reading everything above it.
+
+## Stories in the follow-up tracker
+
+A visible story that gained a step this window is Escalating in the Follow-up tracker when it was tracked there (`analysis-rules.md` §3). A story is not added to the tracker only for being a story: the tracker follows what the editions flagged.
 
 ## What reads from what
 
@@ -66,4 +71,4 @@ If findings consolidate around one topic with direct business consequences, this
 
 ---
 
-*v8*
+*v9*

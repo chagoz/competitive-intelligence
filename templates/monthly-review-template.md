@@ -74,6 +74,8 @@ Bold thesis line, then prose. Then the source block, grey italic, carrying both 
 
 **Who owns whom.** Always present, as the last paragraph of the section, under the bold title **Who owns whom**. One line per tracked company sold, merged or renamed this month, with its date, its new owner or name, and its source, then one line per company a tracked company bought. A deal between two tracked companies is one line. Then, when two or more changes point the same way, one sentence on the trend, for example several carbon tools joining one owner. A change found late by the look-back is listed once, marked found late. If nothing changed, one grey line: *No tracked company changed owner or name this month.*
 
+**Stories that built.** After the observations and before Who owns whom, under the bold title **🧵 Stories that built**. One line per visible story that gained a step this month (`analysis-rules.md` §2.10), with the company, the story name, the step count and this month's step, such as *Sorrel, label checks without asking suppliers: step 4, a beta in its release notes on 30 April*. A market story, told by two or more companies, comes first, named once with every company that tells it. If no story built, the paragraph is left out.
+
 **Labelling.** An observation from the not-ours block of the matrix says so in the sentence. Never presented as one of our theme watches. The reader must be able to tell the difference between the market moving and us moving.
 
 **Why it sits here.** After the company learnings and before the opportunities, because an opportunity should be able to draw on both.
@@ -164,4 +166,4 @@ Everything in the `language-guidelines.md` Part 1 checklist, plus:
 
 ---
 
-*v1.8*
+*v1.9*

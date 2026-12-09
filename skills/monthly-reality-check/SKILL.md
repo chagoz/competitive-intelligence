@@ -43,7 +43,11 @@ Route before reading anything else.
 
 **If a configuration value is missing, unconfirmed, or does not match the workspace:** find the object through the Data table in `configuration.md`, per `operating-rules.md` §11, show what you found, and ask the operator to confirm before writing anything. If the data folder, the path or the Notion title does not resolve, stop and name the field in `configuration.md` and the exact value you tried, rather than running thin on a missing resource. **Change `configuration.md` only after the operator confirms in chat**, per `operating-rules.md` §11. **Resolve every store before research**, per `operating-rules.md` §11. It says how to check each store's shape, and what a missing, misshaped or empty store stops.
 
-**Check for updates once the stores resolve**, per `operating-rules.md` §12, reading the installed version kept in the latest earlier run's record. When an update line or an update note is due, it opens the run's first message, above everything else. Otherwise nothing about updates shows. The check never stops the run, asks nothing, and writes only the installed version, in the run's record.
+**Check for updates once the stores resolve**, per `operating-rules.md` §12, reading the last run's installed version from the newest earlier weekly, flash or monthly run record that has an Installed version line (`docs/data-contract.md`, Run memory). When an update line or an update note is due, it opens the run's first message, above everything else. Otherwise nothing about updates shows. The check never stops the run, asks nothing, and writes only this run record's Installed version line, once any due note has shown, or with the Log when no note was due.
+
+**Keep the run record**, per `operating-rules.md` §11, Run memory, and `docs/data-contract.md`, Run memory: create `runs/[date]-monthly.md` when research starts, with its first line; add Progress as research goes; add Asked once the gate closes and the follow-ups are answered; add Log last, after Step 7 of Phase 2, or at the end of the write pass when Step 7 has nothing to move or no answer, so the archive answer sits under Asked and what moved under Log. Kind is `monthly`. Read each addition back. Nothing about it shows in a message.
+
+**Read what is already answered** before any decision: Your answers in `configuration.md` (an Old names line, a Keep as is line on a company) and Not competitors in `competitor-list.md`, per `docs/data-contract.md`, Run memory. An answered question is not asked again.
 
 On the Notion backend, if any edit fails with "can't edit page on block with an archived ancestor," stop and flag it. Do not silently write elsewhere. This usually means the title matched more than one page and the wrong one got confirmed. On the files backend, the same rule holds for a path that resolves to more than one file.
 
@@ -89,7 +93,9 @@ Each buyer archetype in `about-us.md` carries a key friction evidenced from real
 
 ### Step 6, corporate events and bets
 
-**Corporate events, §2.5.** Funding, acquisition, partnership, integration, senior hire, ownership change and positioning changes are captured on the profile's Signal history table, typed, with an empty Grade. The recency filter applies to the reporting of an event, not to the event itself, so an older event is legitimate standing evidence with its own date. Every company, every group, is also searched by name with "acquired", "merged" and "renamed" over the period set in Step 1, from the end of the last monthly check's period when one was missed, since a sold company's own website often says nothing. A company with no identity look-back in any run's record gets the one-time 12-month look-back here (`analysis-rules.md` §2.2.3), and the run's record keeps it.
+**Corporate events, §2.5.** Funding, acquisition, partnership, integration, senior hire, ownership change and positioning changes are captured on the profile's Signal history table, typed, with an empty Grade. The recency filter applies to the reporting of an event, not to the event itself, so an older event is legitimate standing evidence with its own date. Every company, every group, is also searched by name with "acquired", "merged" and "renamed" over the period set in Step 1, from the end of the last monthly check's period when one was missed, since a sold company's own website often says nothing. A company with no Identity look-back row in the Evidence Registry gets the one-time 12-month look-back here (`analysis-rules.md` §2.2.3), and the run adds that row, dated, with what it found.
+
+**Stories, §2.10.** Every new Signal history row is linked to its story, or to none, as in the weekly digest (`skills/weekly-digest/SKILL.md`, Step 7), and a webinar, a summit, a demo day, a launch event or a talk at a conference is typed Event. The monthly review reads every profile, so it also links older rows a weekly run left unlinked, when they are clearly steps of one story. A story read here feeds the bets reading: three steps towards one thing are evidence of direction.
 
 **Bets, §2.8.** Where a signal shows a competitor's direction, record a bets reading on the profile. Bets reading shows on group 1 profiles by default, and a user setting extends it to all groups: evidence class, conviction, and distance from us measured against the directions and non-goals in `about-us.md`. All three tags or the bet is excluded rather than shown partial. Where our own direction is silent, log the silence for Product rather than guessing. A bet landing on one of Product's open questions is flagged, not scored. **An excluded bet is recorded as excluded**, because a competitor whose direction cannot be evidenced is a finding about that competitor.
 
@@ -99,9 +105,11 @@ Each buyer archetype in `about-us.md` carries a key friction evidenced from real
 
 **Lost-deal pull.** Structured and free-text loss-reason fields named in `configuration.md`. It runs only when a lost-deal source is connected (§8). Query both meetings and calls objects for the period and sum them, dedup scheduling-tool pairs by datetime and title. Zero entries excluded, Unknown column always present. **Unattributed losses are not discarded**; they are read as buyer behaviour and feed the market lens.
 
-**Direct competitors to recheck, §1.3.** Read each group 1 entry's route in `competitor-list.md` against the lost deals of the whole recency window, counted back from the day of the research pass, and the evaluations on its profile. This reads further back than the month's pull: query the lost-deal source for the window, or use the deals-lost line on each profile. A loss counts only on the product areas §1.3 sets. Match a name on the list to its name variants on the profile. Two cases go on the sheet, nothing else. An entry on deal evidence whose latest qualifying loss is outside the recency window, and that no active evaluation names, is proposed for a move down. An entry on the operator's call is flagged when a full recency window has passed since the call's date with no qualifying loss and no active evaluation; the line gives the call's date, its reason when one was given, and what the window found. Neither is ever moved by the run. With no lost-deal source connected, skip this check and say so in one line inside the block: a missing record is not evidence against a direct competitor.
+**Direct competitors to recheck, §1.3.** Read each group 1 entry's route in `competitor-list.md` against the lost deals of the whole recency window, counted back from the day of the research pass, and the evaluations on its profile, including its Signal history and working record in `archive/profiles/` for the part of the window older than the Archive window. This reads further back than the month's pull: query the lost-deal source for the window, or use the deals-lost line on each profile. A loss counts only on the product areas §1.3 sets. Match a name on the list to its name variants on the profile. Two cases go on the sheet, nothing else. An entry on deal evidence whose latest qualifying loss is outside the recency window, and that no active evaluation names, is proposed for a move down. An entry on the operator's call is flagged when a full recency window has passed since the call's date with no qualifying loss and no active evaluation; the line gives the call's date, its reason when one was given, and what the window found. Neither is ever moved by the run. With no lost-deal source connected, skip this check and say so in one line inside the block: a missing record is not evidence against a direct competitor.
 
 **The market lens, §2.6.** A reading pass over evidence already collected, never its own scan. Five inputs: group 5 platforms and where their offer intersects ours, regulatory movement itself, unattributed losses read as buyer behaviour, who owns whom (the sales, mergers and renames found in Step 6), and prospect-named companies we do not track.
+
+**Stories that built, and market stories.** List the visible stories that gained a step this month, with no Not a story line under Your answers in `configuration.md`. Then compare story names across companies: the same story, by name or plainly the same goal, on two or more companies is a market story when it is visible on at least one of them and has two steps or more on each. When two companies tell it under two names, both take the name of the company whose first step is oldest, through the write plan. Record the count in the run record's Log as one line: `Market stories: [N]: [story name] ([companies]); ...`, or `Market stories: 0`. This count is what tells, over the next months, whether stories across companies are common enough to need a home of their own.
 
 Build the Theme Watch activity matrix in two blocks that never merge. Block one, our theme watches in the order `about-us.md` lists them. Block two, observed in the market, not ours, labelled as such. No promotion rule. The since-last-cycle column is read off the previous edition; nothing new is stored.
 
@@ -112,7 +120,8 @@ Every discovery is one line in the write plan (§9), run at the end of this rese
 - The changelog at the top, with what changed and when
 - The relevant evidence table row, not only a new Signal history line
 - The positioning block, if the descriptor or boilerplate moved
-- The Signal history table, for any corporate event or positioning change
+- The Signal history table, for any corporate event or positioning change, with each row's Story cell
+- Each `Story: [name]` row in the Evidence Registry for a story that gained a step (`docs/data-contract.md`, Run memory)
 - The bets reading, where one is now evidenced or now excluded
 - The Talk/Implement property, if the evidence changes the picture
 - Latest signal on, Latest signal and Latest signal graded, from the latest signal (`competitor-profile-template.md`, The profiles hub)
@@ -132,7 +141,7 @@ Apply `operating-rules.md` §10 before presenting the sheet: search execution, F
 
 **This phase exists so the operator chooses. It is never abbreviated, never pre-decided, and never replaced by a finished selection.**
 
-Open with the period and blind-spot line from Step 1. Then five key learning candidates, each with exactly six fields, nothing else:
+Open with the period and blind-spot line from Step 1; when fewer than five scored learnings survive, the count line comes first and the period line second (see below). Then five key learning candidates, each with exactly six fields, nothing else (a weaker one beyond the first three is shortened, as below):
 
 - **Learning**, one line
 - **Period position**, the dates the evidence carries and where they sit against the period
@@ -143,16 +152,22 @@ Open with the period and blind-spot line from Step 1. Then five key learning can
 
 **Why it matters and Why this one are different questions and are never merged.** The first is about the finding. The second is about the choice.
 
-Then three short blocks, each present even when empty:
+Then, only when not empty, two short blocks (an empty block is not shown):
 
-- **Proposed threat score changes**, or "none"
-- **Direct competitors to recheck**, or "none", or the one skip line from Step 7: one line per entry from Step 7, ending with the question "Keep it direct, or move it?" A keep on a call restamps the call's date. A keep on a proposed move down records the entry as the operator's call, dated that day. A move names the new group. Each answer runs in the write pass: the group 1 entry in `competitor-list.md` is updated, with one Corrections log line for a move. No answer changes nothing, and the gate still closes on the three learnings.
-- **Registry and record corrections made**, or "none"
-- **What this run learned**, or "none", with one italic line: *We noticed these while reading. Confirm them and future editions use them.*; each item in plain words, what was noticed and what to confirm or change (internally: configuration deltas). When the store still uses old names from before an update, one item here offers to rename them, worded and run as in `operating-rules.md` §9, Old names after an update; a yes runs in the write pass, before any profile is republished. A tracked company whose identity changed (`analysis-rules.md` §2.2.3) is asked about here, worded as in the weekly digest's reference changed decision. The answers run in the write pass, before profiles are republished, and a first merge or keep both answer is also written to Absorbed competitors in `configuration.md`, with the changed line shown.
+- **Registry and record corrections made**: it asks nothing, so the sheet shows only a count on its Details line, and the list sits in the run record's Log. Rows of Source type `System check` are never corrected, merged or dropped as broken sources.
+- **What this run learned**: it asks something, but not the pick, so it never sits on the sheet. It comes after the gate, as rows of the improvement matrix (`templates/operator-message-blocks.md`), after the recheck and the score lines. Each row in plain words: what was noticed and what to confirm or change (internally: configuration deltas). When the store still uses old names from before an update, one row offers to rename them, worded and run as in `operating-rules.md` §9, Old names after an update; a yes runs in the write pass, before any profile is republished. A tracked company whose identity changed (`analysis-rules.md` §2.2.3) is asked about in its own message after the gate, worded as in the weekly digest's reference changed decision. The answers run in the write pass, before profiles are republished, and a first merge or keep both answer is also written to Absorbed competitors in `configuration.md`, with the changed line shown.
 
-**Order is mechanical, by threat score, highest first.** That order is not a recommendation. Do not mark any candidate as recommended, preferred, or the obvious three. Do not present a pre-selected set for approval.
+**Order is mechanical, by threat score, highest first.** Equal scores follow the order in the weekly digest's Step 9: the lower group number first, a finding that names no competitor after the companies, then Implement before Talk, then the newest event date, then the company name, A to Z. That order is not a recommendation. Do not mark any candidate as recommended, preferred, or the obvious three. Do not present a pre-selected set for approval.
 
-**Five candidates, with the reasoning both for and against each**, so the cut is a real choice rather than a rubber stamp. If fewer than five survive, say so explicitly as a finding about the month.
+**Five candidates, so the cut is a real choice rather than a rubber stamp.** The case for each is its Why this one field; the case against a weak one is its one line, below. No seventh field carries either. **Corporate events.** In-period corporate events of group 1 companies (`analysis-rules.md` §2.5) show after the scored learnings, unscored, newest first, as on the weekly sheet; Positioning rows stay in the write plan. They are pickable and do not count toward the five.
+
+If fewer than five scored learnings survive, the sheet's first line says so as a finding about the month, counting scored learnings only and naming corporate events apart ("Only two learnings in November, plus one corporate event"), and the status block names the cause traced by the sufficiency check: when setup or search execution caused it, the pick question is preceded by nothing else and the improvement matrix after the gate leads with the fix and "scan the month again"; only a quiet market is reported as quiet. With three or fewer, every one shows in full and the pick question asks the operator to confirm them, or to name what is missing.
+
+**The Quality line uses the weekly words.** Good: every check passed. Thin: a check failed but at least three scored learnings survived. Weak: fewer than three scored learnings survived. **It names one reason, picked in a fixed order**, so two runs on the same month say the same thing: a setup input missing (the setup test of `operating-rules.md` §10.1, which does not include the live path), then the group 1 companies with no live path, named (unlike the weekly sheet, which runs a second search first and keeps this gap for its improvements message, the monthly check has no second search, so the gap stays a Quality reason here), then a group not read in full, then lost deals not connected. The first that applies is the reason, in a few plain words. Corporate events never count toward the word. The others are rows of the improvement matrix, never on the sheet.
+
+**Weaker learnings are shorter, never hidden**. At least three learnings always show all six fields. A learning beyond those three that is weak shows one line: the learning, its score, and why it is weak (Low threat, a date or identity not confirmed, or one self-declared source with no link). It stays pickable on the same footing, and its full fields show when the operator asks.
+
+**The sheet ends on the pick question**, after the blocks: "🎯 Which three lead the [month] review? Any three, folded ones included. Reply with three letters." with the line *No answer: nothing is written. The sheet waits for you.* With three or fewer learnings, the question is instead "🎯 Keep these [n] for the [month] review?", with **A.** Yes, these [n] *(suggested)* · **B.** Something is missing: name it, and the same no-answer line. Corporate events on the sheet count as learnings here.
 
 **The gate protocol.** Present the sheet and wait.
 
@@ -164,6 +179,10 @@ Then three short blocks, each present even when empty:
 - **Anything unclear**: still at the gate. Ask. Never read ambiguity as confirmation.
 
 **Ask at most one question per turn, the one that actually blocks progress.** Everything else becomes a default you have chosen, stated in one line each and flagged as changeable.
+
+**After the three are agreed, the direct recheck comes as its own message**, never on the sheet, so the pick stays the sheet's one question. Header 🔁, the bold point ("[N] direct competitors are due for a recheck. Keep them direct?"), one numbered line per entry from Step 7 with its reason, then **A.** Keep them direct *(suggested)* · **B.** Move one: reply with its number and where, and the line *No answer: they stay direct, and this is asked again next month.* When Step 7 was skipped, its one skip line shows here instead. A keep on a call restamps the call's date. A keep on a proposed move down records the entry as the operator's call, dated that day. A move names the new group. Each answer runs in the write pass: the group 1 entry in `competitor-list.md` is updated, with one Corrections log line for a move. No answer changes nothing.
+
+**A proposed threat score change waits for the operator's yes**. It is listed after the recheck, one line per company with the change and its reason, each answered yes or no. Only a yes sets the score, in the write pass; no answer leaves it unchanged and the proposal stays in the Group rationale.
 
 **If more than one conversation holds an unconfirmed set for the same period**, do not merge them. Name both and ask which is live.
 
@@ -189,11 +208,13 @@ Read these now. Do not rely on anything read in Phase 1.
 - `voice.md`, the company's register and every say and never-say word rule; empty means Language Guidelines alone
 - `slack-message-template.md`, at the moment of drafting the Slack options
 
-**Before drafting anything, state each file read with its version stamp**, taken from the file's footer, which is the only stamp each file carries.
+**Before drafting anything, record each file read with its version stamp** in the run record's Log, taken from the file's footer, which is the only stamp each file carries.
 
 Example: `Writing layer read: monthly-review-template.md v1, language-guidelines.md v5, about-us.md v2.2, voice.md [date].`
 
 A version cannot be produced without opening the file, and it catches the failure nobody looks for, reading the right filename at the wrong version. A filename alone proves nothing and must not be written as if it does.
+
+**The operator sees the line only when something is wrong**: a file not found, a footer with no stamp, or a system file (`monthly-review-template.md`, `language-guidelines.md`, `slack-message-template.md`) whose stamp differs from the copy the installed plugin ships. Then one line names the file and what is wrong, before anything is drafted. When every read is as expected, nothing is shown.
 
 ### Step 3, write the monthly review
 
@@ -224,11 +245,34 @@ Write the review as a new dated file in its configured location, then publish it
 
 Draft 3 post options for the review, named after the tool where readers get pinged, same mechanism as the digest: three angles, the 💬 line in the Short message intent from `configuration.md`, and the intent line under the options, per `slack-message-template.md`. Each option links the review on the read layer chosen in `configuration.md`, never the data folder, and log a Digest Impact Tracker row with the channel. Do not auto-post. A monthly document with no distribution does not get read, which is why this step is not optional, unless `configuration.md` sets where readers get pinged to `none`: then skip the options and the tracker row.
 
+### Step 7, archive what is past the window
+
+Last, after distribution, move what is older than the Archive window in `configuration.md` Settings to `archive/`, per `docs/data-contract.md`, Archive. When the data folder is on disk and the script is installed, run `python3 scripts/archive-data.py [data folder] --months [window] --out [scratch folder]`; otherwise, in a Claude project or on Notion, list the same parts by reading. Nothing to move: say nothing. Otherwise show one decision block (`templates/operator-message-blocks.md`) and wait. Its first two lines are the script's first two lines, with the archive folder named by its path. The Read more link is built like the weekly digest's, from the System repository address in `configuration.md`. On Notion, both messages name the Archive page instead of the folder.
+
+```
+📦 **Move old history to the archive?**
+12 past editions, 40 profile signals and 9 profile notes, all from before 8 June 2026. They go to competitive-intelligence/archive/. Nothing is deleted.
+
+- **A.** Move *(suggested)*
+- **B.** Not now
+
+*No answer: nothing moves, and this is asked again next month.* [Read more]([System repository]/blob/main/docs/faq.md#what-happens-when-history-is-archived)
+```
+
+A reply in words counts: move or yes is A, not now or no is B. On A, write every file with the project's write tool, or to the Archive page on Notion, adding the value `archived` to a select that lacks it, and read each one back. The answer goes under Asked in this run record, and on A, the script's per-file lines, or the same list by reading, go under its Log, which is written after this step. Then close with one result block. Why it helps comes here, after the action, not before it:
+
+```
+📦 **Archived.** 12 past editions, 40 profile signals and 9 profile notes are in competitive-intelligence/archive/.
+Weekly digests no longer read them, so they cost less. Your monthly review still does. [Read more]([System repository]/blob/main/docs/faq.md#what-happens-when-history-is-archived)
+```
+
+Without a yes, nothing moves, and the next monthly review offers it again.
+
 ---
 
 ## Sufficiency, trend condition
 
-The trend check is the monthly-only condition of the sufficiency check (`operating-rules.md` §10). If there is not enough reality check history for a genuine time comparison, do not stretch limited data into a trend. State how many reality checks exist and present current state rather than direction of travel. If a baseline is needed instead, run a dedicated fresh search against the topics in `watch-list.md`, topic by topic, and flag it as a separate step rather than compressing it into the same session.
+The trend check is the monthly-only condition of the sufficiency check (`operating-rules.md` §10). Count an archived review's stub as a reality check, and read `archive/` when a comparison reaches past the Archive window. If there is not enough reality check history for a genuine time comparison, do not stretch limited data into a trend. State how many reality checks exist and present current state rather than direction of travel. If a baseline is needed instead, run a dedicated fresh search against the topics in `watch-list.md`, topic by topic, and flag it as a separate step rather than compressing it into the same session.
 
 ---
 
@@ -282,4 +326,4 @@ Command: `python3 monthly_check.py page.md --teams "[team names]" --sections "[s
 
 ---
 
-*v20*
+*v24*
