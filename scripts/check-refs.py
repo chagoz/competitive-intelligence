@@ -4,7 +4,8 @@
 Section numbers are unique across rules/analysis-rules.md (method) and
 rules/operating-rules.md (operations). A reference passes when the section
 exists, and, if it names a rules file, exists in that file. Version-note
-lines and the CHANGELOG are history and are skipped.
+lines and the CHANGELOG are history and are skipped, and so are the
+check samples under tests/checks/, which break rules on purpose.
 
 It also fails on the retired wording "the run's record", which named no home:
 what a run keeps goes in the run record, the Evidence Registry or settings
@@ -37,7 +38,7 @@ RETIRED = re.compile(r"\bruns?['\u2019]s? records?\b", re.I)
 fails, count = [], 0
 for f in sorted(root.rglob("*")):
     rel = f.relative_to(root).as_posix()
-    if f.suffix not in {".md", ".py", ".sh"} or rel.startswith(".git/") or rel in HISTORY or rel == "scripts/check-refs.py":
+    if f.suffix not in {".md", ".py", ".sh"} or rel.startswith(".git/") or rel in HISTORY or rel == "scripts/check-refs.py" or rel.startswith("tests/checks/"):
         continue
     for n, line in enumerate(f.read_text().splitlines(), 1):
         if is_history(line):

@@ -1,0 +1,6 @@
+// Fixture: the copy handler and an open-time K1 step, in the shape the ticket asks for (invented, Groundline world).
+document.addEventListener('click',e=>{const b=e.target.closest('.cp');if(!b)return;const d=b.closest('.facts dd');const t=d?(d.previousElementSibling.innerText+'\n'+d.innerText).trim():(b.closest('tr')||b.parentElement).innerText.trim();navigator.clipboard&&navigator.clipboard.writeText(t).catch(()=>{})});
+// K1 at open: the copy icon on every content block the stored markup does not carry it on; navigation rows get none.
+(function(){const CP='<button class="cp" aria-label="Copy"><svg><use href="#i-copy"/></svg></button>';
+const add=()=>{document.querySelectorAll('.fr,.wr,[data-view]:not([data-default]) .lede0,.facts dd,.tb tbody td:last-child').forEach(el=>{if(el.closest('.hub,.sty'))return;if(el.querySelector(':scope>.cp'))return;el.insertAdjacentHTML('beforeend',CP)})};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add()})();

@@ -1,6 +1,6 @@
 # Slack Message Template
 
-*How weekly digest and monthly review findings reach the team as a short message, so people read it and talk about it. Craft lives in `language-guidelines.md`; `voice.md` holds the company's register and every say and never-say word rule, layered on top; when it is empty, Language Guidelines applies alone. The message is drafted for the tool set in `configuration.md`, Where readers get pinged, and pastes into any chat tool.*
+*How weekly digest and monthly review findings reach the team as a short message, so people read it and talk about it. Craft lives in `language-guidelines.md`; `voice.md` holds the company's register and every say and never-say word rule, layered on top; when it is empty, Language Guidelines applies alone. The message pastes into any chat tool, and is named after Slack only when `configuration.md`, Where readers get pinged, sets `slack`.*
 
 ---
 
@@ -17,7 +17,7 @@ Reading the full edition is welcome, never forced. The message holds nothing bac
 ## Fixed shape
 
 ```
-📡 Weekly Competitor Digest #[N], [Date]
+📰 Competitive Intelligence Digest #[N]
 [Framing line, only in the trend angle]
 
 1. [Bullet]
@@ -26,14 +26,14 @@ Reading the full edition is welcome, never forced. The message holds nothing bac
 
 [💬 Line to us, in the intent set in configuration.md, or nothing]
 
-[Read more](link to the edition on your read layer)
+Read more: [address of the edition on your read layer]
 ```
 
-The title, the three numbered bullets and the link keep this shape in every option. The bullets stay: a reader scans them in seconds.
+The title names the edition as its page does, such as `Competitive Intelligence Digest #[N]`, so a reader who opens the link finds the same name. It carries no date: the chat shows when it was posted. The title, the numbered bullets and the link keep this shape in every option: one bullet per confirmed signal, three, or one or two in a thin week. The bullets stay: a reader scans them in seconds.
 
 ## The three options are three angles
 
-Each option tells the same three signals from a different angle. The angle changes every bullet, not only one line.
+Each option tells the same confirmed signals from a different angle. The angle changes every bullet, not only one line.
 
 | Angle | What the bullets say | Example bullet |
 |---|---|---|
@@ -41,9 +41,9 @@ Each option tells the same three signals from a different angle. The angle chang
 | The trend | One framing line names the pattern under the title; each bullet shows how that competitor feeds it | Claimwise turned national coverage into a product, live in 12 countries. |
 | What buyers will hear | The question a buyer now asks, and who is asking it | "Do you cover ECGT in every country we sell in?" Brand teams now hear Claimwise say yes for 12. |
 
-**No trend, no trend option.** A trend needs at least two of the three signals pointing the same way, and the framing line must name what they share. When the signals share no pattern, the trend option is not drafted. The run offers the two other angles and says why in one line under them: "No trend option this week: the three signals share no pattern." A trend is never invented to fill the slot.
+**No trend, no trend option.** A trend needs every confirmed signal pointing the same way (at least two, never one), and the framing line must name what they share, so it fits each bullet under it. When the signals share no pattern, the trend option is not drafted. The run shows the two other angles, with no line on the missing one: no sentence says there is no trend. A trend is never invented to fill the slot.
 
-**Bullets talk about the market and the buyers, never about us.** No bullet judges our coverage, our gaps or our plans. This works with a thin About us, because it needs only what the competitors did. It also keeps strategy and roadmap out of a channel everyone reads.
+**Bullets talk about the market and the buyers, never about us.** No bullet judges our coverage, our gaps or our plans. A bullet says what an AI does, never the competitor's label for it, such as "agentic" (`language-guidelines.md`, AI language). A signal whose event date was not confirmed never reads as this week's news: its bullet ends on "(date not confirmed)". This works with a thin About us, because it needs only what the competitors did. It also keeps strategy and roadmap out of a channel everyone reads.
 
 ## 💬 The line to us: one intent, set by the operator
 
@@ -64,50 +64,47 @@ The question names one signal and asks about what the team sees, never about wha
 
 ## Asking the intent, and offering the others
 
-*In the weekly digest, the ask and the intent lines below wait for its improvements message, after the result (`skills/weekly-digest/SKILL.md`, Phase 3), and the paste tip sits under the final post. The hook shows the options only.*
+*In the weekly digest, the ask waits for its improvements message, after the short version (`skills/weekly-digest/SKILL.md`, Phase 3). Once the intent is chosen, the short version shows the intent lines of At every later short message, below, under its options.*
 
-**At the first short message.** While the setting still reads "not yet chosen", the three options come first, written with the default, question. Then one message, worded as below, shows this edition's line in each intent that can be carried. Intents that cannot be carried are named with what they need.
-
-```
-**💬 What should the line after the bullets do?**
-
-It links the week to your company. This edition's line in each version:
-**A.** Question (default): 💬 [this edition's question]
-**B.** Who it touches: 💬 [this edition's line]
-**C.** Action: 💬 [this edition's line]
-**D.** None: no line, the message stays on the market.
-[Not available: [intent], needs [what is missing].]
-
-**Next:** pick the one to keep for every edition, or skip and keep the question.
-```
-
-The letters stay fixed: an intent that cannot be carried keeps its letter out of the list and moves to the Not available line.
-
-The pick is written to `configuration.md` and quoted back. Each Slack post record in the data folder notes when this question was asked. Skipped, the default stays and nothing is written. The question comes back under the next short message. When the setting still reads "not yet chosen" and the two latest Slack post records both note the question as asked, the run removes "not yet chosen", quotes the changed line, and does not ask again.
-
-**At every later short message.** Under the options, one line names the intent used, then one line per other intent that can be carried, with this edition's line. An intent that cannot be carried gets one line with its reason. None is left out when no line was written.
+**At the first short message.** While the setting still reads "not yet chosen", the three options are written with the default, question, and nothing is asked after them. The question below is one row of the improvements list, "Choose how your team post ends" (`skills/weekly-digest/SKILL.md`, Phase 3), and shows only when the operator picks that row: one message, worded as below, shows this edition's line in each intent that can be carried. Intents that cannot be carried are named with what they need.
 
 ```
-*Written with intent: question, from your settings. For this edition only:*
-*Who it touches: 💬 [this edition's line]*
-*None: no line*
+**💬 How should your weekly team post end?**
+The last line says what the week means for us. This week's line in each style:
+
+- **A.** A question
+  "[this edition's question]"
+- **B.** Which team it affects
+  "[this edition's line]"
+- **C.** An action to take
+  "[this edition's line]"
+- **D.** No last line
+[Not available: [style], needs [what is missing].]
+
+*No answer: the post ends with a question.*
 ```
 
-When the set intent cannot be carried, the first line says so instead: `*No 💬 line: who it touches needs a team list in About us. For this edition only:*`. An intent that cannot be carried is worded the same way everywhere: `Not available: action, needs the What's for us line switched on`.
+Each sample is this edition's line in that style, at most 15 words, so the question stays within 80 words (M16). Each style is an intent: A question is question, Which team it affects is who it touches, An action to take is action, No last line is none. The letters stay fixed: an intent that cannot be carried drops its option and its line, the other options keep their letters, and it moves to the Not available line.
+
+The pick is written to `configuration.md` and quoted back. Skipped, the default stays and nothing is written, and the row comes back in the next improvements list. Each run that asks keeps the ask and its answer, skipped included, under Asked in its run record (`docs/data-contract.md`, Run memory). After the question is skipped twice in a row, the run stops asking and keeps the default, question. It says so once, in one line, such as "Your team post keeps ending with a question, and we won't ask again. To change it, just say so, such as 'end the team post with an action'." That line goes under Asked too, so no later run says it again. The setting keeps "not yet chosen" until the operator picks an intent: it never changes without the operator's yes.
+
+**At every later short message.** Under the options, one grey line names the style used and the others this post can take instead, by name. "from your settings" becomes "by default" while the setting reads "not yet chosen". An intent that cannot be carried is left out of the line. A reply naming a style rewrites the last line of this post in that style.
+
+```
+*Ends with a question, from your settings. For this post only, reply "which team it affects", "an action to take" or "no last line".*
+```
+
+When the set intent cannot be carried, the line says so first: `*No last line: which team it affects needs a team list in About us. For this post only, reply "a question".*`. An intent that cannot be carried is worded the same way everywhere, by its style: `Not available: an action to take, needs the What's for us line switched on`.
 
 A pick swaps only the 💬 line, in all three options. It holds for this edition only. The setting changes only when the operator says so, and the run quotes the changed line.
 
 ## Named after the tool
 
-The drafts carry the name of the tool where readers get pinged: Slack post options for `slack`, Teams post options for `teams`, post options for `other`. With `none`, no drafts are written. The shape is the same in every tool.
+The short version pastes into any chat tool, and the run asks nothing about which one. A ping line already set in `configuration.md`, Where readers get pinged, keeps working: Slack post options for `slack`, no drafts with `none`, and post options for any other value, or when the line is not set. The shape is the same in every tool.
 
-## Read more is a link, never an address
+## Read more, then the address
 
-The words "Read more" carry the link to the edition on the read layer. No raw address shows in the message. The draft writes it as `[Read more](address)`. Under the options, this line always closes the message:
-
-```
-*To keep Read more a link when you paste, select "Read more" and add the link with your chat tool's link shortcut.*
-``` A post sent through a Slack connector writes it as `<address|Read more>`.
+A post is pasted as plain text, where a Markdown link shows its brackets. So the post ends on the words "Read more", a colon, then the edition's address on the read layer, as it is, such as `Read more: https://claude.ai/public/artifacts/example#week-2026-11-30`. The chat tool turns the address into a link, so no tip on links is needed. Where a link can be set on the words, it is: a post sent through a Slack connector writes it as `<address|Read more>`.
 
 ## Closing line, optional
 
@@ -132,10 +129,10 @@ One action only. The action is taken from the edition's opportunities section, a
 - Lead with the point, no preamble
 - Post to your team's dedicated channel
 
-## Analytics, after the post goes live
+## Analytics, once posting is automated
 
-Track total reactions with emoji breakdown, thread reply count, and the read layer's view counts at 24 hours and one week, entered by hand. Log these to an impact tracker so engagement patterns become visible over time, not just remembered anecdotally. Thread replies matter most: they show the conversation the post exists to start. Low click-through on a strong post is not a failure. If the Slack message rule (`language-guidelines.md`, Part 1) is followed, the post delivers the core message on its own.
+No run tracks these while the operator posts by hand: analytics waits until posting is automated (`skills/weekly-digest/SKILL.md`, Analytics). Until then they are entered by hand. Track total reactions with emoji breakdown, thread reply count, and the read layer's view counts at 24 hours and one week. Log these to an impact tracker so engagement patterns become visible over time, not just remembered anecdotally. Thread replies matter most: they show the conversation the post exists to start. Low click-through on a strong post is not a failure. If the Slack message rule (`language-guidelines.md`, Part 1) is followed, the post delivers the core message on its own.
 
 ---
 
-*v7*
+*v10*

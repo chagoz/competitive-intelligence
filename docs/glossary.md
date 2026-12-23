@@ -42,13 +42,15 @@
 | Word | What it means here |
 |---|---|
 | Signal | Something a competitor or your market did, found by the system, with its date and its source |
-| Talk and Implement | The first mark on a signal: is it real yet? 🗣️ Talk means announced or claimed, with nothing verified as shipped. 🔧 Implement means verified as shipped |
-| Story | Several signals from one competitor towards one thing, over weeks or months, such as a problem it writes about, then a webinar, then a feature. Shown from its third step |
+| Talk and Implement | The first mark on a signal: is it real yet? 🗣️ Talk means announced or claimed, with nothing verified as shipped. 🔧 Implement means verified as shipped, or in effect for a company event such as a closed deal or a person already in the role |
+| Our reading | Our conclusion from public sources put side by side, never a statement the company confirmed. A reality check verdict is our reading: Talk or Implement, then one short clause of what it means for you |
+| Item | One point on a profile: a short title, one or two sentences, then its parts (the day it was read, Talk or Implement, threat, story, sources) |
+| Story | Several signals from one competitor towards one thing, over weeks or months, such as a problem it writes about, then a webinar, then a feature. Shown from its third step. Other competitors can join the same story |
+| Story list | The folder stories/ inside your data folder: one file per visible story, across every competitor. The Stories page shows it |
 | Event | A moment a competitor stages to show or explain something: a webinar, a summit, a demo day, a launch event. A kind of signal, graded Talk or Implement |
 | High, Moderate, Low | The second mark on a signal: how much it could hurt you. 🔴 High is 4 to 5, 🟡 Moderate is 3, ⚪ Low is 1 to 2 |
-| Good, Thin, Missing | How setup grades each input before your first digest. 🟢 Good is enough, 🟡 Thin needs a little more, ⭕ Missing is an alert: it is not there yet. The circles mean the same level of attention as on a threat score |
 | Self-declared and Independent, verified | The source tags: who is speaking. Self-declared is the company's own words, such as its site, its press release or its post. Independent, verified is a third party with no reason to favour the company |
-| Corporate event | Funding, an acquisition, a partnership, a senior hire. Recorded with its date, never scored |
+| Corporate event | Funding, an acquisition, a partnership, a senior hire. Recorded with its date and Talk or Implement, never scored on threat |
 | Scored truth | The shared picture every department reads: each signal with its two marks, so everyone reads the same facts with the same weight |
 
 ## What you receive
@@ -60,11 +62,12 @@
 | Flash report | An edition that replaces the weekly digest when a week's research converges on one question with a live business consequence, researched in depth |
 | Mission | One specific question answered on demand, such as research for a customer request. Never scheduled |
 | Monthly review | The monthly edition. The monthly-reality-check skill writes it, after checking every competitor's claims against what users and support pages show |
-| Short message | The hook you post where your team talks, with three signals in one line each and a link to the edition. The system drafts three options, each from a different angle: what happened, the trend, what buyers will hear |
+| Short message | The hook you post where your team talks, also called the short version, with three signals in one line each and a link to the edition. It comes right after the digest's link, ready to paste. The system drafts up to three options, each from a different angle: what happened, the trend, what buyers will hear |
 | Angle | How the three bullets of a short message tell the week: what happened, the trend, or what buyers will hear. Each of the three options takes one angle |
-| Short message intent | What the one 💬 line after the short message's bullets does: none, who it touches, question or action. You set it in configuration.md, and the system asks it under your first short message |
+| Short message intent | What the one 💬 line after the short message's bullets does: none, who it touches, question or action. You set it in configuration.md, and the system asks it among the suggestions to improve your inputs after your first digest |
 | Weekly digest | The weekly edition: the three signals you picked, then the topics, the follow-up tracker, the competitor pulse, opportunities and next week's watch list |
-| What's for us | An optional line in the digest that names one action and the team it suits. Off by default in configuration.md. The short message's action intent reuses it |
+| What's for us callout | The short box under each high-threat lead signal in the digest: what the signal means for us, with the OKR it touches. Always there; no setting turns it off |
+| What's for us line | An optional line in the digest, marked 🌟, that names one action and the team it suits. Off by default in configuration.md; the setting covers this line only, never the callouts. The short message's action intent reuses it |
 
 ## Where things live
 
@@ -72,7 +75,7 @@
 |---|---|
 | Archive | The folder archive/ inside your data folder. Once a month, after your yes, history older than the archive window (six months by default) moves there. Nothing is deleted, and weekly digests never read it |
 | Data folder | The folder competitive-intelligence/ in your Claude project. It holds your files, your profiles and your past editions. It is the source of truth |
-| Fork | Your own copy of this repository on GitHub, which you then fill with your company |
+| Fork | Your own copy of this repository on GitHub, which the plugin installs and updates from. Your company's data lives in your Claude project |
 | Read layer | The place where an edition is published as a document for your readers, such as a Claude Doc, Notion or a Claude Artifact |
 | Run log | One small file per run in runs/, in your data folder: what the run read, changed and could not open. Shown only when you ask |
 | Your answers | A section of configuration.md: one dated line per answer that changes nothing else, so you are never asked twice |

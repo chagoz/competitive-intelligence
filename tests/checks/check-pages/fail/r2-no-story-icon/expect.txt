@@ -1,0 +1,1 @@
+R2 'Stories' lists stories without the story icon

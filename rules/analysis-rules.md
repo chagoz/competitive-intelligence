@@ -196,16 +196,16 @@ Inferred, our own read, explicitly stated as opinion
 
 **A tracked company can change identity.** It is renamed, bought by another company, or its website now belongs to someone else. A run that treats the old name or website as permanent reports silence, or reports the wrong company.
 
-**Signs of a change.** The registered website redirects to another company's site, or now shows another business. The company announces a new name, or is bought or merged into another company (a corporate event, §2.5), even when it still sells under its own name. Search finds the name only as a former name of another company. The new owner counts only when it sells to the same customers we do, or in the same category. Any other new owner, such as a private equity fund, a holding company or a company in another category, changes the owner, not the company we track: it is a corporate event (§2.5), recorded on the profile, and asks nothing. Every run that opens a company's website checks it for these signs. A sold company's own website often says nothing about its new owner, so the monthly check also searches every company's name, every group, with "acquired", "merged" and "renamed" over the review period, and over the gap since the last monthly check when one was missed. The weekly digest opens group 1 every week and other groups on a change that clears the eventfulness bar, which an acquisition does; the monthly check opens every profile.
+**Signs of a change.** The registered website redirects to another company's site, or now shows another business. The company announces a new name, or is bought or merged into another company (a corporate event, §2.5), even when it still sells under its own name. Search finds the name only as a former name of another company. The new owner counts only when it sells to the same customers we do, or in the same category. Any other new owner, such as a private equity fund, a holding company or a company in another category, changes the owner, not the company we track: it is a corporate event (§2.5), recorded on the profile, and asks nothing. Every run that opens a company's website checks it for these signs. A sold company's own website often says nothing about its new owner, so the monthly check also searches every company's name, every group, with "acquired", "merged" and "renamed" over the review period, and over the gap since the last monthly check when one was missed. The weekly digest scans groups 1 to 4 every week, and reports a group 2 to 4 company only on a change that clears the eventfulness bar, which an acquisition does; the monthly check opens every profile.
 
-**Look back once per company.** A sale or a rename can happen before a company is tracked, or before this check existed, and no later website visit shows it. So the first weekly digest or monthly check that finds a company with no Identity look-back row in the Evidence Registry (`docs/data-contract.md`, Run memory) searches its name with "acquired", "merged", "renamed" and "formerly" over the past 12 months, whichever group it is in. That row keeps the look-back, done or found, dated, so it runs once per company: on the first run after setup, after this check is added, and for each company added later. A change it finds is handled like any other sign, below, even when it falls outside the window, and when it is dated before the window, the decision line says it was found late. Its date stays the date of the change.
+**Look back once per company.** A sale or a rename can happen before a company is tracked, or before this check existed, and no later website visit shows it. So the first weekly digest or monthly check that finds a company with no Identity look-back row in the Evidence Registry (`docs/data-contract.md`, Run memory) searches its name with "acquired", "merged", "renamed" and "formerly" over the past 12 months, whichever group it is in. That row keeps the look-back, done or found, dated, so it runs once per company. A look-back whose search could not be read writes no row, so the next run tries again. It runs on the first run after setup, after this check is added, and for each company added later. A change it finds is handled like any other sign, below, even when it falls outside the window, and when it is dated before the window, the decision line says it was found late. Its date stays the date of the change.
 
 **Re-check in the same run, before scoring.** On any sign, open the registered website, then search the name with "acquired", "renamed" or "formerly". Record what was found, with its source and date: the new name, the buyer, or the website's new owner. When no date can be found, use the date of the earliest source that shows the change, as "by [date]". A finding that cannot be tied to the company's current identity is `🟠 Reported`, per §2.2.2. A company whose identity changed is never reported as quiet. A website that now belongs to another business leaves every query at once, before any answer: the run searches the name with its qualifier from the competitor list.
 
 **One decision per company.** When several changes meet, one decision covers them, in this order: bought, then renamed, then website lost. A sale to an owner that does not count is not a decision, so a rename or a lost website at the same time is still asked. A company renamed and bought gets the bought decision, and its new name is kept as a former name. A company renamed with a new website gets the rename decision, and using the new name also replaces the website. The operator decides; the run never applies a change silently. Content documents change only on the operator's yes, with the changed lines shown. The website's checked date in `competitor-list.md` is written whenever the operator confirms that line, at setup or with a reference changed answer.
 - **Renamed.** The new name becomes the name, and the old one is kept as a former name, so a later run resolves to the same company. The profile is renamed in place, and its Evidence Registry rows and read layer addresses follow the new name.
 - **Website lost.** The old website is kept as a former website. The operator gives the new website, or removes the company: it leaves `competitor-list.md`, and its profile and registry rows are kept as history and no longer scanned.
-- **Bought.** Two ways, the operator's choice, set in `configuration.md` (Absorbed competitors). Neither is a default. When it is not yet chosen, the first bought company asks, and the answer is written there as the setting, with the changed line shown. A buyer not yet on the list is added to the bought company's group, on either path, with a new profile created from the bought company's fields.
+- **Bought.** Two ways, the operator's choice, set in `configuration.md` (Absorbed competitors). Neither is applied without an answer: the question marks no option, and no answer keeps the company as it is. When it is not yet chosen, the first bought company asks, and the answer is written there as the setting, with the changed line shown. A buyer not yet on the list is added to the bought company's group, on either path, with a new profile created from the bought company's fields.
   - **Merge into the buyer.** The bought company's signal history rows move to the buyer's profile, each kept with its date and labelled with the former name. Its name and website are kept as former names of the buyer. Its registry rows move to the buyer; a row whose source the buyer already has is kept once, as the buyer's row, with the other row's notes added. Rows of Source type `System check` stay as they are (`docs/data-contract.md`, Run memory). One profile and one group from the merge date: of the two companies' groups, the one with the lower number, since the bought company's threat carries over to the buyer.
   - **Keep both, linked.** Both profiles stay. The bought one is marked absorbed into the buyer in `competitor-list.md` and on both profiles, each naming the other. It keeps its registry rows and its group until the operator moves it, and the buyer's sources may carry its live path.
 
@@ -241,9 +241,9 @@ A corporate event is a change to the company itself rather than to its product o
 
 **Source honesty.** §2.2 applies unchanged. A company announcing its own acquisition is Self-declared. A company register or a filing is Independent.
 
-**No talk-versus-implement verdict.** A corporate event has no such state. The Grade cell is left empty, and an empty Grade on a corporate row is correct, not an unfinished verdict. `language-guidelines.md` Part 1 carries the matching exemption.
+**Every row carries Talk or Implement, corporate events included.** The run judges each corporate event when it writes the row. It is Implement when it is in effect: live, closed, signed and running, or the person already in the role. It is Talk when it is announced for later: planned, pending, signed but not started, or a letter of intent. A partnership or an integration is Implement only when a source shows it working, such as a live connector, a joint product on sale or customers using it. A partnership only announced or signed is Talk. A row is judged on what is known when it is written or graded. A deal announced as pending and since closed is Implement. When the source does not say, it is Talk. A corporate event is still never scored on threat (§3): its Threat cell stays empty.
 
-**Positioning is the seventh type.** A change to how the company categorises itself, sourced from the press descriptor or the standing boilerplate, is typed Positioning and also carries no Grade. Full method: `competitor-profile-template.md`.
+**Positioning is the seventh type.** A change to how the company categorises itself, sourced from the press descriptor or the standing boilerplate, is typed Positioning. It is Talk: it is how the company describes itself. Full method: `competitor-profile-template.md`.
 
 **Event is a kind of signal, not a corporate event.** A moment the company stages or takes part in to show or explain something, such as a webinar, a summit, a demo day, a launch event or a talk at a conference, is typed Event. The row is the moment itself. It carries a grade like a Signal: Implement when the moment shows the thing working, such as a live product demo, and Talk otherwise. A feature released at the event is its own Signal row, on the same day, and counts as the same step (§2.10). An Event is scored and gated like a Signal (§3). It is captured so a story can tell its steps apart.
 
@@ -273,7 +273,7 @@ Every research object in this system is company-indexed. That makes category-lev
 
 **No promotion rule.** A market theme does not become one of ours by appearing often enough. Counting appearances would let the market edit our self-knowledge. A recurring market theme becomes a Product conversation. Adoption is a strategy decision, made by a human, recorded in `about-us.md`.
 
-**Trajectory without storage.** Each cycle's matrix carries a since-last-cycle column, read off the previous edition. Heating, cooling or unchanged. Nothing new is stored.
+**Trajectory without storage.** Each cycle's matrix carries a since-last-cycle column, read off the previous edition: Heating, Cooling or Unchanged, or New signal when no earlier edition holds the theme. Nothing new is stored to produce it.
 
 **Where it is written.** The market lens section of the monthly review, drawn from the Theme Watch activity matrix in the working record. Both defined in `monthly-review-template.md`.
 
@@ -289,7 +289,7 @@ Every research object in this system is company-indexed. That makes category-lev
 2. Shipped product, verifiable and in general availability
 3. Hiring pattern, a standing function rather than one role
 4. Partnership or integration, a commitment with someone else's name on it
-5. Positioning change on the standing boilerplate, which moves only on a decision
+5. Positioning change on the standing boilerplate, which changes only on a decision
 6. Announcement with none of the above
 
 *Conviction*, what they have actually spent to make it true. Money, headcount, an acquisition, a descriptor they now have to maintain everywhere. This is the tag that stops a press release counting as a bet.
@@ -371,7 +371,7 @@ A competitor removing a documented blocker is a threat whether or not it touches
 
 **One name per story.** The name says what the company builds towards, in plain words and in our words, never in their marketing words. For example: *Label checks without asking suppliers*. Before naming a new story, read the company's existing story names, on its Signal history and in its Story rows in the Evidence Registry. A step that fits an existing story takes that name, exactly. Two names for one story is an error.
 
-**A story becomes visible at its third step.** Before that, it lives only in the Story cell of Signal history, in the working record. From the third step, it shows on the profile's Stories section, and each new step shows in the digest. Below three steps, no reader sees it, so a run never reports a story that has not built.
+**A story becomes visible at its third step.** Before that, it lives only in the Story cell of Signal history, in the working record. From the third step, it shows on the profile's Stories section, it gets its record in the story list, and each new step shows in the digest. Below three steps, no reader sees it, so a run never reports a story that has not built.
 
 **The operator can say a story is not one.** A story that becomes visible in a run is named once in the improvements message, at the level You decide when ready (`language-guidelines.md` M14): it already shows, and no answer keeps it showing. An answer of not a story is one dated line under Your answers in `configuration.md`: `- Not a story: [company], [story], [date]`. That story is not shown again, and its Story cells stay as they are.
 
@@ -379,7 +379,9 @@ A competitor removing a documented blocker is a threat whether or not it touches
 
 **An undated step takes the day a run first saw it.** A new row with no date holds that day in its Date cell, and What happened ends with *(undated, first seen)*. The clock of a story never waits for a date the company did not publish. An older row dated by month, quarter or year can still be a step: it keeps its date as written, and counts as the last day of that period (`scripts/archive-data.py` reads it the same way).
 
-**A story across competitors.** The same story on two or more companies is a market story, when it is visible on at least one of them and has two steps or more on each. The monthly review names it in the market lens (§2.6) and gives it one name on every company: the name of the company whose first step is oldest. The weekly digest does not look across companies.
+**A story across competitors.** The same story on two or more companies is a market story, when it is visible on at least one of them and has two steps or more on each. It keeps one name on every company: the name of the company whose first step is oldest. Every run that links a row to a story looks across companies first: before naming a new story, it reads the story names in the story list as well as the company's own. A row that is a step towards a story another company already tells takes that story's name, exactly. The monthly review still compares every company's story names, joins two names for one story under the oldest one, and names market stories in the market lens (§2.6).
+
+**The story list.** Each visible story has one record in Stories (`docs/data-contract.md`; shape in `templates/story-template.md`): its name, one line, its status, its competitors, its step count and dates, and three short readings, a lede, an open question and what it means for us. The run that makes a story visible creates its record. Each run that adds a step to it, on any company, rewrites the record's derived fields and its readings, through the write plan. A company joins the record's competitors once it has two steps towards the story, when its `Story:` row is written. The signals themselves stay on the profiles, never copied. The `Story:` rows stay the source of the step count and dates: the record carries them as derived fields, which `scripts/check-data.py` compares with the rows. The Stories page is drawn from the list, never from anything written only into the page.
 
 **Stories do not score.** A story moves no threat score and adds no candidate. The scoring rules (§3) read each signal on its own.
 
@@ -417,6 +419,8 @@ Example: a competitor announcing a free plan for its entry tier is a high threat
 
 **Display both axes together, always:** e.g. "Talk · High 4/5" or "Implement · Moderate 3/5", never collapse into a single score.
 
+**A group of signals takes Talk or Implement only when its signals agree.** Anything that groups several signals (a Theme Watch row, a story, a summary item) carries Talk when all its signals are Talk, Implement when all are Implement, and none when they are mixed or carry none. When the page shows its threat, the run stores the group's score with it (such as High 4/5), so the page writes "High threat 4" and never a bare level. A page never mixes a scored level with an unscored one (`docs/design-system.md` R4, R5).
+
 **Scoring triggers for Axis 2 (threat level):**
 - Competitor signal on a theme watch (for example, price, ease of setup, coverage) → 4-5, regardless of talk/implement status
 - Competitor ships something that removes a friction documented in the buyer archetypes → 4-5, per §2.9. Name the friction as the reason for the score
@@ -451,11 +455,11 @@ Worked examples, all fictional:
 - A topic says "a direct competitor ships a feature our buyers ask for: 4-5" and "a launch only for a buyer we do not serve: 2-3". A competitor ships that feature, and its release names no buyer. Only the first trigger matches, because the second needs the evidence to name the buyer: 4.
 - A national standards body opens a consultation on a labelling standard. The coverage table does not list it, no competitor is behind it, and the topic has no numbered trigger for it, so step 6 applies: Talk · 2.
 
-**Visibility line:** [Company] was [very active / active / quiet] this [period]. They mainly talked about [theme].
+**Visibility line:** [Company] was [very active / active] this [period]. They mainly talked about [theme]. A quiet or unconfirmed direct competitor gets a row under Other competitors instead (`digest-template-structure.md`, Stored forms).
 
 **Signal classification:**
 
-| Threat score | Classification | Flag | "So what for us" | Editorial gate | Follow-up tracker |
+| Threat score | Classification | Flag | "What's for us" | Editorial gate | Follow-up tracker |
 |---|---|---|---|---|---|
 | 5 | Existential | Yes | Always (callout) | Always | Yes |
 | 4 | Strategic | Yes | Always (callout) | Proposed | Yes |
@@ -465,12 +469,14 @@ Worked examples, all fictional:
 
 The gate column describes the weekly candidate sheet. The monthly check keeps its own five-candidate rule. Classification is driven by Axis 2 (threat) alone. Axis 1 (talk/implement) is always displayed alongside but never determines whether something gets flagged.
 
-**Corporate events are not scored on either axis.** They are evidence of commitment, not a threat signal. Their weight is read in the market lens and in the profile changelog. They do not count toward the candidate total. On the weekly candidate sheet, the in-window corporate events of group 1 companies are shown after the scored candidates, and the operator can select them into the final three. Positioning rows are the exception: they go to the write plan and the market lens, never to the sheet. Corporate events of other groups go to the write plan and the digest's Competitor pulse.
+**Corporate events are not scored on threat (Axis 2).** They still carry Talk or Implement, like every row (§2.5). They are evidence of commitment, not a threat signal. Their weight is read in the market lens and in the profile changelog. They do not count toward the candidate total. On the weekly candidate sheet, the in-window corporate events of group 1 companies are shown after the scored candidates, and the operator can select them into the final three. Positioning rows are the exception: they go to the write plan and the market lens, never to the sheet. Corporate events of other groups go to the write plan and the digest's Competitor pulse.
 
 **Follow-up tracker status:**
 Escalating, threat score rose since last cycle, a Talk item became Implement, or a visible story gained a step (§2.10)
 Still open, no change
 Resolved, signal played out
+
+Readers see two words only: Open (Escalating or Still open) and Closed (Resolved). An escalating row says what rose (`digest-template-structure.md`, Stored forms).
 
 ---
 
@@ -484,10 +490,11 @@ Max 3 per document. Only when: (1) connects to an active OKR, (2) implies a conc
 
 **Group 1, direct:** top 10 scored on seniority (1-3) + LinkedIn activity (1-3), minimum combined 4. Tie-breaker: product/GTM over culture/HR.
 **Every other group:** C-level only.
+**Who decides:** the system chooses who to follow and tells the operator how many; the operator sees the list on request and can follow or stop following anyone. Only a person confirmed on a public source is followed; anyone else waits for confirmation.
 **Storage:** Competitor Employee List database, related to Competitor Profiles.
 **Review cadence:** full rescoring every 6 months.
 **Monthly use:** scan tracked employees' recent posts, dated within the current cycle only, for reality-check-relevant signals (early product hints, hiring focus, team stability, sentiment, conference/analyst engagement, credibility checks, internal tooling reveals, tone shifts). Lightweight, no rescoring, just signal scanning feeding into the profile's evidence tables. Same recency filter applies (§2.1).
 
 ---
 
-*v1.35*
+*v1.45*

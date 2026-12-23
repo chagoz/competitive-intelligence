@@ -64,6 +64,31 @@ commit. The entry starts with the version and the date, then one bold sentence:
 its headline. Write the headline for operators: runs show it to them when the
 version is out. Each file keeps its own version stamp, which is separate.
 
+Write the headline first, before the code is done, from the rules U1 to U3 in
+`rules/language-guidelines.md` (Part 4, Update headlines). Say what changes for
+the operator, in positive words, in one sentence. A fix release says no more
+than its headline. `scripts/check-messages.py --changelog` fails a headline that
+uses a listed word or a second sentence, or, in a fix release, has text after
+it on the line or any line below it, up to the next entry. An entry with no
+bold headline fails too. Some older headlines break these rules, so
+take your model only from the first list below.
+
+Headlines to copy:
+- "You can now copy any single line of your Claude pages with one click."
+- "Flash reports, monthly reviews and profiles now look right in Notion and in a Claude doc."
+- "If setup stopped before your data folder was ready, your first digest builds it once you say yes."
+- "In a quiet month, your review now opens with its one or two main lessons."
+
+Headlines not to copy:
+- "More of the page your team reads is now checked against your digest."
+- "A run that publishes to a Claude page passes its page check."
+- "A due identity look-back is never shown as not run."
+- "The first-share message no longer mentions Word files."
+- "Pages now load faster. Your team sees them sooner."
+
+The first two say how the system works (U1: "checked", "check"). The next two
+use denials (U2: "never", "not", "no longer"). The last is two sentences (U3).
+
 A major entry also carries its update note, three lines under the entry. Runs
 show it once to every operator who updates (`rules/operating-rules.md` §12), so
 write it for them, in plain words:
@@ -113,6 +138,50 @@ term from your denylist appears on screen.
 
 Videos stay out of the repo. Attach a video to a release on the releases page
 and link to it from there. GIFs and images stay in docs/media/.
+
+## Every pull request is checked on GitHub
+
+Every pull request to main, and every push to main, runs the repo's checks
+and shows one check run named `checks`. The checks always come from main, so
+a pull request cannot loosen them to pass. Save a capture under
+`tests/captures/` and it is checked against the message rules automatically,
+again each time a skill or template message it names (`template: <path>, <title>`)
+changes.
+A ticket's acceptance criteria are tested by tests written before the build,
+in `tests/tickets/<ticket>/`; name the ticket with a `Ticket: <ticket>` line in
+the pull request description, or write `Ticket: none`. A change to
+`.github/` is merged by a person, never through the gate. 
+A pull request that changes what an operator reads also needs rule lines in
+its description. Write one per writing rule that applies. Each one names a rule
+that `rules/language-guidelines.md` defines and quotes the words it judges (`docs/checks.md`, rule-lines). Merge only with `scripts/merge-gate.py`, which
+refuses anything but a green run on the latest commit. `docs/checks.md` says
+what runs and how to read the result.
+
+## When your change touches what an operator reads
+
+Any change to a message the operator reads in the chat (a question, a pick
+sheet, a status line, a result or the improvements table) must pass the
+message rules before it merges. The rules are M1 to M18 in
+`rules/language-guidelines.md`, Part 4. Human and agent reviewers use the same
+checks.
+
+1. Run the changed skill once on test data and save what the operator sees,
+   one heading per message, such as `## Message 2, the pick sheet`. Leave the
+   operator's replies on their own line as `--- operator: A ---`. When a
+   message is a worded message, name it at the end of its heading, such as
+   `## Message 1, template: rules/operating-rules.md, Share this page once`:
+   the check then fails any paragraph that is not in that template.
+2. Run the count checks on that capture:
+
+```
+python3 scripts/check-messages.py capture.md
+```
+
+3. Answer the judgment checks the script prints, on the same capture.
+
+A failing count check blocks the merge. A `warn` line is a long option label:
+it is fine only when the label is a term the method defines, such as a group
+name.
 
 ## Why this is strict
 

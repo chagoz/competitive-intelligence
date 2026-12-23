@@ -4,6 +4,24 @@
 
 ## `rules/analysis-rules.md`
 
+*v1.45 changes: §2.2.3 the bought question marks no option; neither way is applied without an answer.*
+
+*v1.44 changes: §3: corporate events are not scored on threat, and still carry Talk or Implement (§2.5). The old line said neither axis.*
+
+*v1.43 changes: §2.5: every Signal history row carries Talk or Implement, corporate events included: in effect is Implement, announced for later is Talk, Positioning is Talk; a corporate event keeps an empty Threat.*
+
+*v1.42 changes: §2.2.3 the bought question suggests merging into the buyer; neither way is applied without an answer.*
+
+*v1.41 changes: a group of signals (a Theme Watch row, a story, a summary item) takes Talk or Implement only when its signals agree, none when mixed; the since-last-cycle column says New signal for a theme no earlier edition holds.*
+
+*v1.40 changes: readers see two Follow-up words, Open and Closed; the callout is named What's for us; a quiet or unconfirmed direct competitor gets a row under Other competitors, not the quiet line.*
+
+*v1.39 changes: "changed" or "changes", never "moved" or "moves", for what a competitor does (the avoid list).*
+
+*v1.38 changes: §2.5 names the Signal history column Talk/Implement, formerly Grade.*
+
+*v1.36 changes: §5 Who decides: the system chooses who to follow, only people confirmed on a public source, and shows the list on request.*
+
 *v1.35 changes: §2.10 Stories over time: steps a company takes towards one thing, linked on Signal history, shown from the third step, counted in a `Story:` row of the Evidence Registry, and named across companies by the monthly review. §2.5 adds Event, a graded kind of signal. A problem article opens a story only once it is answered; an event, a delivery, a partnership or acquisition that carries the thing, or a first named customer can answer it. The follow-up tracker escalates on a visible story's new step. Stories move no score. Source: an investigation of a real workspace on 9 December 2026, where claims, events and features formed stories that nothing linked.*
 
 *v1.34 changes: §3 step 1 says the corporate event half of a split announcement is never a candidate of its own, with a fictional example; step 5 says a finding no trigger matches scores 1, left out of the Weight check.*
@@ -74,6 +92,50 @@
 
 ## `rules/language-guidelines.md`
 
+*v46 changes: M18 points to the skill `skills/reply-rule`, not to `CLAUDE.md`.*
+
+*v44 changes: M8 check: a sentence saying what the system did fails anywhere in it, as scripts/check-messages.py checks.*
+
+*v43 changes: the 📤 row covers where the digest lives, asked once after the first digest's pick; the 🔔 row is gone, since the short version asks nothing about a tool. 📣 is the short version, ready to paste; 🛠️ also opens the three things to set up after the first digest; ▶️ also schedules the weekly run; 🏢 also hands over dig deeper's profiles. M14 lists where the digest lives as a decision made now, in place of choosing the post and sharing a page. M15 says the matrix opens from the inputs item after the first digest. M16 leaves out of the 80-word cap the edition a weekly digest with only here shows in its result. Decided by the owner on 20 December 2026. 🗂️ is the names-to-sort message opened from the improvement matrix. After the rule and cold-read reviews of the fourth run, 20 December 2026: 📰 also titles the short version's post, which names the digest as its page does, so 📡 is no longer used. After the reviews of the fifth run, 20 December 2026: 🎯 also heads the weekly pick sheet's title; 🏢 also says dig deeper's profiles are building; AI language: a competitor's label for its AI, such as "agentic", is never ours. After the owner's review of the first digest replay, 21 December 2026: 🛠️ also heads the four things to set up and the tasks on your own data; ⚠️ also marks a page only the operator can open for now, and a warning before editions move; the Slack message rule ends a post on Read more and the address; M15 says the tasks on your own data open from their own item.*
+
+*v42 changes: M10 options are never marked, with no suggested, recommended or your-setting tag and no label set apart in bold; when nobody answers, the run takes a quiet default, never shown as a suggestion. M13 a thin week's keep question marks no option either. Decided by the owner on 20 December 2026. `scripts/check-messages.py` fails a mark on an option or a pick candidate, in brackets or not, such as "Keep, suggested" or "← recommended". THE EMOJI SYSTEM: 🗺️ also heads setup's topics as kept, 💾 setup's files handover, 🏗️ setup's data folder line. After the rule and cold-read reviews of the fourth setup run, 20 December 2026: M10 says a typed reply is the answer, never an option, so no option reads "Type ...", a skip option says what skipping does, and the cost of skipping sits on the line under the question, before the choice; `scripts/check-messages.py` fails a label opening on "Type". 🗺️ also heads setup's open items message when it asks nothing. After the reviews of the fifth setup run, 20 December 2026: that open items message is no longer sent, so 🗺️ no longer lists it.*
+
+*v41 changes: the corporate event exemption is gone: every Signal history row carries 🗣️ Talk or 🔧 Implement, whatever its type.*
+
+*v40 changes: M4 lists checks and read-backs that passed among what a message never says; M18 says the reply is the message, start to end, in every conversation, read by Claude in the project's `CLAUDE.md`.*
+
+*v39 changes: M14 puts saving and publishing profiles with the things the system decides and tells in one line after the fact.*
+
+*v37 changes: the 🛠️ row reads Small fixes for a better next run, and M15's fold line reads "3 more fixes".*
+
+*v36 changes: Part 3 gains Working record, plain words: the record is written for the reader, its three renamed parts are Not kept this month, Dates to read with care and What this month did not read, and Candidates not selected, Date traps found and Coverage gaps are retired. Each item is a bold title, then one or two plain lines, with no For and Against labels and no names of research steps or stores. A part with nothing to show is left out, and each thing is said once.*
+
+*v35 changes: the 🎯 row names the headings that follow the count, Two things or One thing to remember, and the monthly review's The three things.*
+
+*v34 changes: 🏗️ also opens the stop of any other skill run before the data folder is built, and ▶️ the stop of one run before setup is done.*
+
+*v33 changes: M10 labels may be one to five words, each clear on its own, and the no-colon line is gone; the title emoji comes from the emoji list. THE EMOJI SYSTEM adds 📉, 📭, 🩹, 🧩, 🔗, 🎚️ and 🏷️ for the questions a run asks, lists 🏢, 🛑, 📣, 📰, 🛠️, ⏸️, 👥, 💾, 📦 and 🔁 already in use, and widens ✏️ to renamed labels. A check fails an unlisted emoji on a message title or an update headline.*
+
+*v32 changes: Medium is never a level word. Write Moderate. Never stored lists the words a new edition or a new-form profile never holds, read by `scripts/check-data.py`: Prepared by, a signature line, Medium as a level. Each one found is a TO FIX line with its fix, never a stop.*
+
+*v31 changes: failures that share a reason share one line, the reason once, then every source it hit (M3); the check refuses two failure lines with one label and reason in a message; a status block counts its Not read lines as one (M2, M16).*
+
+*v30 changes: unconfirmed competitors that share a reason share one row under Other competitors.*
+
+*v29 changes: gaps in one block that share their opening word and reason are said once.*
+
+*v28 changes: the callout under a lead signal is called What's for us (was So what for us). Gap lines section. Quiet and unconfirmed competitors as rows under Other competitors. Opportunities carry their kind and no numbers. The 🌲 seasonal marker is retired. Unconfirmed also covers sources with no dates. 🔥 opens the item's title. The formatting pre-flight adds three lines (Other competitors rows, gap lines, titles and subtitle) and the blue callout puts its label first, with no icon; the voice example writes "What's for us." with a full stop.*
+
+*v27 changes: meta order in any text is Talk or Implement, then threat, then story; tables keep their column order.*
+
+*v26 changes: Sentence shape: every item has a title and a body; Signal, Event, Change and Claim are never labels in reader text; system lines say what was done, in positive words; "Our reading" defined (approved 11 December 2026); one date per item. Emoji table: ❓ Open questions, 🗃️ Working record, ⚔️ Where they touch us; 🔄 typical section is What changed. The Signal history column Grade is now Talk/Implement.*
+
+*v25 changes: the pre-flight adds one rule: no content is repeated on a page, and who ran an edition shows only in the page footer.*
+
+*v24 changes: M16 sets a length per block from the 10 December test: short messages at most 80 words, the pick sheet keeps each candidate's claim, why it matters and link.*
+
+*v23 changes: Part 4, messages to the operator (M1 to M17), is in force. `scripts/check-messages.py` runs its count checks on a captured run; CONTRIBUTING.md says when to run it.*
+
 *v22 changes: 🧵 marks a story. Event rows and story steps carry their grade marker.*
 
 *v21 changes: ❗ and ➕ mark rows of the weekly digest's improvements message, since How you can improve quality today left the sheet.*
@@ -113,6 +175,52 @@
 *v3 changes: the emoji system moved from Part 2 to Part 1 so it governs every document type, and inline markers made an explicit mandatory pre-flight item.*
 
 ## `rules/operating-rules.md`
+
+*v1.48 changes: §11 Reply rule: the rule lives in the skill `skills/reply-rule`; no run or setup writes `CLAUDE.md`, and one an earlier version wrote is left as it is. §12 no longer puts the reply rule in place.*
+
+*v1.47 changes: §11 Resolve before research: a `TO GRADE` line stops nothing; the next monthly check or full profile update grades the rows.*
+
+*v1.46 changes: §6 a reply naming exactly three letters is the confirmation, and on the first digest the answer to where the digest lives confirms the three; the post options come right after the result. §11 Choosing a read layer is asked once, right after the first digest's pick, with a fourth option, only here (`none`), and no option marked; its answer confirms the three and is never asked again. After the pick builds the Notion home page and profiles database with no question, then hands over the link with how to share it once, then the short version, with no question about a tool; the Who needs the short version question is gone, and a ping line already set keeps working. Sharing a Claude page is carried by the weekly digest's result message. Publishing profiles: on the first digest the write pass publishes no profile, and dig deeper draws every profile, starting from the saved files, on the chosen place. §11: dig deeper's profiles-ready message carries the profiles share line in one line, so the profiles version of Share this page once is not sent on its own; §11 keeps its words. After the review of 20 December: §6 quotes changed lines as inline code, and the titles of the Notion home page and Competitor Profiles database join the exceptions written without a separate confirm, the read layer answer being their confirmation; §11 Read layer shows the edition as chat text only with only here; Publishing profiles defines the Claude Doc, one doc holding every profile, and only here, where profiles stay files; the profiles share line says page or doc for the place. After the rule and cold-read reviews of the fourth run, 20 December 2026: §11 where the digest lives is a plain next-step block, with no table and no option paired with "not sure", one line telling a Claude Doc from a Claude Artifact, and the line that the answer is kept said after the choice, in the result; the result says in words where editions live, quotes no settings line (§6 names it as the one change said in words) and words the closing lines plainly; the profiles share line reads like the result's. After the reviews of the fifth run, 20 December 2026: §11 the first digest's result reads Your editions live in a Claude Doc, this one and every next one, links How to share, and says just say so once; the profiles share line drops as you did for your digest. After the owner's review of the first digest replay, 21 December 2026: §11 where the digest lives drops the line telling a Claude Doc from a Claude Artifact and gains E, Not sure: show the difference, which answers with one table, A to D by what each place needs, gives and lacks, then asks again; §6 the weekly run's day and time, picked by the operator, is the second configuration change said in words; §11 a page the run can tell is still private shows a ⚠️ line saying how to share it; dig deeper is one of four things to set up. After the review of the first digest's messages, 21 December 2026: §11 the not-sure table says a Claude Doc reader without a Claude account can't open it, and a Claude Artifact needs a Claude account for each reader unless it is open to anyone with the link, which on Team and Enterprise plans an Owner must allow; the first digest's result and the profiles share line open with ⚠️ Only you can open it for now on a page just created, since it is private at first, and the line goes only when the run can read that it is already shared.*
+
+*v1.45 changes: §6 setup writes the Data folder and Status lines of `configuration.md` with no question when it builds the data folder, since they record what was built, not a choice. §10.1 setup's first digest offer never names a condition the operator skipped in setup. §10.3 gains rows for a direct competitor's website, the company's own website, and marketing or communication guidelines or published copy, each saying what a skip costs.*
+
+*v1.44 changes: §11 Sharing a Claude page gains the Stories page version of Share this page once.*
+
+*v1.43 changes: §11 Reply rule: setup and every run keep the section `## How you reply to me` in the project's `CLAUDE.md`, between its two markers, and never touch the operator's own text; §11 Sharing a Claude page gains the profiles page version of Share this page once; §12 Which runs check puts the reply rule in place with the update check.*
+
+*v1.42 changes: §10.1 search execution needs a Scan line for every listed competitor.*
+
+*v1.41 changes: §11 Publishing profiles, Claude Artifact: a new profiles page holds the competitors the edition names and the profiles the run changed, never every profile; each later run adds the ones it names or changes; the run never stops or asks which profiles go on the page; a competitor with no profile on the page shows as text; each view is drawn only with the kit's components, and a page the page check fails is redrawn. The run checks each new or changed view with the page rules before publishing, and a first profiles page holds at most 12 profiles, highest threat first.*
+
+*v1.40 changes: competitor profile setup also runs from the weekly digest for a listed competitor that has only a starter profile.*
+
+*v1.39 changes: §9 says the write plan is never put off to a later pass, and a line that cannot run is tried again in the write pass, told in one line, never asked, and tried first by the next run.*
+
+*v1.38 changes: a failed page check on a profile is fixed on the page, never by editing the profile file; a faithful page that still fails is published, the data kept, and the failing line goes in the run record.*
+
+*v1.37 changes: the monthly review holds the learnings to remember, three or fewer, headed by their count.*
+
+*v1.36 changes: §11 A skill run before the data folder is built: the monthly reality check, a mission and a competitor profile setup stop with one message that sends the person to `run competitive digest`, which builds the folder, or to setup when a setup document is missing; they never build it themselves.*
+
+*v1.35 changes: the four sharing questions of §11 (who needs the short version, the two first-share confirmations, changing where editions live) each say what no answer does. The short version question no longer offers Teams for now, and the Claude page confirmation links to the new docs section on sharing a page.*
+
+*v1.34 changes: §9 Old names answers read Update the labels and Keep the old labels; the first-share option on a Claude page reads Shared, get the [Slack] post.*
+
+*v1.33 changes: §11 Adding an edition on a Claude Artifact is one insertion after `<div id="editions">` on the one page every kind of edition shares; the stamp line is gone, and a run never edits the home or the footer.*
+
+*v1.32 changes: the callout is named What's for us.*
+
+*v1.31 changes: "changed" or "changes", never "moved" or "moves", for what a competitor does (the avoid list); §11 reading map wording says What changed.*
+
+*v1.30 changes: §9 profile write lines write items (What changed at most three, evidence as items, the oldest past five to the Working record). §11 reading map reads the new section names (What changed, What they are, headings for Where we win, Do not fight here and Open questions, Older evidence), and Older claims and Older evidence keep the items moved under them.*
+
+*v1.29 changes: §11 Reading profiles: one map names the profile parts each run reads by group, and `scripts/read-profiles.py` prints them, so every run reads profiles the same way.*
+
+*v1.28 changes: §10.2 says a gap that would mislead stops the run and a gap that thins it does not; §11's missing data folder stop uses the weekly digest's stop message.*
+
+*v1.27 changes: the profile setup line says it follows confirmed leaders instead of proposing employee list candidates.*
+
+*v1.26 changes: §11 Choosing a read layer says what silence does (M11).*
 
 *v1.25 changes: §11 Resolve before research: every store a run creates on its first write (topic log, Read layer addresses, an output folder such as outputs/monthly/) is missing without stopping the run. Before, only the topic log was, so a first monthly review stopped on its own missing folder. §10.1 Weight leaves out a finding no trigger matched.*
 
@@ -170,6 +278,14 @@
 
 ## `skills/ci-system-setup/SKILL.md`
 
+*v33 changes: Phase 2 Part A no longer writes `CLAUDE.md`: the reply rule is the skill `skills/reply-rule`.*
+
+*v32 changes: Part B builds the Notion home page and Competitor Profiles database with no question, once the first digest's pick chose Notion; a Notion backend item (items 3 to 6) still waits for a yes. Step 1.7, step 5: Run my first digest anyway on a missing website is the first digest's answer for that gap, never asked again. After the review of 20 December: a skip of that website at the website check counts the same; the Phase 2 introduction, the configuration lines, Phase 2 output and Gotchas say the Notion home page and Competitor Profiles database are built and recorded with no question, and only items 3 to 6 wait for a yes; the configuration lines are quoted as inline code.*
+
+*v31 changes: setup asks for a yes only at the closing recap and for a Notion item in Part B. The mirror and the topics are played back with no confirm, a line left alone stands, and each topic shows as one line, its full lines kept in the watch list file. Open spellings, duplicates and conflicts go in one open items message before the recap. The closing recap has one job, confirm: short lines for you, direct competitors, others as a count, topics, with no grades table and no gap list. The first digest offer is one ask of at most 60 words that opens with the one thing still missing, or says it is ready, and explains nothing of the system. The files handover is two lines. Part A builds the data folder without a question, writes its configuration lines and says one line; the scheduled-run and new-version closing lines are gone. A message with nothing to decide carries no next-step block, no option is marked, and a name placed direct in the operator's own file stays direct with no question. Decided by the owner on 20 December 2026. After the operator test run of 20 December: every setup question has its words, its labels and its silence line (Step 1.7, The questions, worded); a group the operator gives a competitor is kept, and only names with no group go to sort; the line on why direct matters shows with the direct pick only; the website check lists only the names it checks; the questions keep one fixed order, the open items message always last; the guided-path guidance shows only after a reply with only a name; a "no ..." phrase that names what others sell fills what you are not; the welcome's second option reads Ask me questions instead; the files handover carries 💾 and reads a one-letter confirm back, the data folder line carries 🏗️, the topics as kept carry 🗺️; Part B says nothing when it does not run. After the review of 20 December: a skip is said once, with its cost, in the open items message before the recap, and a group the operator typed that matches none is said there once too, its names kept to sort; a name with a qualifier in brackets is one name, the bracket kept as a note; the first digest offer never asks again for a website skipped at the website check; the competitor question has one wording, in the table; the mirror's source line, the You are not line from a "no ..." phrase and the topic why lines have their wording, and a topic with no why in the operator's words shows with no why line; the topics picker with nothing proposed reads Type the topics to follow. After the third operator test run of 20 December: a question the operator skipped is never named again in the first digest offer, which names the gap furthest from met among those not skipped, ties going by a fixed order, or shows as ready; each gap the offer can name has its title, cost line and A label; the You are not line from a "no ..." phrase shows the phrase in quotation marks with (your words); the closing recap's In all line uses the one count form, "15 competitors, 3 of them direct", then the other groups; its Topics line separates names with " · "; the mirror read from answers alone reads Read from your answers; the topics as kept are not sent when no topic has a why line; Part A runs at the closing recap's confirm, and the data folder line rides in the files handover, one message instead of two; the open items message has cost lines for a skipped website, a skipped direct competitor's website and skipped guidelines. After the rule and cold-read reviews of the fourth run, 20 December 2026: the welcome has a header that carries the point, stays under 80 words, keeps one voice (we) and drops How it works and its Read more link, and its five items no longer read as duplicates; no question offers a "Type ..." option: the line under it says what to type and what skipping costs, and the skip option names what it does; the website is not asked again when the operator gave two lines instead; the website check has no skip option, answers line by line, and tries the site of a company named in brackets with the name before asking; You are not is filled only from an explicit "we are not" or "we don't" statement, so "no equity" no longer fills it; the mirror leaves out lines that ask nothing here and no longer invites a correction while the next question is asked, corrections going to the recap; the topics question asks why each topic matters, the topics as kept are sent only to play back what the operator did not just type, and a topic with no why counts as skipped, so the first digest offer never leads with it and is a plain offer when only skipped or optional things are missing, with B reading Run my first digest now; the open items message with nothing to ask carries 🗺️, uses plain business words, stays under 80 words and names untyped groups by their names only; the closing recap's options read Confirm and save and Correct a line, and its In all line reads "15 competitors: 3 direct, 6 adjacent, ..."; the files handover is one line, "Saved. To change anything, just tell us.", with no read-back of the letter and no files, folder or project named. After the reviews of the fifth run, 20 December 2026: the welcome lists its documents on one line, two lines before its options, and its first option reads I'll send files; every skip label makes sense alone (Skip, start without company details; Skip, leave your scope open; Skip, name no competitors; Skip, rank by threat only), and no skip cost names a step still to come; the name question reads "its name"; the website check has a skip option, Skip, keep them without websites, and names a competitor kept with its owner "[Name], part of [Owner]" there, in the recap and on the first digest's pick sheet; the topics example fits any company and speaks to you; the voice ask reads Send your brand or writing guidelines; the open items message is sent only when something is open, skips are not listed again before the recap, and the names to sort show once, in brackets on the recap's count line; the recap shows You are not and You win on, and its count line reads "15 competitors in all: 3 direct, ..."; the first digest offer says the run stops for the pick of three, and its B reads Not now, run it later, with one line on how to start it later.*
+
+*v30 changes: Phase 2 Part A step 6 puts the reply rule in place in `CLAUDE.md` (`operating-rules.md` §11, Reply rule).*
+
 *v28 changes: the Evidence Registry's Source type gains `System check`. On Notion, Digest Impact Tracker's Measurement status and Digest Actions' Status gain the value `archived`, used by the archive's pointer row.*
 
 *v27 changes: Phase 2 Part A step 6, Updates, one line: setup closes Part A by saying that the next run tells the operator when a new version is out and shows how to get it. It asks nothing.*
@@ -226,6 +342,24 @@
 
 ## `skills/competitive-mission/SKILL.md`
 
+*v18 changes: the update check no longer writes `CLAUDE.md`.*
+
+*v17 changes: no option is marked (M10).*
+
+*v16 changes: the update check also puts the reply rule in place (`operating-rules.md` §11, Reply rule); messages follow M1 to M18.*
+
+*v15 changes: a mission run before the data folder is built stops with the message of `operating-rules.md` §11 and points to `run competitive digest`.*
+
+*v14 changes: A missing company side is asked with 🧩, Go ahead without it or I'll send the page.*
+
+*v13 changes: the result gives one Not reached line per reason, naming every source or company it hit (M3).*
+
+*v12 changes: "changed" or "changes", never "moved" or "moves", for what a competitor does (the avoid list).*
+
+*v11 changes: profiles are read by part, through `scripts/read-profiles.py --run mission`.*
+
+*v10 changes: Route first fits a mission (it was a copy of the profile skill's). Messages to the operator: the scope as one proposal with one question, the missing company side, and the result, per M1 to M17. The pre-flight list goes to the run record.*
+
 *v9 changes: keeps a run record in `runs/`.*
 
 *v8 changes: checks for updates once the stores resolve, per `operating-rules.md` §12.*
@@ -241,6 +375,32 @@
 *v3 changes: route-first added. Profile write-back moves to the write plan at the end of the research pass. The do-not list is replaced by gotchas.*
 
 ## `skills/competitor-profile-setup/SKILL.md`
+
+*v26 changes: the update check no longer writes `CLAUDE.md`.*
+
+*v25 changes: no option is marked (M10).*
+
+*v24 changes: corporate events get Talk or Implement per §2.5; a rewrite grades older rows not graded yet (TO GRADE) once, each with a one-line reason.*
+
+*v23 changes: the update check also puts the reply rule in place (`operating-rules.md` §11, Reply rule); messages follow M1 to M18.*
+
+*v22 changes: a new profile's view on a Claude page is checked with the page rules, R7 included, before publishing.*
+
+*v21 changes: a competitor already on the competitor list, built by a weekly run or a starter profile the operator asks to update, is built without the gate, its name and group taken from the list. New trigger phrase: "update the profile of [name]". On that route a missing website is found per §2.2.2, never asked, the list's group is kept, and the profile publishes once written.*
+
+*v20 changes: a profile setup run before the data folder is built stops with the message of `operating-rules.md` §11 and points to `run competitive digest`.*
+
+*v19 changes: The correction question puts its No answer line first.*
+
+*v18 changes: the save message gives one line per reason a source was not read, naming every source that failed for it (M3).*
+
+*v17 changes: the save message says "what they do", not "their moves".*
+
+*v16 changes: setup writes every point as an item, with Deals lost and Real threat; corporate events get an empty Talk/Implement and a Read date and Title.*
+
+*v15 changes: the gate asks one question: save the name, website and group found. The people to follow are chosen by the system, confirmed on a public source only, held until the write step, and shown on request. New messages: after B, and the people on request.*
+
+*v14 changes: Messages to the operator: the gate as one question on group and people, the line before writing, and the result, per M1 to M17.*
 
 *v13 changes: setup links its Signal history rows into stories and types events as Event.*
 
@@ -265,6 +425,42 @@
 *v3 changes: route-first added. The gate-keeper rule now names the qualifying-loss definition in analysis-rules.md §1, with the recency window as a user setting, default 12 months. The do-not list is replaced by gotchas.*
 
 ## `skills/monthly-reality-check/SKILL.md`
+
+*v43 changes: the update check no longer writes `CLAUDE.md`.*
+
+*v42 changes: Step 5 never asks where editions live: with no read layer, or only here, the review is shown in the conversation and published nowhere. Step 6 skips the post options then too, as the weekly digest does. After the review of the first digest's messages, 21 December 2026: the improvement matrix's time reads Under 5 min in plain text, with no ⚡.*
+
+*v41 changes: no option is marked (M10), on the keep question, the direct recheck and the archive question.*
+
+*v40 changes: corporate events get Talk or Implement per §2.5; older rows not graded yet (TO GRADE) are graded once in the write plan, each with a one-line reason.*
+
+*v39 changes: the update check also puts the reply rule in place (`operating-rules.md` §11, Reply rule).*
+
+*v38 changes: Step 5 checks each new or changed view of a Claude page with the page rules, R7 included, before publishing it; a view that fails is redrawn with the page kit's components.*
+
+*v37 changes: a failed page check is fixed on the page, never by editing the review file; a faithful page that still fails is published, the data kept, and the failing line goes in the run record.*
+
+*v36 changes: the improvement matrix uses the template's monthly title.*
+
+*v35 changes: Step 3 writes the working record in plain words, its parts named Not kept this month, Dates to read with care and What this month did not read, each part name alone on its line and each item a bold title then one or two plain lines. `monthly_check.py` fails an old part name, a part name with its items joined under it, two titled items in one paragraph, a title with more than two lines (a table under a part name not counted), and a method word on its list. A part with nothing to show is left out, and each thing appears once: a source not read is named once, under What this month did not read.*
+
+*v34 changes: a thin month closes the gate with the one or two learnings the operator kept, and nothing is added to make three; partial agreement and Phase 2 Step 1 restate however many were agreed. `monthly_check.py` fails a lead heading that does not follow the count of numbered items, and a one-learning review that shows its learning as a summary, not in full, or again in a key learning section.*
+
+*v33 changes: a monthly reality check run before the data folder is built stops with the message of `operating-rules.md` §11 and points to `run competitive digest`.*
+
+*v32 changes: The direct recheck option reads Move one, with the reply hint on its own line.*
+
+*v31 changes: an unread Theme Watch theme is a gap line under the table, grouped with others that share its reason.*
+
+*v30 changes: every active Theme Watch row stores its score and its Talk or Implement; Stories that built, Who owns whom and the bets reading are written in their stored forms; the new view is checked against the page rules after publishing.*
+
+*v29 changes: "changed" or "changes", never "moved" or "moves", for what a competitor does (the avoid list).*
+
+*v28 changes: Step 8 writes What changed, evidence and each reality check as items, the reality check with its question, what we found, verdict, origin and certainty, sources and Read date.*
+
+*v27 changes: profiles are read by part, through `scripts/read-profiles.py --run monthly`.*
+
+*v26 changes: a new Signal history row carries the threat this review gave the signal; no older row gets one.*
 
 *v24 changes: Step 6 links rows into stories, older ones included, and reads stories as evidence for bets. The market lens lists stories that built and market stories, and the run record's Log counts market stories. Step 8 writes the Story cells and `Story:` rows.*
 
@@ -311,6 +507,68 @@
 *v3 changes: the research pass writes profiles through the write plan at its end, before the gate and without waiting for it. Bets reading is top tier by default and extendable by user setting. The lost-deal pull runs only when a lost-deal source is connected. Gotchas and the check script replace the do-not list.*
 
 ## `skills/weekly-digest/SKILL.md`
+
+*v68 changes: the update check no longer writes `CLAUDE.md`.*
+
+*v68 note (no version change): a page a script draws is published from the local copy.*
+
+*v68 note (no version change): Data in the Claude project. A run copies the data files to a local working folder before each script and writes changes back through the project; no script, page rebuild or publish is skipped because files are not on disk (also in monthly-reality-check, competitor-profile-setup, competitive-mission and operating-rules §11).*
+
+*v68 note (no version change): the profiles page builds from profiles whatever the case of their field keys, a threat score or Talk/Implement written with a label or emoji, a note above the first section, and sections in their stored order; the parity check reads the same forms and dates in any form (docs/data-contract.md).*
+
+*v67 changes: Step 5.1, the scan check prints a `Scan check: PASS` line the run copies into its run record; Step 6 scores only after it; the Step 10 checks fail without it or when it comes after the write plan. Step 5, a list that shows no order is read as newest first.*
+
+*v66 changes: Step 7, a corporate event row is written with Talk or Implement per §2.5; the gate sheet shows a corporate event's Talk or Implement mark before "Company change, no threat score".*
+
+*v65 changes: Step 10, a reply naming exactly three letters starts the writing with no second confirmation; a restatement is kept for a partial, changed or unclear reply. On the first digest, the only question after the pick is where the digest lives, and its answer confirms the three. Phase 2 drops the hook message: the digest is written as a file and drawn on its place, then the result gives the link and, the first time, how to share the page once (or, only here, that the data stays the operator's and can be shared later), then the short version, ready to paste with the link, with up to three angles and no question about a tool. Step 7 fills profiles as files only, with no page and no question. Phase 3 opens the first digest's three things to set up today: schedule the weekly run, improve your inputs (sorting the other competitors among them), and dig deeper on every competitor, which builds every profile from the saved files and shows them on the chosen place. After the operator test run of 20 December: a direct competitor whose missing website the operator accepted at setup's first digest offer never stops the run again, and its name search still runs; the stop message's cost line never says the digest is silent on a company the search found, and is shorter; the pick question on a first digest reads Which three lead your first digest; dig deeper says in one line that it started, and its profiles-ready message takes its share line from §11. After the review of 20 December: Step 7 fills the profiles as files in the same turn as the result, and its one line is the only line on profiles in that turn; dig deeper runs in the open in the turn where the operator picks it, with no promise of work done later, and shows the profiles on a Claude Doc too; the inputs item names sorting only when names are To sort, and with no suggestion the message still lists 3 things, the inputs item reading nothing to fix now; the only-here result is the one that shows the edition as chat text, outside the 80-word cap; a website skipped at setup's website check never stops the run; the build offer quotes the lines written as inline code. After the third operator test run of 20 December: a first digest's health line adds Looked back 12 months, since this is your first digest, after the window in dates; a direct competitor with no website on the list is named on it as its own pages not read, with no website on your list; a candidate with a fold reason never takes one of the first three places unless fewer than three have none, and stays pickable; on a first digest Step 7 sends no line and dig deeper's own messages carry the profiles; on a later digest Step 7 runs before the improvements message, its line rides at the end of it in italic, or alone in bold when there is no such message, with both counts defined; Fill the setup gaps replaces the rows of the setup conditions not met and counts as one suggestion. After the rule and cold-read reviews of the fourth run, 20 December 2026: the pick sheet keeps 🎯 on its title only, its health line is one sentence in plain words (with gaps, fewer than usual) and no longer says how far a first digest looked back, its legend shows only the codes the candidates show, says the circles rate the threat to you and includes 🟠 Reported, each candidate has one why line, the Score line says no "proposed anchor", the event date no "inside the window", a weaker candidate reads Weaker: with its reason in plain words, and the Details line offers everything this run read; the check script reads the new health line and Weaker: and still reads the older forms; the result quotes no settings line and words the closing lines plainly; on a first digest the short version asks nothing, three ready-to-paste blocks named by angle, and on a later digest its angles keep their letters; its post is titled with the digest's own name under 📰, with no date, and its paste tip is conditional; the 3 things to set up today keep their three items and order as a next-step block, A to C, each with one plain line, the schedule's saying nothing runs weekly until it is scheduled; the profiles-ready message counts honestly ("14 of your 15"), puts a failure and its fix right under the headline, shares like the result and ends on what happens next. After the reviews of the fifth setup and first digest run, 20 December 2026: the health line says a skipped setup input as skipped, such as ranked by threat only, since you skipped where a competitor could cost you deals, never as a gap; the first digest's legend has no link and no certainty grade, and each Source line carries one label, its origin tag, with the outlet the event date names; a claim says what changed and what an AI does, never "agentic", a competitor kept with its owner reads "[Name], part of [Owner]", Implement needs evidence that the thing runs, and a rank built from search results reads "the first ... we found this year"; a corporate event's Score reads Company change, no threat score; a folded candidate's claim is a full sentence; the pick line no longer repeats the title's question, its silence line reads nothing is written until you pick, and the Details line names the dates and sources; the result says where editions live as this one and every next one, links How to share and says just say so once; the short version says it is for a team chat or email and that each Read more opens the digest, a trend shows only when every signal shares it, and a signal with no confirmed date says so; the 3 things to set up today are labels only, with short lines saying that picking one keeps the others open, that nothing runs weekly until scheduled, and which competitors are to sort; dig deeper's first line gives a time, and its profiles message ends on the items of the 3 things not yet opened, with nothing runs weekly as its silence line. After the owner's review of the first digest replay, 21 December 2026: Step 10 names the not-sure option, which confirms nothing; the short version ends each post on Read more and the edition's address, with no paste tip; the result shows a ⚠️ line in place of its share line when the run can tell the page is still private, and says nothing more when it cannot tell; Phase 3 offers 4 things to set up today, in this order: schedule the weekly run, strengthen your own data, improve your inputs, dig deeper on every competitor, whose line gives the operator's minute apart from the run time and what the profiles show; scheduling asks the day and time, with Tuesday morning named as a common choice in the text and linked to why the day matters, then Claude creates the task, writes its row in `configuration.md` and says so in one line, with the manual steps only when it cannot; strengthen your own data shows a table of 5-minute tasks on the operator's own company (task, time, benefit, document to add), and such a gap is never also an inputs row on a first digest. After the review of the first digest's messages, 21 December 2026: the result on a page or doc the run just created shows the ⚠️ Only you can open it for now line, followed by Share it once and the ••• steps, since a new page is private at first, and drops it only when the run can read that the page is already shared; the same holds for dig deeper's profiles page or doc; the 4 things to set up today drop Pick one: the others stay open, keep Nothing runs weekly until you schedule it, word the first task as a sentence, such as naming where a competitor could cost you deals, and shorten dig deeper's line to what it shows, the operator's minute and the run time, within 80 words; the day question offers Tuesday morning and Wednesday morning, never Monday or Friday, which the linked section warns against, drops Another day and time, since a typed reply is the answer, and opens on Pick a day your team is less busy; the scheduled line says 7:00 your time; a table that asks for a row number, the tasks on your own data or the improvement matrix, names the items still open in one plain line with no letters, and they come back with their letters after the task; the time column reads 5 min or Under 5 min in plain text, with no ⚡, which means an escalation trigger.*
+
+*v64 changes: no option is marked (M10): the build offer, the stop message, the thin and empty weeks, the improvement questions and the identity questions. A thin or empty week names its cause under the question instead of marking an option. The sheet check fails a marked option on a thin-week sheet instead of asking for one, then, after the review of 20 December, on a normal sheet too, reading option lines only. The embedded copy is synced.*
+
+*v63 changes: the update check also puts the reply rule in place (`operating-rules.md` §11, Reply rule).*
+
+*v62 changes: Step 4 writes one Scan line per listed competitor in the run record's Progress, a line covering several companies never counts, and a group 5 alternative gets one search. Step 5 opens an item listed without a date to read its own date, newest first, at most ten per source. The check runs at the end of Step 5.1, before scoring, and again before the sheet; a Scan line that names no source of its own fails, and a list with no name under a group heading fails. A Gotcha records the 15 Dec skip. The sheet check takes `--list` with the competitor list and shows no pick list while a listed competitor has no Scan line; record mode does the same before the empty-week message. The embedded copy is synced.*
+
+*v61 changes: Step 5 checks each new or changed view of a Claude page with the page rules, R7 included, before publishing it; a view that fails is redrawn with the page kit's components.*
+
+*v60 changes: Step 7 writes a starter profile for each listed competitor on the data check's NO PROFILE line, or found by the same comparison where the check is done by reading. Phase 2 Step 7 builds the full profile of every competitor the edition names that has a starter or none, then up to 3 more starters, group 1 first, without asking, and tells the operator in one line how many were started and filled in.*
+
+*v59 changes: the write plan is never put off to the write pass. Each line goes in the run record's Log with its result, closed by a Write plan ran line. The sheet check takes `--record` and shows no pick list until the plan has run; the write pass runs the check in record mode, writes any line left without a result and tries each failed line once more before the result message. What still fails is told in one counted line at the end of the improvements message, never asked, and the next run puts it first in its plan. Before the empty-week message the check runs in record mode.*
+
+*v58 changes: a failed page check is fixed on the page, never by editing the operator's data; a faithful page that still fails is published, the data kept, and the failing line goes in the run record. Parity compares a line holding a middle dot as the reader sees it, a link as its text and a chip without its backticks, so a faithful page passes. The embedded copy is synced.*
+
+*v57 changes: the improvements line reads "Each digest shows what it still lacks".*
+
+*v56 changes: the improvements message is titled "[n] small fixes for a better digest next week", with one line on why the fixes matter, and its fold line reads "more fixes".*
+
+*v55 changes: parity reads the five blocks with a drawn form of their own back from their Notion and Claude doc forms, told from the render, and compares them line by line, word by word. It reads whole pages as Notion and a Claude doc really return them (Notion's bold, split grey spans, escaped brackets, chips, pipe tables and callouts; the doc's title and byline, quote lines and one-cell callout tables), reads a profile's items, callouts and positioning block back into their stored parts, reads a Notion Threat score select such as "🔴 High 4" as its stored score, and compares every word of the page, so a missing or changed line or callout fails.*
+
+*v54 changes: The questions after the result take the approved wording: quiet market 📉, bought and renamed 🏷️, website lost and better sources 🔗, old labels ✏️, four topic checks 🎚️ asked one at a time. The empty week (📭) says why in plain words; in a quiet week B reads Search again, and Fix, then rescan is now Fix, then search again; the fix message (🩹) says how to send the fix and that the week is searched again. Times follow the cadence.*
+
+*v53 changes: parity checks that every name in an Other competitors row is its own link to its own profile.*
+
+*v52 changes: the stop message and the full readout give one Not read line per reason, naming every source that failed for it, across companies (M3); in the improvements message, companies with the same gap share one row; the sheet check catches the grouped readout.*
+
+*v51 changes: parity reads the flash What users actually say, the monthly Stories that built, Who owns whom and Theme Watch, and the profile Bets reading back into their stored forms; after publishing to a Claude page, the new view is also checked against the page rules (scripts/check-pages.py --view).*
+
+*v50 changes: parity reads a Claude page built from the page kit back into stored form (section eyebrows, drawn marks, claims table) before comparing, so a run publishing to a Claude page passes when nothing was dropped or changed.*
+
+*v49 changes: on a Claude Artifact, a flash report joins the one page that holds every edition, and reuses its index row; the parity check's `--view` finds a view by `data-view`, as on the current pages, and still reads an older page's `id="v-"` section.*
+
+*v48 changes: open profile decisions are asked in the improvements message (The decisions); no date in the page or flash title; the run writes every part in its stored form; the run-anyway line is a gap line; the check script's payload mode fails any part not in its stored form; parity reads What's for us or the older So what for us.*
+
+*v47 changes: "changed" or "changes", never "moved" or "moves", for what a competitor does (the avoid list).*
+
+*v46 changes: new Signal history rows carry Read and Title in the last two columns; the profile parity check skips Signal history and the Working record, which readers never see.*
+
+*v45 changes: profiles are read by part, through `scripts/read-profiles.py --run weekly`, or `--run flash` for a Flash Report.*
+
+*v44 changes: the digest text names no author, the opening line included. Who ran the run shows once, in the page footer.*
+
+*v43 changes: Step 7 writes the threat the sheet gave each signal into its new Signal history row, and never fills an older row.*
+
+*v41 changes: Step 5.2, a run stops before the pick when its digest would mislead: a direct competitor none of whose sources could be read after the second search, or a data folder or settings that can't be read. One stop message; the operator fixes it or runs anyway, and a run-anyway digest carries one line naming the problem. Every other gap carries on. Routing gains the stop resume.*
+
+*v40 changes: the restatement after the pick is one bold line (M1).*
 
 *v39 changes: Step 7 links each new Signal history row to its story and types events as Event, through the write plan, with the story's `Story:` row. Phase 3 names a story that became visible this run, at the level You decide when ready, with Not a story as the way out. `scripts/check-data.py` accepts `Story:` System check rows, Notes `Steps N, first [date]` with N of 2 or more.*
 
@@ -384,7 +642,33 @@
 
 *v3 changes: profile writes move to the write plan at the end of the research pass, without a gate. Route-first is stated in every skill. A fresh research pass replaces rebuilding the sheet from profiles. Gotchas and the check script replace the do-not list. The What's for us line is optional and off by default.*
 
+## `skills/reply-rule/SKILL.md`
+
+*v1, 2.39.0: new. The reply rule, which Claude reads in every conversation about this system; it replaces `templates/claude-md-reply-rule.md`.*
+
+## `templates/claude-md-reply-rule.md`
+
+*Removed in 2.39.0: the reply rule moved to the skill `skills/reply-rule`.*
+
+*v1: the reply rule section, its start and end markers, and how a newer version replaces an older one.*
+
 ## `templates/competitor-profile-template.md`
+
+*v24 changes: Talk/Implement is filled on every Signal history row, whatever its type; Latest signal graded is empty only on an older row not graded yet.*
+
+*v23 changes: a Starter profile section: the first profile a listed competitor gets, with its name and group from the competitor list in value form, other fields empty, nothing invented, and one line telling the operator it fills in on its own and how to fill it in sooner, the one operator line a reader page holds.*
+
+*v22 changes: Bets reading names its Notion and Claude doc form.*
+
+*v21 changes: Check two names what `scripts/check-data.py` now checks on new items and new-form profiles.*
+
+*v20 changes: the Bets reading has a stored item form (Evidence and Distance parts, How we know, How committed they are, What it means for us); a level in a decision reads "<Level> threat <n>".*
+
+*v19 changes: Talk/Implement before threat in reader text; What changed subtitle is "What changed since we last looked?" (move is on the avoid list).*
+
+*v18 changes: one item shape for every point (title, body, Read, Dated, Threat, Talk/Implement, Story, Origin, Certainty, Sources, Verdict, Status, Note), stored apart so every page draws it the same way. One date per item. Type words stay data. Reality check rows: the question with a question mark, what we found, the verdict as our reading. What changed: at most three items since the last scan, decisions first, then one threat line. What they claim and What they actually do keep the latest five, the rest in the Working record. Positioning stored as Quote, Previously and Reading. Section subtitles fixed in the template, never stored. Readers never see Signal history or the Working record. Signal history gains Read and Title as its last two columns; Grade is renamed Talk/Implement. Section order: identity, What changed, Reality check, claims, evidence, bets, stories, wins, exposure, open questions. Hub: no scan date per row. Moving to the item shape: old tables move to Older claims or Older evidence, old What changed points to Earlier changes, stored subtitles and signature lines are dropped. On the medium form, weekly runs write What changed and Signal history only. Source: the 11 December 2026 component review and two test runs on real data.*
+
+*v17 changes: Signal history gains a Threat column, the score the run gave the signal, written once and never guessed for older rows. Source is drawn as a small line under What happened on a read layer.*
 
 *v16 changes: Signal history gains a Story column and the Event type. A Stories section (🧵) shows each story with three steps or more, on every form.*
 
@@ -418,6 +702,18 @@
 
 ## `templates/digest-template-structure.md`
 
+*v15 changes: a Competitor pulse entry holding only corporate events carries its Talk or Implement mark, still with no threat score.*
+
+*v14 changes: Unconfirmed competitors that share a reason share one Other competitors row; a Quiet row names one competitor. A grouped row sits where its first name does.*
+
+*v13 changes: gap lines in one block that share their opening word and reason are written once, the reason after the opening word, what was missed after the colon.*
+
+*v12 changes: Stored forms section (every title, callout line and row but the last ends with a backslash, a hard line break): item titles without a number or final full stop, the What's for us callout, Follow-up rows opening with Open or Closed, quiet and unconfirmed competitors as rows under Other competitors, gap lines opening with one of five words, the opportunity kind on its own line, watch list rows as a title then what to watch. Other competitors lists direct competitors only, Quiet rows then Unconfirmed; Unconfirmed also covers sources that carry no dates; a company whose identity changed keeps its own entry; an entry with only corporate events carries no score line. A decision waiting for the operator leaves the tracker for the improvements message; an older decision row carries over as an Open row on what is watched; a row never tracks the run's own sources or tasks. No date in the page title, no emoji in the opening subtitle; a seasonal edition says so in words.*
+
+*v11 changes: the credits line becomes the date line, with no author. Who ran the edition shows once, in the page footer, read from `data-by`.*
+
+*v10 changes: a run the operator ran anyway carries one grey italic line under the opening subtitle.*
+
 *v9 changes: a story line under any signal that is a step of a visible story. A visible story's new step escalates its follow-up row.*
 
 *v8 changes: group replaces tier, and signal replaces move where it meant what the system finds.*
@@ -436,6 +732,8 @@
 
 ## `templates/evidence-registry.md`
 
+*v2.4 changes: "changed" or "changes", never "moved" or "moves", for what a competitor does (the avoid list).*
+
 *v2.3 changes: the System check type also holds each story with its step count.*
 
 *v2.2 changes: Source type `System check`, not a source: the one-time identity look-back and the radar names with their seen counts.*
@@ -445,6 +743,14 @@
 *v2.0 changes: all per-company URL tables removed. This file is now method only, and the live database is the sole authoritative source for addresses. Four source types added: positioning descriptor, review-site category, public company register and partner-facing surface. Date traps found in earlier runs written in as standing rules rather than left in a working record. Careers and pricing rows extended to name the infrastructure-versus-experience read they support.*
 
 ## `templates/flash-report-template.md`
+
+*v12 changes: What users actually say names its Notion and Claude doc form.*
+
+*v11 changes: What users actually say has a stored form: one item per competitor, an optional verbatim quote with where it was said, then the source line.*
+
+*v10 changes: no date in the title; stored forms follow the weekly digest template.*
+
+*v9 changes: the credits line becomes the date line, with no author.*
 
 *v8 changes: the story line under a finding that is a step of a visible story, and section 5 reads a company through its story.*
 
@@ -462,9 +768,39 @@
 
 ## `templates/operator-message-blocks.md`
 
+*v0.9 changes: the pick sheet's health line says a setup input the operator skipped as skipped, never as a gap; the Details line names the dates and sources behind the message. After the reviews of the fifth run, 20 December 2026. After the review of the first digest's messages, 21 December 2026: the improvement matrix's time reads Under 5 min in plain text, with no ⚡, which means an escalation trigger.*
+
+*v0.8 changes: the decision block marks no option; when nobody answers, the run takes a quiet default, never shown as a suggestion. After the rule and cold-read reviews of the fourth run, 20 December 2026: the pick sheet's health line is one plain sentence, the verdict word kept for the readout; a typed reply is the answer, never a Type option; the Details line offers everything the run read.*
+
+*v0.7 changes: the improvements line reads "Each digest shows what it still lacks", and "Each review" in the monthly check.*
+
+*v0.6 changes: the improvement matrix opens with a title and one line that say why the fixes matter, with the monthly wording.*
+
+*v0.5 changes: A label is one to five words, clear on its own.*
+
+*v0.4 changes: the status block gives one Not read line per reason, naming every source it hit, and counts its Not read lines as one (M3).*
+
+*v0.3 changes: the rules it points to, M1 to M17, are in force from 2.4.1.*
+
 *v0.2 changes: the status block, the decision block, the Details line and the improvement matrix are in force, since setup, the weekly digest and the monthly check already use them; the rest, and the M rules they follow, stay draft until reviewed.*
 
 ## `templates/monthly-review-template.md`
+
+*v1.17 changes: Section 7 names the working record's parts, three of them renamed: Not kept this month, Dates to read with care and What this month did not read. Each part name stands alone; each item is a bold title, then one or two plain lines, in plain words, with no reasoning for and against. A part with nothing to show is left out, and each thing is said once, a source not read only under What this month did not read and never again after the Theme Watch gap line.*
+
+*v1.16 changes: Section 2's heading follows the count of confirmed learnings: 🎯 The three things, 🎯 Two things to remember or 🎯 One thing to remember, never padded to three. With one learning it is shown once, in full, in the lead section, with no key learning section repeating it. The grey confirmed-at-the-gate line stands at every count.*
+
+*v1.15 changes: Stories that built, Who owns whom and the Theme Watch items name their Notion and Claude doc form.*
+
+*v1.14 changes: unread Theme Watch themes are gap lines under the table, one line per shared reason, never rows.*
+
+*v1.13 changes: stored line forms for Stories that built (step count, latest step without a date, every competitor) and Who owns whom (New owner, Bought or Renamed); every active Theme Watch row stores its score and its Talk or Implement; New signal replaces No earlier edition; how a Claude page draws the three.*
+
+*v1.12 changes: the callout is named What's for us.*
+
+*v1.11 changes: the market lens heading says What changed in the category; where a read layer draws no highlight (a Claude page), the surprise sentence becomes a quote with who said it, goes in So what for us, or stays plain at the end.*
+
+*v1.10 changes: the header and footer stamps name no author.*
 
 *v1.9 changes: the market lens gains Stories that built, with market stories first.*
 
@@ -487,6 +823,28 @@
 *v1: first written definition. The review had existed as a Notion page since August 2026 with no mirror in Project knowledge, and the Theme Watch matrix had no definition anywhere at all, existing only as produced output inside a working record. Drafted against the real August 2026 edition rather than from scratch, so the shape that already worked is preserved. Two sections are genuinely new: the market lens, and the working record as a toggle rather than a sibling page.*
 
 ## `templates/read-layer-adapters.md`
+
+*v26 changes: Claude Doc draws the profiles: one doc holds every profile, the hub table first, then each profile under its own heading with its fields as a two-column table.*
+
+*v25 changes: the first Stories page hands over its link with the Stories version of Share this page once.*
+
+*v24 changes: Claude Artifact, profiles on a new page (which profiles a new page holds, at most 12, missing profiles as text, on the Stories page too) and profile parts: bold only for labels and Talk or Implement; each old-form part drawn with its component (title-pairs as labels, dated lines as items, Positioning as a label and text, Reality check rows as verdict items, Where we win C2 and Do not fight here C3 with their copy icon, claims and evidence tables as the claims table L5 with dates written 11 Sep 2023, section titles as the eyebrow with no emoji). The Section heading row draws the eyebrow, not an `<h2>`.*
+
+*v23 changes: the five blocks with a drawn form of their own get a Notion form and a Claude Doc form, built from the guide's own pieces (item, quote block, table, title-pair, grey italic line, blue callout). The Notion blue callout is written `<callout icon="" color="blue_bg">`: Notion rejects `icon` with no value. A Claude Doc callout no longer sets a 720 px column width, so it narrows with the screen on a phone. Each section divider in a Claude Doc now has an empty paragraph above and below it.
+
+*v22 changes: on a Claude Artifact, the page's script hides a header link holding a page address placeholder, and hides Copy link, send by email and post to Slack while `data-address` holds one. A content link holding a placeholder becomes plain text when the page opens.*
+
+*v21 changes: how a Claude page draws the blocks with a form of their own; the flash and monthly example pages.*
+
+*v20 changes: one Claude page holds weekly digests, flash reports and monthly reviews; the output page note matches the example page (home and footer built when the page opens from each edition's data-kind, data-published, data-by and data-version; no stamp line); sharing is the header's download and copy link plus the share menu, with no buttons inside a profile or an edition; a new edition is one exact insertion.*
+
+*v19 changes: the callout is named What's for us, drawn without an icon on Claude Doc, Claude Artifact and File; a row for the digest's stored forms; grey italic lines include Other competitors rows, gap lines and the opportunity kind.*
+
+*v18 changes: item meta line reads Talk/Implement, threat, story; on Claude pages (Doc and Artifact) the monthly surprise sentence has no highlight, placed by the monthly template.*
+
+*v17 changes: Item and Working record rows; the stories strip is the last six months plus Before, one box per month, each dot in its signal's own threat colour; each story has its own address; profile Open questions are a numbered list.*
+
+*v16 changes: the Signal history table row: Threat as its own column, the source as a grey line under what happened; the file keeps every column.*
 
 *v14 changes: Group replaces Tier on every read layer, with 1 · Direct orange and every other group gray; the views are Threats and By group; the hub columns are Latest signal on, Latest signal and Latest signal graded.*
 
@@ -512,6 +870,12 @@
 
 ## `templates/slack-message-template.md`
 
+*v10 changes: the short version pastes into any chat tool and asks nothing about a tool; a ping line already set keeps working, and only `slack` names the drafts after a tool. The 💬 intent question is one row of the improvements list, never asked right after the first short version. After the rule and cold-read reviews of the fourth run, 20 December 2026: the post's title is 📰 Competitive Intelligence Digest #[N], the edition's own name, with no date, and the paste tip reads as a fix for a lost link. After the reviews of the fifth run, 20 December 2026: the trend needs every confirmed signal to share its pattern; a bullet says what an AI does, and a signal with no confirmed date ends on (date not confirmed). After the owner's review of the first digest replay, 21 December 2026: Read more is followed by the edition's address as plain text, since a pasted Markdown link shows its brackets, so the paste tip is gone; a post sent through a Slack connector still sets the link on the words.*
+
+*v9 changes: the 💬 intent question marks no option (M10).*
+
+*v8 changes: The 💬 question reads How should your weekly team post end?, with four styles named as the operator reads them: A question, Which team it affects, An action to take, No last line.*
+
 *v7 changes: in the weekly digest, the intent ask and the intent lines wait for the improvements message after the result, and the paste tip sits under the final post. The hook shows the options only.*
 
 *v6 changes: the short message has three goals: interest, value without a click, a conversation. The three options are three angles (what happened, the trend, what buyers will hear), and bullets never talk about us. One 💬 line links the market to the company, in an intent the operator sets: none, who it touches, question (default) or action. The intent is asked under the first short message, and the others are offered for one edition under every later one. Read more is a link on the words, never a raw address. The closing line is optional and no longer what makes options differ. Thread replies are named the signal that matters most in analytics. Decided on 8 December 2026, on a past edition rewritten in each version. The drafts are named after the tool where readers get pinged.*
@@ -524,6 +888,14 @@
 
 *v2 changes: the fixed-structure example itself used an em dash, two sections above this file's own no-em-dash rule. Corrected, and the title format brought in line with the comma convention used everywhere else since. Version stamp added, this file had none and had gone untouched since August 13, the oldest of the reference files by three weeks.*
 
+## `templates/story-template.md`
+
+*v4 changes: every signal on the Stories page shows its Talk or Implement, company events included.*
+
+*v3 changes: Over time is drawn inside Competitors in this story, as its strip column, never as a separate block, as the design system's L4 says.*
+
+*v2 changes: the strip is the last six months plus Before, each dot in its signal's own threat colour; competitors show by profile Name and link to their own profile; each story has its own address; signals show their source and title; nothing on the page is written by hand.*
+
 ## `docs/design-principles.md`
 
 *v1.3 changes: group replaces tier, and signal replaces move where it meant what the system finds.*
@@ -535,6 +907,30 @@
 *v1.0 changes: first version. Beliefs and the operator and system roles taken from the product vision; one home per content, no hardcoded IDs and keeping the layers in step moved here from the README.*
 
 ## `docs/data-contract.md`
+
+*v1.24 changes: the read layer is declared once, at the first digest's pick; `none` means only here, with nothing published. After the review of the first digest's messages, 21 December 2026: a Claude Artifact shared with the organization needs a Claude account for each reader.*
+
+*v1.23 changes: the run record's Asked part logs each question and its answer, or the quiet default taken with no answer; options carry no mark, so no suggested option is logged.*
+
+*v1.22 changes: Archive: the corporate events named under an archived profile's Signal history carry their Talk or Implement mark.*
+
+*v1.21 changes: Checked content: a new Signal history row with no Talk or Implement is a TO FIX line, whatever its type; older rows with none are TO GRADE lines, upkeep only.*
+
+*v1.20 changes: the weekly run record's Progress holds one Scan line per listed competitor.*
+
+*v1.19 changes: a starter profile writes every field key, most values empty, and is well shaped; its Group may read To sort.*
+
+*v1.18 changes: the run record's Log keeps each write plan line with its result, written or failed with its reason, and closes the plan with a Write plan ran count before the sheet shows. The next weekly run reads the lines logged as failed.*
+
+*v1.17 changes: Dated is an ISO date, a month or undated. An item with at least one part line is new. Checked content says what `scripts/check-data.py` checks on new-form stores, which editions count as new (dated 2026-12-10 or later), and that old-form content is never failed. The Signal history table is read under a `##` or a `###` heading. A signature counts only as a line of its own.*
+
+*v1.16 changes: Read layer addresses: on a Claude Artifact, the weekly, flash and monthly index rows hold the same page address.*
+
+*v1.15 changes: Items in files, the one stored shape of a profile item. Competitor Profiles gain Deals lost and Real threat, written at a profile's next change. Body sections renamed (At a glance to What they are, Changelog since last scan and Latest moves to What changed, What's actually true to What they actually do) and Grade to Talk/Implement, all in Renamed fields. Signal history gains Read and Title. The run record gains a Read part. Deals lost is written by the monthly reality check and setup; Real threat by setup, and by the monthly check on a real shift.*
+
+*v1.14 changes: a competitor profile is read by part, not whole.*
+
+*v1.13 changes: Signal history columns gain Threat, between Grade and Source.*
 
 *v1.11 changes: the Signal history columns are named, with Story. A third System check, `Story: [name]`, keeps a story's step count through the archive. Your answers gains Not a story.*
 

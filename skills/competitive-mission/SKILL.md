@@ -9,12 +9,13 @@ description: "Open-scope ad hoc competitive research for a specific question tha
 
 ## Route first
 
-- A confirmed group and employee list in this conversation: this is the write step. Go to Output, items 1 to 4.
-- An unconfirmed or partly confirmed set: gate resume. Do not re-research.
-- Anything else, including any case not clearly one of the above: still at the gate, and ask. Ambiguity never resolves toward writing.
-- Neither state exists: research run.
+- A report already written in this conversation: answer from it. Research again only when the scope changes.
+- A scope agreed in this conversation, and no report written yet: research run.
+- A scope proposed but not agreed: still at scoping. Ask the one open question.
+- No scope yet: scoping.
+- Anything unclear: still at scoping, and ask. Ambiguity never resolves toward research.
 
-If the earlier conversation is gone, run a fresh research pass and say so in the first line.
+If the earlier conversation is gone, propose the scope again and say so in the first line.
 
 ## Status and cadence
 
@@ -52,6 +53,55 @@ Four things get agreed in the conversation and written at the top of the output.
 
 ---
 
+## Messages to the operator
+
+Every message follows the message rules M1 to M18 (`language-guidelines.md` Part 4) and the blocks in `templates/operator-message-blocks.md`. Nothing else reaches the chat: files read, the write plan, read-backs and the pre-flight list go to the run log (M4), with one Details line in the result.
+
+**The scope.** One message proposes all four, filled with a suggested value for anything the request left open, and asks one question. When the request has no question in it at all, ask for the question first, in one line, and propose the rest after.
+
+```
+**🧭 Ready to research: [the question, in one sentence]?**
+
+- Companies: [names] (8 to 15 sources each) · [names] (3 to 5 each)
+- Stops at: [the stopping rule]
+- For: [who reads it]
+
+- **A.** Go
+- **B.** Change something
+
+*No answer: the mission waits.*
+```
+
+**A missing company side** (the comparison rule above). One message:
+
+```
+**🧩 We can't fully compare you with [company] yet: we couldn't find [what is missing on our side, such as your pricing page].**
+
+- **A.** Go ahead without it
+- **B.** I'll send the page
+
+If you go ahead, the report says [your pricing page] is missing.
+*No answer: the report waits until you reply.*
+```
+
+When what is missing is not a page, B names it, such as "I'll send the price list". Only our side is asked for: a competitor's page the run could not find is a gap line in the report, not a question.
+
+**The result.**
+
+```
+**🧭 Your mission report on [the question's subject, in a few words] is ready.**
+[Link to the report on each read layer]
+[One line: the answer in a sentence, and whether the stopping rule was reached or the research ran out first.]
+Not reached, [the reason]: [the sources or companies the research could not read for it] | Not reached: [source], [reason]. | Not reached: none
+[Only when a pre-flight item failed: "⚠️ [item] failed on the report: [what is wrong]."]
+
+Details: reply "details" for the full readout of this run.
+```
+
+Sources or companies not reached for the same reason share one line, and each other reason gets its own (M3). These lines may take the result past three lines: M3 wins over M16.
+
+---
+
 ## Before anything else
 
 Read from the data folder and the method files the plugin ships, scoped to what the mission needs rather than all of it by default:
@@ -63,9 +113,13 @@ Read from the data folder and the method files the plugin ships, scoped to what 
 - configuration.md for the Data table (Competitor Profiles, the mission report's location) and the read layer
 - voice.md, at writing time, for the company's register and word rules
 
-For whatever competitors the mission touches, read their Competitor Profiles entries rather than re-researching from scratch. Anything new learned is one line in the write plan, per section 9, run at the end of the research pass. That applies to a mission exactly as it applies to a scheduled run.
+For whatever competitors the mission touches, read their Competitor Profiles entries rather than re-researching from scratch, by part only: the parts the profile reading map names for a mission (`operating-rules.md` §11, Reading profiles), through `scripts/read-profiles.py --run mission --only` with their identifiers. A profile the mission changes is read whole when its write plan line is written (same section). Anything new learned is one line in the write plan, per section 9, run at the end of the research pass. That applies to a mission exactly as it applies to a scheduled run.
 
-**Find every object through the Data table, per `operating-rules.md` §11. If the data folder, a path or a Notion title does not resolve, stop and name the field and the exact value you tried, rather than running thin on a missing resource. Change configuration.md only after the operator confirms in chat**, per `operating-rules.md` §11. **Resolve every store before research**, per `operating-rules.md` §11. It says how to check each store's shape, and what a missing, misshaped or empty store stops.
+**Data in the Claude project.** When the data folder lives in the Claude project, its files are not on disk, so a script cannot open them there. Before each script this skill runs, copy the files it reads to a local working folder with the project's read tool. Run the script there. Write each data file it changes back through the project, then read it back. A page it draws is published from that local copy. A script, a page rebuild or a publish is never skipped because the files are not on disk (`operating-rules.md` §11, Data in the Claude project).
+
+**Find every object through the Data table, per `operating-rules.md` §11. Change configuration.md only after the operator confirms in chat**, per `operating-rules.md` §11. **Resolve every store before research**, per `operating-rules.md` §11. It says how to check each store's shape, and what a missing, misshaped or empty store stops.
+
+If the data folder is missing or not built yet, stop before research with the message in `operating-rules.md` §11, A skill run before the data folder is built: it tells the person to write `run competitive digest`, which builds the folder, or to finish setup first when a setup document is missing. Only the weekly digest builds it, never this skill. If a path or a Notion title does not resolve in a folder that is built, stop and name the field in `configuration.md` and the exact value you tried, rather than running thin on a missing resource.
 
 **Check for updates once the stores resolve**, per `operating-rules.md` §12. When an update line is due, it opens the run's first message, above everything else. Otherwise nothing about updates shows. This skill shows no update note. The check never stops the run, asks nothing, and changes no file.
 
@@ -75,7 +129,7 @@ For whatever competitors the mission touches, read their Competitor Profiles ent
 
 ## The bets pillar, where a mission asks about direction
 
-Any mission asking where competitors are going, what they are betting on, or where the market is moving uses analysis-rules.md section 2.8 rather than inventing a framing.
+Any mission asking where competitors are going, what they are betting on, or where the market is heading uses analysis-rules.md section 2.8 rather than inventing a framing.
 
 Three tags per company, all mandatory: evidence class, conviction, distance from us. **A bet missing any tag is excluded, not shown partial.** Where our own direction is silent on a dimension, the silence is logged for Product rather than guessed. A bet landing on one of Product's open questions is flagged, not scored.
 
@@ -105,7 +159,7 @@ Apply language-guidelines.md Part 1 regardless of structure: source honesty, rec
 
 **Open the report with the scope block**: the question, depth per company, the stopping rule and whether it was reached, and what could not be reached. That block is what makes the rest of the page trustworthy.
 
-**After any write, read it back per `operating-rules.md` §11** (the file, and on a Notion read layer the page's returned markdown), then run the Part 1 pre-flight against what came back and state which items passed. Rendering correctly and complying are different checks and passing one does not imply the other.
+**After any write, read it back per `operating-rules.md` §11** (the file, and on a Notion read layer the page's returned markdown), then run the Part 1 pre-flight against what came back and record which items passed in the run record; the result message shows only a failed item. Rendering correctly and complying are different checks and passing one does not imply the other.
 
 ---
 
@@ -119,4 +173,4 @@ Apply language-guidelines.md Part 1 regardless of structure: source honesty, rec
 
 ---
 
-*v9*
+*v18*

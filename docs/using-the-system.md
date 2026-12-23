@@ -10,16 +10,22 @@ Knowing what the companies your buyers compare you with are doing, early enough 
 
 ### The weekly rhythm
 
-1. **The system watches.** On a schedule, it reads your competitors and the topics you follow, and dates every signal it finds. If the search stops before the end, or misses a source, a competitor or a group, it searches again. You get signals to pick only from a complete search.
+1. **The system watches.** On a schedule, it reads your competitors and the topics you follow, and dates every signal it finds. If the search stops before the end, or misses a source, a competitor or a group, it searches again. You get signals to pick only from a complete search. If a direct competitor can't be read at all, or your data folder or settings can't be read, the run stops and tells you why: fix it, or run anyway, and the digest then says what may be missing.
 2. **You get a short list.** One line on how the run went, then the signals worth your attention, each with why it matters and where it comes from.
 3. **You pick three.** The three signals that matter most to your business lead the edition.
-4. **We write the edition.** Each week's issue of your digest is an edition. You choose the hook, the short message for your team. Then the system writes the edition around your three, in your company's voice, and hands you both.
-5. **You share it.** Your team reads the same intelligence and acts on it.
-6. **You sharpen the next run, when you want.** Suggestions come once, at the end, in one short table. Ignore it and nothing changes.
+4. **We write the edition.** Each week's issue of your digest is an edition. Your pick starts the writing: the system writes the edition around your three, in your company's voice, and hands you its link. The first time, one question comes with your pick: where your digest should live.
+5. **You share it.** Right after the link, you get the short version, the short message for your team, ready to paste in any chat tool with the link. Your team reads the same intelligence and acts on it.
+6. **You make the next run better, when you want.** After your first digest, one message offers four things to set up today: schedule the weekly run, strengthen your own data, improve your inputs, and dig deeper on every competitor. Later runs can end with a few small fixes, in one short list, that make the next digest more complete. Ignore them and nothing changes.
 
-![One week on a timeline, in two lanes. The system runs the research on Monday afternoon and shortlists the strongest signals. On Tuesday morning you choose the week's three signals, the system writes the digest and the hook, and you validate both. You post the hook before 9:15. After you post, the system logs reactions and replies](media/groundline-weekly-flow.png)
+![The picture shows one Tuesday morning in two rows. One row is you, the other is the system. You can do your part on desktop or mobile. The system runs the research. It shortlists the strongest signals. You choose the week's three signals. The system writes the digest. It gives you the short version, ready to paste. You post the short version before 9:15.](media/groundline-weekly-flow.png)
 
-*An example week. You set the day and time of the run. Your time: 20 to 25 minutes a week. The hook is the short message you post for your team.*
+*An example week. You set the day and time of the run. Your time: 20 to 25 minutes a week. The short version is the message you post for your team.*
+
+### A thin week, or an empty one
+
+**Some weeks bring fewer than three signals.** With one or two, you don't pick three. The sheet asks you to keep them for a short edition, or to fix what made the week thin and scan it again. With no signal at all, there is no edition: the system asks you to skip the week, or to fix the cause and scan again. Skipping writes nothing but a note in the system's own log of the run.
+
+**The question names the cause.** It says whether the market was quiet or your setup or the search was the cause, such as a missing input or sources it could not read. The choices carry no mark: you pick, and with no answer nothing is written.
 
 ### Who does what
 
@@ -30,15 +36,15 @@ Knowing what the companies your buyers compare you with are doing, early enough 
 ### What you decide, and when
 
 - **Once, at setup:** who your competitors are and which of them are direct, where a competitor could cost you deals, and which topics to follow. About 10 minutes if you drop files, about 25 if you answer questions.
-- **Every week:** the three signals that lead the edition. A few minutes. Your direct competitors are read in full in every digest; adjacent, partner and emerging competitors are reported when a dated change clears the eventfulness bar.
-- **Every month:** the three learnings that lead the monthly review. A few minutes more. Then one yes to move history older than six months to the archive.
+- **Every week:** the three signals that lead the edition, or fewer in a thin week. A few minutes. Your direct competitors are read in full in every digest; adjacent, partner and emerging competitors are reported when a dated change clears the eventfulness bar.
+- **Every month:** the learnings that lead the monthly review, three or fewer in a thin month. A few minutes more. Then one yes to move history older than six months to the archive.
 - **Now and then:** when a run notices something that does not match your setup, such as a competitor that now looks direct, it asks you to confirm.
 
 ### What you receive
 
-- **Four setup files** at the end of setup: who you are, your competitors, the topics you follow, and how you speak. Your settings go in a fifth file, configuration.md, starting at their defaults. Setup saves all five in your data folder once you confirm them.
+- **Four setup files** at the end of setup: who you are, your competitors, the topics you follow, and how you speak. Your settings go in a fifth file, configuration.md, starting at their defaults. Setup saves the four once you confirm its closing recap. Your settings file is saved when your data folder is built, with no question.
 - **A data folder** in your Claude project, where the system keeps your competitor history and past editions. It is yours, in plain files you can export. Scheduled runs reach it with your computer off.
-- **One edition each week,** published where your team already reads. You choose that place the first time you share an edition.
+- **One edition each week,** published where your team already reads. You choose that place once, with your first pick: a Claude Doc, Notion, a Claude Artifact, or only here in the conversation.
 
 ### What you never have to do
 
@@ -46,7 +52,7 @@ Search for news, track dates, keep competitor files up to date, or remember what
 
 ### What lands every week
 
-A short message for your chat tool, then the full digest one click away. The system drafts it in three angles: what happened, the trend, and what buyers will hear. Its bullets talk about the market only. One line after them can link the week to your company: a question to your channel by default, or the teams it touches, or one action. You pick this intent under your first short message, and can change it for any edition. How the digest is built: [What lands every week](../README.md#what-lands-every-week) in the README. The optional What's for us line can add one action and the team it suits to the strongest signals. It is off by default in configuration.md, and it needs a team list that About us does not hold yet.
+A short message for your chat tool, then the full digest one click away. The system drafts it in three angles: what happened, the trend, and what buyers will hear. Its bullets talk about the market only. One line after them can link the week to your company: a question to your channel by default, or the teams it touches, or one action. You pick this intent among the suggestions to improve your inputs, after your first digest, and can change it for any edition. How the digest is built: [What lands every week](../README.md#what-lands-every-week) in the README. The optional What's for us line can add one action and the team it suits to the strongest signals. It is off by default in configuration.md, and it needs a team list that About us does not hold yet.
 
 ## Your competitors
 
@@ -82,7 +88,7 @@ More names help, as long as each one is qualified. What matters most is how crit
 
 #### What does "to sort after your first digest" mean?
 
-Setup only asks which of your competitors are direct. Every other name waits under "to sort", except the tools or defaults you name as alternatives buyers already use. After your first edition, the system shows what it found on each one, with a short note when a name looks close to you or far from what you do. You then place each name in its group.
+Setup only asks which of your competitors are direct. When you give a name its group yourself, such as adjacent or partner, setup keeps it. Every name with no group waits under "to sort". After your first edition, sorting them is one of the suggestions under Improve your inputs. The system shows what it found on each one, with a short note when a name looks close to you or far from what you do. You then place each name in its group.
 
 #### What is a "place where a competitor could hurt you"?
 
@@ -92,7 +98,7 @@ It is a dimension where a competitor getting better would cost you deals or grou
 
 ### What makes a good topic?
 
-A good topic has five parts. Setup proposes them, and you confirm.
+A good topic has five parts. Setup proposes them and keeps them in your watch list, showing you one line per topic; you change one only if it is off.
 
 | Part | The test |
 |---|---|
@@ -112,12 +118,12 @@ Each weekly digest logs what each topic found. A topic comes back to you, in the
 
 | What the log shows | What it means | What you can do |
 |---|---|---|
-| Search found nothing in two digests in a row | The topic has no working source | Add a source |
-| Over at least 4 digests, items found in half of them or more, all under what we leave out | The topic is too broad | Narrow it |
-| No signal for twice how often it moves, at least 4 digests | The topic is quieter than you expected | Refine it or retire it |
-| Signals in the last 8 digests you picked from, none picked | The topic does not matter enough | Replace it |
+| Search found nothing in two digests in a row | The topic has no working source | Ask us to suggest a site that covers it |
+| Over at least 4 digests, items found in half of them or more, all under what we leave out | The topic is too broad | Refocus its search |
+| No signal for twice how often it moves, at least 4 digests | The topic is quieter than you expected | Change how we search, or stop watching it |
+| Signals in the last 8 digests you picked from, none picked | The topic does not matter enough | Ask us to suggest a new topic |
 
-You can always keep a topic as it is. Nothing in your watch list changes without your yes.
+You can always keep a topic as it is. We show you new search terms or a new topic before using them, and nothing in your watch list changes without your yes.
 
 ## Reading the outputs
 
@@ -153,17 +159,17 @@ No. Your call stands until you change it. The monthly check looks at it once a y
 
 ### What happens when a competitor is renamed or bought?
 
-The system notices when a company you track changes its name, is bought, or loses its website to another business. It checks the company again in the same run, so it never reports it as quiet, and stops searching a website that now belongs to someone else. The first time it checks a company, it also looks back 12 months, so a sale or a rename from before you tracked it is found too. Then, after your digest, it asks you once what to track. When a company is bought, you choose: merge it into the buyer, or keep both, linked. Your first answer becomes your setting in `configuration.md`, under Absorbed competitors. A company bought by an investor, such as a private equity fund, or by a company outside your market, is not asked about: its new owner is recorded on its profile. Nothing on your list changes without your yes. Each month, the monthly check also searches every competitor for a sale or a new name, because a sold company's own website often says nothing. Your monthly review lists them under Who owns whom, with the trend they show.
+The system notices when a company you track changes its name, is bought, or loses its website to another business. It checks the company again in the same run, so it never reports it as quiet, and stops searching a website that now belongs to someone else. The first time it checks a company, it also looks back 12 months, so a sale or a rename from before you tracked it is found too. Then, after your digest, it asks you once what to track. When a company is bought, you choose: follow the buyer instead (the two merge into one profile), follow both as one company (both profiles stay, linked), or keep following the bought company only. Your first answer becomes your setting in `configuration.md`, under Absorbed competitors. A company bought by an investor, such as a private equity fund, or by a company outside your market, is not asked about: its new owner is recorded on its profile. Nothing on your list changes without your yes. Each month, the monthly check also searches every competitor for a sale or a new name, because a sold company's own website often says nothing. Your monthly review lists them under Who owns whom, with the trend they show.
 
 ### How does the system read where a competitor is heading?
 
-Through stories. A story is several signals from one company towards one thing, over weeks or months. A company may first write about a problem buyers have, then show a webinar on it, then ship a feature that solves it. Each of those is a step. The system links each new signal to its story on the competitor's profile. You and your readers see a story only once it has three steps, on the profile under 🧵 Stories, and as one line under each new step in your digest. After your digest, a new story is named once, and you can say it is not a story. Your monthly review lists the stories that built that month, first those that several competitors tell. A story never changes a threat score. Details are in rules/analysis-rules.md §2.10.
+Through stories. A story is several signals from one company towards one thing, over weeks or months. A company may first write about a problem buyers have, then show a webinar on it, then ship a feature that solves it. Each of those is a step. The system links each new signal to its story on the competitor's profile. You and your readers see a story only once it has three steps, on the profile under 🧵 Stories, and as one line under each new step in your digest. When a second competitor takes steps towards the same thing, it joins that story the same week. Each story also keeps one file in your data folder, the story list, with its competitors and three short lines on what happened, what to watch and what it means for you. The Stories page shows that list. After your digest, a new story is named once, and you can say it is not a story. Your monthly review lists the stories that built that month, first those that several competitors tell. A story never changes a threat score. Details are in rules/analysis-rules.md §2.10.
 
 ### Does a quiet edition mean a quiet market?
 
 Not necessarily. Before every weekly digest and monthly review, the system checks its own search. It checks that it searched the right places and found enough to choose from. When the search fell short, the candidate sheet's status says so, the suggestions after the digest name the fix, and a monthly review also notes it in the edition. A quiet market is reported only after that check passes.
 
-When the market stays quiet for two digests in a row, the digest still says so, and the suggestions after it propose one change: run less often, or widen the watch with a source for a topic or more competitors. You choose, or keep things as they are. Set it to one digest in `configuration.md`, under Quiet digests before a proposal.
+When the market stays quiet for two digests in a row, the digest still says so, and the suggestions after it propose one change: also watch the official pages of a topic, name more competitors, such as ones your sales team meets, or send the digest less often, such as every two weeks. You choose, or keep things as they are. Set it to one digest in `configuration.md`, under Quiet digests before a proposal.
 
 ## Sharing with your team
 
@@ -171,9 +177,30 @@ When the market stays quiet for two digests in a row, the digest still says so, 
 
 The system delivers intelligence. It does not manage projects or dispatch tasks, because it does not know who does what in your company. The strongest signals say what they mean for you. The optional What's for us line can name one action with the team it suits, such as sales, product or marketing. That area takes it further. Mapping your objectives and key results (OKRs) to the teams that own them is planned, so a signal can reach the right team more precisely. Assigning work or pinging colleagues is not part of the system yet. If you need it, [open an issue](../../../issues) and tell us.
 
+### How do I share my page?
+
+Your editions live on one page in Claude, as a Claude Doc or a Claude Artifact. At first, only you can open it. Share it once, at the first edition. The message that hands over your first digest says how, in one line:
+
+1. **Open the page.** Use the page link in the message you get when your first edition is done. The page opens in Claude, in your browser or the Claude app.
+2. **Select ••• next to the page name, then Share.** The ••• sits at the top of the page, next to its name. If you see a Share button at the top instead, use it. The same ••• menu has Export, to download the page. The link icon inside the page copies the page's link, but your readers can open that link only once you have shared the page here.
+3. **Choose who can open it.** Under Who has access, pick one of these:
+   - **Anyone at [your company]**, to share inside your company. Your colleagues sign in to Claude with their work account to open it. This is the one to pick in most cases. It shows on Team and Enterprise plans. If you don't see it, your plan doesn't offer it: pick Anyone with the link.
+   - **Anyone with the link**, to also share with people outside your company, such as a partner or an agency. On Team and Enterprise plans, it shows only once an Owner of your Claude account turns on External sharing. If your page is a Claude Doc, people outside your company need a Claude account to open it. They can read it but not change it.
+4. **Copy the link.** This is the link you post with each short message.
+
+Your readers then keep the same link. Every later edition lands on this page, newest on top, so you never share it again. Each week you only paste the short version, which already holds that link, where your team talks.
+
+If you skip this step, the page stays visible to you only, and the link in your post does not open for your readers.
+
+What you see in the Share window depends on your Claude plan, and Claude can rename its buttons. If a label differs, look for the choice that matches: your company, or anyone with the link. Claude's own help: [Share artifacts](https://support.claude.com/en/articles/9547008-share-artifacts).
+
 ### Where should I share it?
 
-Sharing is not the same as publishing. The edition is published on your read layer. You then share its link where your team already talks: Slack, Microsoft Teams, Google Chat, an email digest or your intranet. Prefer a shared channel, where the people who care can find it and talk about it. Avoid a channel so busy that a weekly post gets buried. Timing matters as much as the place. Share on a day your teams have room to read. The message drafts are written for Slack, and engagement tracking reads Slack, but you can paste a draft anywhere your team talks. In many product teams, Monday and Friday are heavy with rituals and attention is low. Mid-week often works better. A post shared at the wrong moment gets pushed aside.
+Sharing is not the same as publishing. The edition is published on your read layer. You then share its link where your team already talks: Slack, Google Chat, any other chat tool, an email digest or your intranet. Prefer a shared channel, where the people who care can find it and talk about it. Avoid a channel so busy that a weekly post gets buried. Timing matters as much as the place. Share on a day your teams have room to read. The short version is written to paste anywhere your team talks. In many product teams, Monday and Friday are heavy with rituals and attention is low. Mid-week often works better. A post shared at the wrong moment gets pushed aside.
+
+### Which day should the weekly run happen?
+
+Pick a day your team is less busy, so they read the digest the day it lands. Many teams fill Monday and Friday with meetings and planning, so a post on those days gets pushed aside. Tuesday morning is a common choice: the run does its research early, you pick your three signals, and the post reaches your team with the week still ahead. After your first digest, Claude asks for the day and time and creates the scheduled task for you. To change it later, open **Scheduled** in your project.
 
 ### Nobody reacts to the post. Is it working?
 
@@ -210,14 +237,14 @@ Each layer fixes one problem, and each lives in its own files.
 | Scoring | No way to tell talk from a real threat, and more effort for your team to read | rules/analysis-rules.md, the scoring model |
 | Memory | Every signal arrives alone, and every week starts blank | Your data folder: competitor profiles and the evidence registry, per docs/data-contract.md |
 | Expression | Accurate but unread | rules/language-guidelines.md, your-workspace/voice.md, templates/ |
-| Analytics | No idea what readers do with it | skills/weekly-digest/SKILL.md, the Analytics section: reactions and replies logged after each post, when Slack is connected |
+| Analytics | No idea what readers do with it | The Digest Impact Tracker in your data folder, filled by hand for now. The weekly run logs reactions and replies only once posting is automated (skills/weekly-digest/SKILL.md, the Analytics section) |
 | Human gate | The AI decides what matters | skills/weekly-digest/SKILL.md, the gate protocol: you pick the three signals that lead each edition |
 
 About us is ordered from the most load-bearing to the most detailed, the same way the system reads it. It starts with what you are and what you are not, because every score reads against that line. Next come what you promise and where a competitor could hurt you. Together they form the lens. Then the file describes who buys, and the people inside the deal. Then it states where you are going and what you aim for this cycle, so a competitor's bet can be read as heading toward you or away. Then it lists where you lose, from real deals, not assumption, the weaknesses you defend, and your regulation coverage. It ends with the words that carry your position. Fill it in that order: an honest first section with a thin rest is worth more than a full document with a vague category.
 
 ![The repository with about-us.md open: the file starts with What we are, where you name your category and what you are explicitly not, then Core strategic value drivers. The outline on the right lists every section in reading order](media/groundline-about-us.png)
 
-about-us.md is read first: it's the lens every competitor signal gets judged through. analysis-rules.md and operating-rules.md are the rulebooks everything else follows, the first for how a signal is judged, the second for how the system runs. language-guidelines.md governs how output gets written once the rules have been applied. The template files are the concrete shapes output takes. skills-index.md ties the whole thing to the five skill files that do the work.
+about-us.md is read first: it's the lens every competitor signal gets judged through. analysis-rules.md and operating-rules.md are the rulebooks everything else follows, the first for how a signal is judged, the second for how the system runs. language-guidelines.md governs how output gets written once the rules have been applied. The template files are the concrete shapes output takes. skills-index.md ties the whole thing to the seven skill files that do the work.
 
 ## Known risks
 

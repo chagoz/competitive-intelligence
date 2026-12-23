@@ -1,0 +1,75 @@
+# Runs every repo check on each pull request to main and on each push to main.
+# The checks, this workflow and the ticket tests always come from main (base/);
+# the pull request's files (pr/) are only read. docs/checks.md explains each line.
+name: checks
+
+on:
+  pull_request_target:
+    branches: [main]
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out main, where the checks come from
+        uses: actions/checkout@v4
+        with:
+          path: base
+          persist-credentials: false
+
+      - name: Check out the files to check
+        uses: actions/checkout@v4
+        with:
+          path: pr
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+
+      - name: List changed files from the API (pulls/<n>/files)
+        id: files
+        if: github.event_name == 'pull_request_target'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          NUMBER: ${{ github.event.pull_request.number }}
+        run: python3 base/scripts/pr-context.py files "$REPO" "$NUMBER" changed.txt
+
+      - name: Read the 'Ticket:' line of the pull request body
+        id: ticket
+        if: github.event_name == 'pull_request_target'
+        run: python3 base/scripts/pr-context.py ticket "$GITHUB_EVENT_PATH"
+
+      - name: Check the rule lines for changed operator text
+        if: github.event_name == 'pull_request_target' && steps.files.outputs.tests_pr != 'true'
+        run: python3 base/scripts/pr-context.py rules "$GITHUB_EVENT_PATH" changed.txt
+
+      - name: Run the checks on a build pull request
+        if: ${{ !cancelled() && github.event_name == 'pull_request_target' && steps.files.outcome == 'success' && steps.files.outputs.tests_pr != 'true' }}
+        env:
+          TICKET: ${{ steps.ticket.outputs.slug }}
+          MISSING: ${{ steps.ticket.outputs.missing }}
+        run: |
+          if [ -n "$TICKET" ]; then
+            python3 base/scripts/run-checks.py --base base --pr pr --changed changed.txt --ticket "$TICKET"
+          elif [ "$MISSING" = "true" ]; then
+            python3 base/scripts/run-checks.py --base base --pr pr --changed changed.txt --ticket-missing
+          else
+            python3 base/scripts/run-checks.py --base base --pr pr --changed changed.txt
+          fi
+
+      - name: Run the checks on a test-writer pull request (only ticket tests changed)
+        if: github.event_name == 'pull_request_target' && steps.files.outputs.tests_pr == 'true'
+        env:
+          SLUG: ${{ steps.files.outputs.slug }}
+        run: python3 base/scripts/run-checks.py --base base --pr pr --changed changed.txt --tests-pr --ticket "$SLUG"
+
+      - name: Run the checks on a push to main
+        if: github.event_name == 'push'
+        run: python3 base/scripts/run-checks.py --base base --pr pr

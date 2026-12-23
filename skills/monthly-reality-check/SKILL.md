@@ -16,7 +16,7 @@ Route before reading anything else.
 - **Anything else, including any case not clearly one of the above:** treat it as still at the gate and ask. Ambiguity never resolves toward writing.
 - Neither state exists at all: this is a **research run**. Go to Phase 1.
 
-**Cadence lives in `configuration.md`, not here.** The research pass fires as a scheduled task and stops at the gate. The operator returns to the same conversation to confirm the top three, and the write run happens in the same thread.
+**Cadence lives in `configuration.md`, not here.** The research pass fires as a scheduled task and stops at the gate. The operator returns to the same conversation to confirm the learnings that lead the review, three or fewer in a thin month, and the write run happens in the same thread.
 
 **If `configuration.md` records a cadence that does not match how this run was triggered**, say so in the first line of the run, propose the corrected line, and write it once the operator confirms.
 
@@ -38,16 +38,21 @@ Route before reading anything else.
 - `evidence-registry.md` for source types, priorities and cadences. **Addresses are not in this file.** They live in the Evidence Registry
 - `watch-list.md`, for the topic questions
 - `configuration.md` for the Data table (Competitor Profiles, Evidence Registry, Competitor Employee List, the monthly review's location), the read layer, the Slack channel and the CRM lost-deal field names
+- The competitor profiles, by part only: the parts the profile reading map names for a monthly run (`operating-rules.md` §11, Reading profiles), through `scripts/read-profiles.py --run monthly`. Never search the profile files for other parts. A profile the run changes is read whole when its write plan line is written (same section).
 
 **Do not read the writing files in this phase.** `monthly-review-template.md` and `language-guidelines.md` Part 3 are read in Phase 2, next to the work they govern.
 
-**If a configuration value is missing, unconfirmed, or does not match the workspace:** find the object through the Data table in `configuration.md`, per `operating-rules.md` §11, show what you found, and ask the operator to confirm before writing anything. If the data folder, the path or the Notion title does not resolve, stop and name the field in `configuration.md` and the exact value you tried, rather than running thin on a missing resource. **Change `configuration.md` only after the operator confirms in chat**, per `operating-rules.md` §11. **Resolve every store before research**, per `operating-rules.md` §11. It says how to check each store's shape, and what a missing, misshaped or empty store stops.
+**Data in the Claude project.** When the data folder lives in the Claude project, its files are not on disk, so a script cannot open them there. Before each script this skill runs, copy the files it reads to a local working folder with the project's read tool. Run the script there. Write each data file it changes back through the project, then read it back. A page it draws is published from that local copy. A script, a page rebuild or a publish is never skipped because the files are not on disk (`operating-rules.md` §11, Data in the Claude project).
+
+**First, bring the store up to date.** Before reading any profile, run `python3 scripts/migrate-profiles.py <data folder>/profiles --write`, without asking and without a message to the operator (`operating-rules.md` §9, Old names after an update). Before any republish of the Claude profiles page, run `scripts/page-version.py` on the saved page. When it says OLD, rebuild the page with `scripts/render-profiles.py`, run the parity check on every view of the new file, and publish it to the same address only when every view passes; otherwise keep the old page and note it in the run record only (`operating-rules.md` §11). In the write pass, on a Claude Artifact, run `scripts/page-version.py` the same way on the saved digest page and the saved Stories page, every run, whether or not this run adds to them. When it says OLD, run `python3 scripts/refresh-page.py <saved page> <page.html>`: on REFRESHED, publish the new file to the same address first, then add this run's edition or stories to it as usual; on KEPT, keep the old page, add to it as usual and note the reason in the run record only. Send no message to the operator about either.
+
+**If a configuration value is missing, unconfirmed, or does not match the workspace:** find the object through the Data table in `configuration.md`, per `operating-rules.md` §11, show what you found, and ask the operator to confirm before writing anything. If the data folder is missing or not built yet, stop before research with the message in `operating-rules.md` §11, A skill run before the data folder is built: it tells the person to write `run competitive digest`, which builds the folder, or to finish setup first when a setup document is missing. Only the weekly digest builds it, never this skill. If a path or the Notion title does not resolve in a folder that is built, stop and name the field in `configuration.md` and the exact value you tried, rather than running thin on a missing resource. **Change `configuration.md` only after the operator confirms in chat**, per `operating-rules.md` §11. **Resolve every store before research**, per `operating-rules.md` §11. It says how to check each store's shape, and what a missing, misshaped or empty store stops. A `TO FIX` line from `scripts/check-data.py` never stops the run. It names one fault in new content and its fix, such as a new profile row with no read date. Keep each one for the improvement matrix at the end of the run.
 
 **Check for updates once the stores resolve**, per `operating-rules.md` §12, reading the last run's installed version from the newest earlier weekly, flash or monthly run record that has an Installed version line (`docs/data-contract.md`, Run memory). When an update line or an update note is due, it opens the run's first message, above everything else. Otherwise nothing about updates shows. The check never stops the run, asks nothing, and writes only this run record's Installed version line, once any due note has shown, or with the Log when no note was due.
 
-**Keep the run record**, per `operating-rules.md` §11, Run memory, and `docs/data-contract.md`, Run memory: create `runs/[date]-monthly.md` when research starts, with its first line; add Progress as research goes; add Asked once the gate closes and the follow-ups are answered; add Log last, after Step 7 of Phase 2, or at the end of the write pass when Step 7 has nothing to move or no answer, so the archive answer sits under Asked and what moved under Log. Kind is `monthly`. Read each addition back. Nothing about it shows in a message.
+**Keep the run record**, per `operating-rules.md` §11, Run memory, and `docs/data-contract.md`, Run memory: create `runs/[date]-monthly.md` when research starts, with its first line; add Progress as research goes; add Asked once the gate closes and the follow-ups are answered; add Log last, after Step 7 of Phase 2, or at the end of the write pass when Step 7 has nothing to move or no answer, so the archive answer sits under Asked and what was archived under Log. Kind is `monthly`. Read each addition back. Nothing about it shows in a message.
 
-**Read what is already answered** before any decision: Your answers in `configuration.md` (an Old names line, a Keep as is line on a company) and Not competitors in `competitor-list.md`, per `docs/data-contract.md`, Run memory. An answered question is not asked again.
+**Read what is already answered** before any decision: Your answers in `configuration.md` (a Keep as is line on a company) and Not competitors in `competitor-list.md`, per `docs/data-contract.md`, Run memory. An answered question is not asked again.
 
 On the Notion backend, if any edit fails with "can't edit page on block with an archived ancestor," stop and flag it. Do not silently write elsewhere. This usually means the title matched more than one page and the wrong one got confirmed. On the files backend, the same rule holds for a path that resolves to more than one file.
 
@@ -69,7 +74,7 @@ Source types by priority order: Critical every cycle without exception, High unl
 
 Apply the recency filter per §2.1. Apply source honesty tags to every claim, origin and certainty, with a link when available. **Check the incentivized flag before citing any review count**; a vendor-solicited base is Self-declared, not Independent.
 
-**Date traps.** Read the body dateline, not the page header. A "last updated" line on a review site is a page refresh. A review-site modified date is a CMS artifact and sort order is not reliably chronological. An image upload path is not a publication date.
+**Date traps.** Read the body dateline, not the page header. A "last updated" line on a review site is a page refresh. A review-site modified date is a CMS artifact and sort order is not reliably chronological. An image upload path is not a publication date. Each one met this month is listed in the working record, under Dates to read with care.
 
 ### Step 3, the topic pass
 
@@ -93,11 +98,13 @@ Each buyer archetype in `about-us.md` carries a key friction evidenced from real
 
 ### Step 6, corporate events and bets
 
-**Corporate events, §2.5.** Funding, acquisition, partnership, integration, senior hire, ownership change and positioning changes are captured on the profile's Signal history table, typed, with an empty Grade. The recency filter applies to the reporting of an event, not to the event itself, so an older event is legitimate standing evidence with its own date. Every company, every group, is also searched by name with "acquired", "merged" and "renamed" over the period set in Step 1, from the end of the last monthly check's period when one was missed, since a sold company's own website often says nothing. A company with no Identity look-back row in the Evidence Registry gets the one-time 12-month look-back here (`analysis-rules.md` §2.2.3), and the run adds that row, dated, with what it found.
+**Corporate events, §2.5.** Funding, acquisition, partnership, integration, senior hire, ownership change and positioning changes are captured on the profile's Signal history table, typed, each with Talk or Implement judged per §2.5: Implement when it is in effect, Talk when it is announced for later, Positioning as Talk. The recency filter applies to the reporting of an event, not to the event itself, so an older event is legitimate standing evidence with its own date. Every company, every group, is also searched by name with "acquired", "merged" and "renamed" over the period set in Step 1, from the end of the last monthly check's period when one was missed, since a sold company's own website often says nothing. A company with no Identity look-back row in the Evidence Registry gets the one-time 12-month look-back here (`analysis-rules.md` §2.2.3), and the run adds that row, dated, with what it found.
+
+**Threat on a new row.** A new Signal history row typed Signal or Event carries the threat this review gave the signal, in its Threat cell, as in the weekly digest (`skills/weekly-digest/SKILL.md`, Step 7). A signal the review did not score leaves the cell empty, and no older row gets one.
 
 **Stories, §2.10.** Every new Signal history row is linked to its story, or to none, as in the weekly digest (`skills/weekly-digest/SKILL.md`, Step 7), and a webinar, a summit, a demo day, a launch event or a talk at a conference is typed Event. The monthly review reads every profile, so it also links older rows a weekly run left unlinked, when they are clearly steps of one story. A story read here feeds the bets reading: three steps towards one thing are evidence of direction.
 
-**Bets, §2.8.** Where a signal shows a competitor's direction, record a bets reading on the profile. Bets reading shows on group 1 profiles by default, and a user setting extends it to all groups: evidence class, conviction, and distance from us measured against the directions and non-goals in `about-us.md`. All three tags or the bet is excluded rather than shown partial. Where our own direction is silent, log the silence for Product rather than guessing. A bet landing on one of Product's open questions is flagged, not scored. **An excluded bet is recorded as excluded**, because a competitor whose direction cannot be evidenced is a finding about that competitor.
+**Bets, §2.8.** Where a signal shows a competitor's direction, record a bets reading on the profile, one item per bet in the stored form of `competitor-profile-template.md` (Bets reading). Bets reading shows on group 1 profiles by default, and a user setting extends it to all groups: evidence class, conviction, and distance from us measured against the directions and non-goals in `about-us.md`. All three tags or the bet is excluded rather than shown partial. Where our own direction is silent, log the silence for Product rather than guessing. A bet landing on one of Product's open questions is flagged, not scored. **An excluded bet is recorded as excluded**, because a competitor whose direction cannot be evidenced is a finding about that competitor.
 
 ### Step 7, the rest of the research pass
 
@@ -109,21 +116,26 @@ Each buyer archetype in `about-us.md` carries a key friction evidenced from real
 
 **The market lens, §2.6.** A reading pass over evidence already collected, never its own scan. Five inputs: group 5 platforms and where their offer intersects ours, regulatory movement itself, unattributed losses read as buyer behaviour, who owns whom (the sales, mergers and renames found in Step 6), and prospect-named companies we do not track.
 
-**Stories that built, and market stories.** List the visible stories that gained a step this month, with no Not a story line under Your answers in `configuration.md`. Then compare story names across companies: the same story, by name or plainly the same goal, on two or more companies is a market story when it is visible on at least one of them and has two steps or more on each. When two companies tell it under two names, both take the name of the company whose first step is oldest, through the write plan. Record the count in the run record's Log as one line: `Market stories: [N]: [story name] ([companies]); ...`, or `Market stories: 0`. This count is what tells, over the next months, whether stories across companies are common enough to need a home of their own.
+**Stories that built, and market stories.** List the visible stories that gained a step this month, with no Not a story line under Your answers in `configuration.md`. Then compare story names across companies: the same story, by name or plainly the same goal, on two or more companies is a market story when it is visible on at least one of them and has two steps or more on each. When two companies tell it under two names, both take the name of the company whose first step is oldest, through the write plan, and the two records in the story list become one, under that name, with every competitor of both (`templates/story-template.md`). Record the count in the run record's Log as one line: `Market stories: [N]: [story name] ([companies]); ...`, or `Market stories: 0`. The count is a log only: the story list already holds every market story.
 
-Build the Theme Watch activity matrix in two blocks that never merge. Block one, our theme watches in the order `about-us.md` lists them. Block two, observed in the market, not ours, labelled as such. No promotion rule. The since-last-cycle column is read off the previous edition; nothing new is stored.
+Build the Theme Watch activity matrix in two blocks that never merge. Block one, our theme watches in the order `about-us.md` lists them. Block two, observed in the market, not ours, labelled as such. No promotion rule. The since-last-cycle column is read off the previous edition (New signal when no earlier edition holds the theme); nothing new is stored. Score every active row and store its score and Talk or Implement in its Reading cell, Talk or Implement only when all its signals agree (`analysis-rules.md` §3, `monthly-review-template.md`, The Theme Watch activity matrix). A theme the run could not read is not a row: it is a gap line under the table, and unread themes that share a reason share one line ("Not scanned, no web search this run: Approval workflow, Pricing."). Write Stories that built and Who owns whom in their stored line forms (`monthly-review-template.md`, Section 4).
 
 ### Step 8, profile writes, through the write plan (§9)
 
 Every discovery is one line in the write plan (§9), run at the end of this research pass, before and independently of the gate:
 
-- The changelog at the top, with what changed and when
-- The relevant evidence table row, not only a new Signal history line
-- The positioning block, if the descriptor or boilerplate moved
+- What changed, as items with their threat, at most three, then the threat line (`competitor-profile-template.md`, The item)
+- The evidence as an item in What they claim or What they actually do, not only a new Signal history line
+- Each reality check as an item: the question with a question mark, what we found, the verdict, origin and certainty, sources and the Read date
+- Each new Signal history row with its Read date and Title in the last two columns
+- The Deals lost field, from the lost-deal pull, when a lost-deal source is connected; Real threat only on a real shift
+- The positioning block, if the descriptor or boilerplate changed
 - The Signal history table, for any corporate event or positioning change, with each row's Story cell
 - Each `Story: [name]` row in the Evidence Registry for a story that gained a step (`docs/data-contract.md`, Run memory)
+- The story list, for each story that became visible, gained a step or turned quiet, as in the weekly digest (`skills/weekly-digest/SKILL.md`, Step 7)
 - The bets reading, where one is now evidenced or now excluded
 - The Talk/Implement property, if the evidence changes the picture
+- Each Signal history row not graded yet, graded once: `scripts/check-data.py` names older ones as a `TO GRADE` line and newer ones as a `TO FIX` line that asks for Talk or Implement, and when the check is done by reading, the run finds them the same way. The run judges each row by §2.5 from its own text and source, writes Talk or Implement in the cell, and gives the plan line a one-line reason the operator can check, such as "Implement: customers already use the connector, per its press release". No other cell of the row changes. A row whose text cannot tell is Talk, with that reason
 - Latest signal on, Latest signal and Latest signal graded, from the latest signal (`competitor-profile-template.md`, The profiles hub)
 - Last updated
 
@@ -155,7 +167,7 @@ Open with the period and blind-spot line from Step 1; when fewer than five score
 Then, only when not empty, two short blocks (an empty block is not shown):
 
 - **Registry and record corrections made**: it asks nothing, so the sheet shows only a count on its Details line, and the list sits in the run record's Log. Rows of Source type `System check` are never corrected, merged or dropped as broken sources.
-- **What this run learned**: it asks something, but not the pick, so it never sits on the sheet. It comes after the gate, as rows of the improvement matrix (`templates/operator-message-blocks.md`), after the recheck and the score lines. Each row in plain words: what was noticed and what to confirm or change (internally: configuration deltas). When the store still uses old names from before an update, one row offers to rename them, worded and run as in `operating-rules.md` §9, Old names after an update; a yes runs in the write pass, before any profile is republished. A tracked company whose identity changed (`analysis-rules.md` §2.2.3) is asked about in its own message after the gate, worded as in the weekly digest's reference changed decision. The answers run in the write pass, before profiles are republished, and a first merge or keep both answer is also written to Absorbed competitors in `configuration.md`, with the changed line shown.
+- **What this run learned**: it asks something, but not the pick, so it never sits on the sheet. It comes after the gate, as rows of the improvement matrix (`templates/operator-message-blocks.md`, under its monthly title), after the recheck and the score lines. Each row in plain words: what was noticed and what to confirm or change (internally: configuration deltas). When the store still uses old names from before an update, one row offers to rename them, worded and run as in `operating-rules.md` §9, Old names after an update; a yes runs in the write pass, before any profile is republished. A tracked company whose identity changed (`analysis-rules.md` §2.2.3) is asked about in its own message after the gate, worded as in the weekly digest's reference changed decision. The answers run in the write pass, before profiles are republished, and a first merge or keep both answer is also written to Absorbed competitors in `configuration.md`, with the changed line shown. `TO FIX` lines of the same kind merge into one row of the improvement matrix. That row counts them and names each file and row or item. When the list is long, it folds to one counted line, per M17. No fault is left out. The matrix keeps at most eight rows, per M15. The action is the fix. What it improves is the page that shows that file. The time is "Under 5 min", in plain text. A `TO FIX` line never stops the run.
 
 **Order is mechanical, by threat score, highest first.** Equal scores follow the order in the weekly digest's Step 9: the lower group number first, a finding that names no competitor after the companies, then Implement before Talk, then the newest event date, then the company name, A to Z. That order is not a recommendation. Do not mark any candidate as recommended, preferred, or the obvious three. Do not present a pre-selected set for approval.
 
@@ -167,20 +179,20 @@ If fewer than five scored learnings survive, the sheet's first line says so as a
 
 **Weaker learnings are shorter, never hidden**. At least three learnings always show all six fields. A learning beyond those three that is weak shows one line: the learning, its score, and why it is weak (Low threat, a date or identity not confirmed, or one self-declared source with no link). It stays pickable on the same footing, and its full fields show when the operator asks.
 
-**The sheet ends on the pick question**, after the blocks: "🎯 Which three lead the [month] review? Any three, folded ones included. Reply with three letters." with the line *No answer: nothing is written. The sheet waits for you.* With three or fewer learnings, the question is instead "🎯 Keep these [n] for the [month] review?", with **A.** Yes, these [n] *(suggested)* · **B.** Something is missing: name it, and the same no-answer line. Corporate events on the sheet count as learnings here.
+**The sheet ends on the pick question**, after the blocks: "🎯 Which three lead the [month] review? Any three, folded ones included. Reply with three letters." with the line *No answer: nothing is written. The sheet waits for you.* With three or fewer learnings, the question is instead "🎯 Keep these [n] for the [month] review?", with **A.** Yes, these [n] · **B.** Something is missing: name it, and the same no-answer line. Corporate events on the sheet count as learnings here.
 
 **The gate protocol.** Present the sheet and wait.
 
-**The gate closes on one condition only: the skill has restated exactly three learnings, and the operator has agreed to that restatement.** Nothing else counts as confirmation.
+**The gate closes on one condition only: the skill has restated the learnings that lead the review, and the operator has agreed to that restatement.** That is the [n] the operator picked, or in a thin month the one or two the operator kept: a thin month closes the gate with fewer than three, and nothing is added to make up the count. Nothing else counts as confirmation.
 
-- **Partial agreement** ("the first two are good"): still at the gate. Restate the full three with the settled two fixed and the third named as open, then ask the single question that resolves it.
-- **Modification** ("swap the third for the Groundline ownership finding"): apply it, restate the resulting three, and treat a plain yes as confirmation. Do not return to research.
+- **Partial agreement** ("the first two are good"): still at the gate. Restate the whole set with the settled ones fixed and any still open named as open, then ask the single question that resolves it. When the operator wants to keep only the settled ones, they are the set: nothing is added to fill a slot.
+- **Modification** ("swap the last one for the Groundline ownership finding", or "drop the second"): apply it, restate the resulting set, and treat a plain yes as confirmation. Do not return to research.
 - **Silence or an unrelated reply**: still at the gate.
 - **Anything unclear**: still at the gate. Ask. Never read ambiguity as confirmation.
 
 **Ask at most one question per turn, the one that actually blocks progress.** Everything else becomes a default you have chosen, stated in one line each and flagged as changeable.
 
-**After the three are agreed, the direct recheck comes as its own message**, never on the sheet, so the pick stays the sheet's one question. Header 🔁, the bold point ("[N] direct competitors are due for a recheck. Keep them direct?"), one numbered line per entry from Step 7 with its reason, then **A.** Keep them direct *(suggested)* · **B.** Move one: reply with its number and where, and the line *No answer: they stay direct, and this is asked again next month.* When Step 7 was skipped, its one skip line shows here instead. A keep on a call restamps the call's date. A keep on a proposed move down records the entry as the operator's call, dated that day. A move names the new group. Each answer runs in the write pass: the group 1 entry in `competitor-list.md` is updated, with one Corrections log line for a move. No answer changes nothing.
+**Once the learnings are agreed, the direct recheck comes as its own message**, never on the sheet, so the pick stays the sheet's one question. Header 🔁, the bold point ("[N] direct competitors are due for a recheck. Keep them direct?"), one numbered line per entry from Step 7 with its reason, then **A.** Keep them direct · **B.** Move one, the line "To move one, reply with its number and the new group.", and the line *No answer: they stay direct, and this is asked again next month.* When Step 7 was skipped, its one skip line shows here instead. A keep on a call restamps the call's date. A keep on a proposed move down records the entry as the operator's call, dated that day. A move names the new group. Each answer runs in the write pass: the group 1 entry in `competitor-list.md` is updated, with one Corrections log line for a move. No answer changes nothing.
 
 **A proposed threat score change waits for the operator's yes**. It is listed after the recheck, one line per company with the change and its reason, each answered yes or no. Only a yes sets the score, in the write pass; no answer leaves it unchanged and the proposal stays in the Group rationale.
 
@@ -192,9 +204,9 @@ Do not write the monthly review. Do not draft Slack options. Not in any permissi
 
 ## Phase 2, write, once the gate has closed
 
-### Step 1, restate the confirmed three. First, before anything else.
+### Step 1, restate the confirmed learnings. First, before anything else.
 
-Open the write run by restating the three confirmed learnings, in one line each, exactly as agreed.
+Open the write run by restating the confirmed learnings, however many were agreed, in one line each, exactly as agreed.
 
 This is the mis-route check. If the routing read the conversation wrongly, or a modification was applied that the operator did not intend, it is visible now, before a page exists.
 
@@ -218,11 +230,15 @@ A version cannot be produced without opening the file, and it catches the failur
 
 ### Step 3, write the monthly review
 
-One page per month, never a pair of sibling pages. It holds the three things and the key learnings, the market lens section, and the working record inside a toggle. Structure: `monthly-review-template.md`. Voice: `language-guidelines.md` Part 3.
+One page per month, never a pair of sibling pages. It holds the learnings to remember, headed by their count, the market lens section, and the working record inside a toggle. With one learning it is shown once, in full, in the lead section, with no key learning section repeating it. Structure: `monthly-review-template.md`. Voice: `language-guidelines.md` Part 3.
 
 The opening context states the window, with both dates, as Section 1 of the template sets: `Covers 1 November 2026 to 30 November 2026, calendar month.` The check script fails a review without it.
 
-The working record carries what did not make the cut: the two unselected candidates with their reasoning, the lost-deal table, the direct competitors to recheck with the operator's answers, the Theme Watch matrix, coverage gaps, date traps found, and corrections made.
+The working record carries what did not make the cut, in its parts: Lost deals in the period, Direct competitors to recheck with the operator's answers, the Theme Watch activity matrix, Not kept this month (the candidates the gate did not keep, each with why), Follow-ups closed, Registry and record corrections, Dates to read with care, and What this month did not read.
+
+The working record is written for the reader, in plain words. Each part name stands alone on its line, Lost deals in the period included; a lost-deal table may follow it directly. Each item is a bold title on its own line, never a bullet, then one or two plain lines saying what is known and why. No labels that weigh a case, and no names of research steps or stores: write "The filing has no date, so it can't be placed in November", never the step that found it. Structure: `monthly-review-template.md`, Section 7.
+
+A part with nothing to show this month is left out of the working record, with no line saying it is empty. Each thing appears once, under the part that explains it best, and a second reason goes in its lines. A source or input that was not read is named once, under What this month did not read, and the parts it would have filled, such as Lost deals in the period or Direct competitors to recheck, are left out that month. A source already named in the Theme Watch gap line under the table is not named again under What this month did not read.
 
 ### Step 4, pre-flight. Against the payload.
 
@@ -232,28 +248,28 @@ If any item is unchecked, the document is not finished.
 
 ### Step 5, write and read back
 
-Write the review as a new dated file in its configured location, then publish it to each configured read layer, per `operating-rules.md` §11. When no read layer is set yet and the operator chose to share, ask for it first, per Choosing a read layer in §11; until it is set, show the review in the conversation and publish nothing. **Publishing, per read layer:**
-1. Draw the review from the one source file through that read layer's adapter (`templates/read-layer-adapters.md`): formatting changes, content never does. The yellow highlight, the source blocks and the working record toggle are drawn there, never written per surface.
-2. Find the monthly review's index in the Read layer addresses collection and publish the review under it, adding it to the top of the index; create the index only when the collection has none for this read layer. On a Claude Doc the index is the output's one doc: republish the review into it, on top, and keep the earlier ones below it, per `templates/read-layer-adapters.md`. On a Claude Artifact the index is the output's one page: add the review as one more view, per Adding an edition on a Claude Artifact in `operating-rules.md` §11. When the page already holds this month's review, the run stops there and publishes nothing. Never create a new page for a review: a new page is visible to its owner only, and readers would hit a sign-in wall.
-3. Append one Read layer addresses row for the review, and one for the index when it was just created. When this step just created the output's page on a Claude Doc or a Claude Artifact, ask the operator to share it, per Sharing a Claude page in `operating-rules.md` §11. At the first share, that ask is part of the confirmation, per After the pick in §11, and is not sent again.
-4. Read the published review back and run the weekly digest's check script in parity mode against the source (`skills/weekly-digest/digest_check.py`, command below). On a Claude Doc, check only the newest review: the part of the doc above the first line that opens with "Earlier edition". On a Claude Artifact, check only the new review's view: add `--view` with its view key. A FAIL is fixed on that read layer before the link is handed over.
+Write the review as a new dated file in its configured location, then publish it to each configured read layer, per `operating-rules.md` §11. When no read layer is set yet, or it is `none` (only here), show the review in the conversation and publish nothing: where editions live is asked once, after the first weekly digest's pick, per Choosing a read layer in §11, never here. **Publishing, per read layer:**
+1. Draw the review from the one source file through that read layer's adapter (`templates/read-layer-adapters.md`): formatting changes, content never does. The yellow highlight, the source blocks and the working record toggle are drawn there, never written per surface. On a Claude Artifact, check the drawn page before publishing it: `python3 scripts/check-pages.py [page file] --view [view key]` for each new or changed view (`docs/design-system.md`, R1 to R4 and R7). A view that fails is redrawn with the page kit's components, never published as it is, and never fixed by adding a style of its own.
+2. Find the monthly review's index in the Read layer addresses collection and publish the review under it, adding it to the top of the index; create the index only when the collection has none for this read layer. On a Claude Doc the index is the output's one doc: republish the review into it, on top, and keep the earlier ones below it, per `templates/read-layer-adapters.md`. On a Claude Artifact, weekly digests, flash reports and monthly reviews share one page: when the collection has an `index` row on this read layer for any of the three, that row's page is the index, and the run appends this output's own `index` row with the same address if it has none. The page is created only when none of the three has one. Add the review as one more view, per Adding an edition on a Claude Artifact in `operating-rules.md` §11. When the page already holds this month's review, the run stops there and publishes nothing. Never create a new page for a review: a new page is visible to its owner only, and readers would hit a sign-in wall.
+3. Append one Read layer addresses row for the review, and one for the index when it was just created or, on a Claude Artifact, just reused from another kind of edition. Only when this step just created the page on a Claude Doc or a Claude Artifact, ask the operator to share it, per Sharing a Claude page in `operating-rules.md` §11, once per page.
+4. Read the published review back and run the weekly digest's check script in parity mode against the source (`skills/weekly-digest/digest_check.py`, command below). On a Claude Doc, check only the newest review: the part of the doc above the first line that opens with "Earlier edition". On a Claude Artifact, check only the new review's view: add `--view` with its view key. Then check the same view against the page rules: `python3 scripts/check-pages.py [page] --view [view key]` (`docs/design-system.md`, R1 to R4 and R7); an older edition keeps the form it was published with. Where the script cannot be run, check the view against R1 to R4 and R7 by reading it, and say so in one Log line of the run record. A FAIL is fixed on that read layer before the link is handed over: fix the page. Never edit the operator's data, the source file, to make a check pass. When the page draws the source faithfully and the check still fails, keep the data as it is, publish and hand over the link. Write the failing check line in one Log line of the run record.
 5. Hand the operator the link to the review on each read layer. The post options link that same address.
 
 **Read every write back before calling it done**, the file and the published review. On Notion this is mandatory: Notion markdown fails silently, so inspect any toggle, callout, table or chip in the returned markdown. After a write that coincided with a connection warning or a timeout, read back before retrying; a reconnect can land the same write twice.
 
 ### Step 6, distribution
 
-Draft 3 post options for the review, named after the tool where readers get pinged, same mechanism as the digest: three angles, the 💬 line in the Short message intent from `configuration.md`, and the intent line under the options, per `slack-message-template.md`. Each option links the review on the read layer chosen in `configuration.md`, never the data folder, and log a Digest Impact Tracker row with the channel. Do not auto-post. A monthly document with no distribution does not get read, which is why this step is not optional, unless `configuration.md` sets where readers get pinged to `none`: then skip the options and the tracker row.
+Draft 3 post options for the review, named after the tool where readers get pinged, same mechanism as the digest: three angles, the 💬 line in the Short message intent from `configuration.md`, and the intent line under the options, per `slack-message-template.md`. Each option links the review on the read layer chosen in `configuration.md`, never the data folder. The Digest Impact Tracker waits until posting is automated, as for the digest. Do not auto-post. A monthly document with no distribution does not get read, which is why this step is not optional, unless `configuration.md` sets where readers get pinged to `none`, or the read layer is `none` (only here) or not set yet: then skip the options, as the weekly digest's Step 6 does, since there is no page to link.
 
 ### Step 7, archive what is past the window
 
-Last, after distribution, move what is older than the Archive window in `configuration.md` Settings to `archive/`, per `docs/data-contract.md`, Archive. When the data folder is on disk and the script is installed, run `python3 scripts/archive-data.py [data folder] --months [window] --out [scratch folder]`; otherwise, in a Claude project or on Notion, list the same parts by reading. Nothing to move: say nothing. Otherwise show one decision block (`templates/operator-message-blocks.md`) and wait. Its first two lines are the script's first two lines, with the archive folder named by its path. The Read more link is built like the weekly digest's, from the System repository address in `configuration.md`. On Notion, both messages name the Archive page instead of the folder.
+Last, after distribution, move what is older than the Archive window in `configuration.md` Settings to `archive/`, per `docs/data-contract.md`, Archive. When the script is installed, run `python3 scripts/archive-data.py [data folder] --months [window] --out [scratch folder]`, on the local working folder when the data lives in the Claude project (Data in the Claude project, above). On Notion, or when the script is not installed, list the same parts by reading. Nothing to move: say nothing. Otherwise show one decision block (`templates/operator-message-blocks.md`) and wait. Its first two lines are the script's first two lines, with the archive folder named by its path. The Read more link is built like the weekly digest's, from the System repository address in `configuration.md`. On Notion, both messages name the Archive page instead of the folder.
 
 ```
 📦 **Move old history to the archive?**
 12 past editions, 40 profile signals and 9 profile notes, all from before 8 June 2026. They go to competitive-intelligence/archive/. Nothing is deleted.
 
-- **A.** Move *(suggested)*
+- **A.** Move
 - **B.** Not now
 
 *No answer: nothing moves, and this is asked again next month.* [Read more]([System repository]/blob/main/docs/faq.md#what-happens-when-history-is-archived)
@@ -290,7 +306,7 @@ Real failures from past runs. Each one looked reasonable at the time.
 
 ## Check script
 
-Run the script on the page before the write. It checks shape only, the window line included. PASS means the shape is complete, not that the content is right.
+Run the script on the page before the write. It checks shape only, the window line and the lead section included: its heading follows the count of numbered items, with one learning the learning is shown once, in full, in the lead section, and the working record's part names stand alone, each item is a bold title then one or two plain lines, and no old part name or method word is left. PASS means the shape is complete, not that the content is right.
 
 ```python
 import re, sys, argparse
@@ -313,7 +329,66 @@ teams = [x.strip() for x in a.teams.split(",") if x.strip()]
 for s in re.findall(r"🌟 What's for us:?\s*(.+)", t):
     m = re.search(r"\(([^)]+)\), because", s)
     need(m and (not teams or m.group(1) in teams), f"What's for us line needs 'Action (Team), because proof' with a team from the list: {s[:60]}")
-for line in t.splitlines():
+# The lead section is titled by its count: One thing to remember, Two things to remember or The three things.
+lines = t.splitlines()
+COUNT = {"One thing to remember": 1, "Two things to remember": 2, "The three things": 3}
+li = next((i for i, l in enumerate(lines) if re.match(r"^## 🎯 ", l)), None)
+name = re.sub(r"^## 🎯 ", "", lines[li]).strip() if li is not None else ""
+need(name in COUNT, f"the lead section is titled 🎯 One thing to remember, Two things to remember or The three things, not: {name or 'missing'}")
+if name in COUNT:
+    end = next((i for i in range(li + 1, len(lines)) if lines[i].startswith("## ")), len(lines))
+    lead = lines[li + 1:end]
+    need(any(re.match(rf"^\*Confirmed at the editorial gate on {D}\.( [^*]+)?\*$", l.strip()) for l in lead), "the lead section needs its grey line: Confirmed at the editorial gate on [date].")
+    items = [l for l in lead if re.match(r"^\d+\. ", l)]
+    if COUNT[name] == 1:
+        # One learning is shown once, in full, inside the lead section: no numbered summary, no key learning section repeating it.
+        need(not items, "with one learning, One thing to remember shows it in full, never as a numbered summary")
+        need(any(re.match(r"^\*\*[^*].*\*\*\\?$", l.strip()) for l in lead), "with one learning, One thing to remember holds its bold thesis line")
+        need(any(re.match(r"^(> )?\*\[[^\]]+\] .*\]\(https?://", l.strip()) for l in lead), "with one learning, One thing to remember holds its source block")
+        need(any(l.strip() and not re.match(r"^(\*|>|#|-|\d+\. |\|)", l.strip()) for l in lead), "with one learning, One thing to remember holds its prose")
+        nxt = lines[end].strip() if end < len(lines) else ""
+        need(nxt == "## 🌐 What changed in the category", f"with one learning, no key learning section repeats it: One thing to remember is followed by the market lens, not: {nxt[3:] or 'nothing'}")
+    else:
+        need(len(items) == COUNT[name], f"{name} holds {len(items)} numbered item(s), so its heading does not follow the count")
+# The Working record reads plainly: each part name stands alone, each item is a bold title then one or two plain lines.
+NEW_PARTS = ["not kept this month", "dates to read with care", "what this month did not read"]
+KEPT_PARTS = ["lost deals in the period", "direct competitors to recheck", "theme watch activity matrix",
+              "follow-ups closed", "registry and record corrections"]
+OLD_PARTS = [r"candidates? not selected", r"date traps? found", r"coverage gap(?:s)?"]  # retired names, as patterns
+METHOD = [r"\bfor:", r"\bagainst:", r"\btopic[- ]pass", r"\bidentity look-?\s?back", r"\bstanding evidence"]
+def plain(s):
+    return " ".join(s.replace("**", "").replace("*", "").replace("`", "").split()).lower()
+def label(s):
+    return plain(re.sub(r"^#+\s*", "", s.strip().rstrip("\\").strip())).rstrip(":").strip()
+wi = next((i for i, l in enumerate(lines) if re.match(r"^(?:#+\s*)?[*_]*\s*working record\b", l.strip().lower())), None)
+if wi is not None:
+    wr = []
+    for l in lines[wi + 1:]:
+        if l.strip() == "---" or l.startswith("## "):
+            break
+        wr.append(l)
+    for w in sorted({m.group(0) for pat in METHOD for m in [re.search(pat, plain("\n".join(wr)))] if m}):
+        err.append(f"the Working record is in plain words, never the method word '{w}'")
+    for para in re.split(r"\n\s*\n", "\n".join(wr)):
+        pl = [l.strip() for l in para.splitlines() if l.strip()]
+        if not pl or all(l.startswith("|") for l in pl):
+            continue
+        for l in pl:
+            if re.match(r"^[-*+] +\*\*", l):
+                err.append(f"a Working record item is a bold title on its own line, never a bullet: {plain(l)[:60]}")
+            if any(re.fullmatch(pat, label(l)) for pat in OLD_PARTS):
+                err.append(f"the Working record uses an old part name: {label(l)}")
+        titles = [l for l in pl if re.match(r"^\*\*[^*].*\*\*\\?$", l)]
+        if len(titles) > 1:
+            err.append(f"the Working record joins {len(titles)} titled items in one paragraph; each item is its own paragraph: {label(titles[0])[:60]}")
+        elif titles and pl[0] == titles[0]:
+            if label(pl[0]) in NEW_PARTS + KEPT_PARTS and any(not l.startswith("|") for l in pl[1:]):
+                err.append(f"the Working record part name stands alone on its line, its items under it: {label(pl[0])}")
+            else:
+                n = len([l for l in pl[1:] if not l.startswith("|")])
+                if n > 2:
+                    err.append(f"a Working record item is a bold title then one or two plain lines, not {n}: {label(pl[0])[:60]}")
+for line in lines:
     if re.search(r"^\*\*Bet[^*]*\*\*", line):
         need(all(k in line for k in ["Evidence class", "Conviction", "Distance"]), f"bet missing a tag: {line[:60]}")
 print("PASS" if not err else "FAIL\n- " + "\n- ".join(err))
@@ -326,4 +401,4 @@ Command: `python3 monthly_check.py page.md --teams "[team names]" --sections "[s
 
 ---
 
-*v24*
+*v43*

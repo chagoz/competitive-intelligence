@@ -32,6 +32,8 @@ If the flash centers on an adjacent, partner or emerging competitor, its trigger
 A Flash Report is named, not numbered. It does not take a digest number, and it does not
 break the weekly sequence.
 
+Its title is `Flash Report: [the question]`, with no date: the date line carries it, and the page shows it above the title. Item titles, gap lines and the What's for us callout take the stored forms of `digest-template-structure.md`.
+
 ## Voice
 
 Digest speed and directness, one notch more measured. The register is "here is what we
@@ -53,7 +55,7 @@ sits closer to the claim than in a weekly edition.
 | 9 | What is hot elsewhere | `## 💥 What is hot elsewhere` |
 | 10 | Open questions | `## 🔍 Open questions and what we could not confirm` |
 | 11 | Two closing lines | Grey italic |
-| 12 | Credits | Grey italic, including the size of the research pass |
+| 12 | Date line | Grey italic: the date, the version and the size of the research pass. No author: who ran it shows once, in the page footer (`digest-template-structure.md`) |
 
 Sections 8 and 9 are conditional. Everything else is standing.
 
@@ -89,7 +91,7 @@ in that order.
 
 **It is competitor strategy only.** No comparison to our own position, no differentiator
 framing, no implicit product pitch. The reader is being handed the shape of the market so
-they can think with it. Our own position, where it belongs at all, belongs in the "So what
+they can think with it. Our own position, where it belongs at all, belongs in the "What's
 for us" callout further down, clearly marked as our read rather than as market fact.
 
 **Three to five strategies, no more.** Fewer than three means the market is not actually
@@ -104,6 +106,31 @@ itself.
 **Close with one or two observations, not a summary.** The table already summarises. The
 paragraphs underneath should name a pattern the table cannot show on its own, for example
 that two design choices readers assume are linked are in fact independent.
+
+## What users actually say
+
+**What users actually say holds one item per competitor whose users were heard**: a bold
+title saying the point, our summary of what their reviewers and users say, then, when the
+run read one reviewer sentence worth keeping, that sentence verbatim as a quote with where it was
+said, then the source line. Stored as:
+
+```
+**<Competitor>: <the point>**\
+<Our summary, one or two sentences.>
+> "<one reviewer sentence, verbatim>"\
+> <where it was said>, <date>
+[Independent] 🟠 Reported, [<source name>](<url>), <date>.
+```
+
+The quote is their words only, copied verbatim, never shortened into a new sentence and
+never ours; the where line names the site or kind of reviewer and the date the review was
+written. An item with no verbatim sentence has no quote and no where line: the summary and
+the source line stand alone, and nothing is paraphrased into quote marks. At most one quote
+per item. A Claude page draws each item as an item (`docs/design-system.md` I1) with the
+quote (T5) after the summary and the where line under it, before the source line. On Notion
+and in a Claude doc each item is drawn from the read layer guide's own pieces (item, quote
+block, grey line), as `read-layer-adapters.md` writes it under Blocks with a drawn form of
+their own.
 
 ## Data-sufficiency gate
 
@@ -126,4 +153,4 @@ unreadable. Use dividers and bold paragraph titles for structure below H2.
 
 ---
 
-*v8*
+*v12*
