@@ -1,0 +1,1 @@
+R7 the <style> holds rules the page kit does not

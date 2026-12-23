@@ -55,4 +55,4 @@ This is deliberately a simple version. It doesn't walk through the bets pillar, 
 
 ## Next step
 
-For the real recurring workflow, data folder storage, publishing to your read layer, Slack distribution, and analytics, use the actual `weekly-digest` skill.
+For the real recurring workflow, data folder storage, publishing to your read layer and the post options for your chat tool, use the actual `weekly-digest` skill.

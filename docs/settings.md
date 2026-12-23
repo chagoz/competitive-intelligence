@@ -10,10 +10,10 @@ Status: "locked" = decided, "open" = still being settled.
 | Recency window | 12 months | analysis-rules §2.1 | locked |
 | Watch-list item window | first run uses the recency window; after, the run's cadence; an inline prompt window overrides | analysis-rules §2.1 | locked |
 | Bets reading scope | Group 1, extendable to all groups | analysis-rules §2.8 | locked |
-| "What's for us" line | off | configuration.md Settings, shape in the slack template; the short message's action intent needs it on | locked |
-| Short message intent | question, asked under the first short message | configuration.md Settings, shapes in the slack template | locked |
+| "What's for us" line (🌟, not the callouts) | off | configuration.md Settings, shape in the slack template; the short message's action intent needs it on | locked |
+| Short message intent | question, chosen in the improvements message after the first digest | configuration.md Settings, shapes in the slack template | locked |
 | Monthly review window | calendar: the previous calendar month. Rolling: the 30 days that end the day before the research pass | configuration.md Settings, used by operating-rules §8 | locked |
-| Absorbed competitors | not yet chosen, asked at the first bought company: merge into the buyer, or keep both, linked | configuration.md Settings, used by analysis-rules §2.2.3 | locked |
+| Absorbed competitors | not yet chosen, asked at the first bought company: merge into the buyer (Follow [buyer] instead), or keep both, linked (Follow both as one company) | configuration.md Settings, used by analysis-rules §2.2.3 | locked |
 | Quiet digests before a proposal | 2: the second quiet weekly digest in a row proposes a slower rhythm or a wider watch. Can be 1 | configuration.md Settings, used by operating-rules §10.2 | locked |
 | Lost-deal pull | on when a source is configured | operating-rules §8 + configuration.md | open (source types) |
 | Archive window | 6 months: older history moves to `archive/` in the monthly review's write pass, on the operator's yes | configuration.md Settings, used by docs/data-contract.md Archive | locked |
@@ -30,7 +30,7 @@ Status: "locked" = decided, "open" = still being settled.
 | Loss patterns | about-us.md |
 | Competitor list and group placement | competitor-list.md |
 | Names you answered "not a competitor" | competitor-list.md, Not competitors |
-| Answers that change nothing else (keep as is, keep after a quiet market, keep old names) | configuration.md, Your answers |
+| Answers that change nothing else (keep as is, keep after a quiet market) | configuration.md, Your answers |
 
 ## Workspace wiring
 

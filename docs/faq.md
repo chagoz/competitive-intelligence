@@ -32,7 +32,7 @@ It is proven on a long run: eighteen weekly editions in one company. It is prove
 
 ### What if my data is thin?
 
-Setup guides you. It grades each input and names what is missing. It tells you what filling each gap unlocks.
+You can still start with what you have. Setup asks only for what is still missing. Before your first digest, it names the one thing still missing that matters most, if there is one. You can add it, or run the digest now, at low quality.
 
 ### Do I need Notion?
 
@@ -77,6 +77,10 @@ The monthly lost-deal count needs a connector. Without one, the monthly review l
 
 Yes. Scheduled runs happen in your Claude account, so your computer can be off. Your data folder lives in your Claude project, and searches go to the web.
 
+### My scheduled run stops to ask for approval. What do I do?
+
+A scheduled task can stop and wait for your approval on a website it reads when its permission mode is not auto. When Claude creates the weekly task for you, it sets auto when its scheduling tool lets it. Open the task in **Scheduled** in your project and set the permission mode to auto. If Claude could not create the task at all, it gives you the steps to create it yourself: **Scheduled**, then **Add**, write `run competitive digest`, pick the day and time, and set the permission mode to auto.
+
 ### Why does the voice file matter?
 
 Readers engage more with what sounds like their own company. The voice file makes every output speak your company's language: the words your teams use, and the way you name your product and your market. Readers feel it was made for them, by their company. They skip the friction of unfamiliar lingo. You usually find this material close to marketing or HR: a brand book, a tone guide, an internal glossary. Without it, the system writes clearly in a neutral voice. Don't settle for neutral: the closer it is to how your people speak, the more they read.
@@ -99,7 +103,7 @@ Yes. Templates, voice, topics and cadence are all yours to shape. If you build s
 
 On two levels.
 
-- **Count.** With Slack connected, the system logs reactions, replies and views for each edition in your digest impact tracker. You can read the numbers yourself, or ask Claude to read them for you.
+- **Count.** You can log reactions, replies and views for each edition in your digest impact tracker. The system does not log them for you yet: that waits until posts go out on their own, rather than pasted by you.
 - **Talk to people.** Numbers miss most of the value: readers act without clicking, in a sales call, a content plan or an answer to a buyer. Ask a few readers what they did with the last edition. Find the early readers who share it in their teams. Ask management to support it, for example by reposting an edition. That gives it authority.
 
 What to do when nobody reacts: [Nobody reacts to the post](using-the-system.md#nobody-reacts-to-the-post-is-it-working). The story of how this played out in one company: [the article](https://medium.com/design-bootcamp/competitive-intelligence-is-a-design-problem-d2265be3fd36).
@@ -112,9 +116,9 @@ The source of truth is a plain data folder in your Claude project, competitive-i
 
 Only you and the system use that folder. Handing the system over means handing over the folder. History older than six months moves to an archive inside it ([What happens when history is archived?](#what-happens-when-history-is-archived)).
 
-Everyone else reads a read layer: the place where each edition is published as a document, such as a Claude Doc, Notion or a Claude Artifact. Competitor profiles are published there too, reached from a profiles hub. On a Claude Artifact, the hub and every profile live on one page, shared once; elsewhere each profile has a page of its own. Each output works the same way on a Claude Artifact: one page, shared once, with a link for each edition. You choose it the first time you share an edition, so it never blocks setup. You can change it later. Switching never touches the data. Past editions stay where they were published. Pick the place your team will keep reading.
+Everyone else reads a read layer: the place where each edition is published as a document, such as a Claude Doc, Notion or a Claude Artifact. Competitor profiles are published there too, reached from a profiles hub. On a Claude Artifact, the hub and every profile live on one page, shared once; elsewhere each profile has a page of its own. Editions work the same way on a Claude Artifact: weekly digests, flash reports and monthly reviews share one page, shared once, with a link for each edition. You choose it once, right after your first pick of three signals, so it never blocks setup; you can also keep editions only here, in the conversation. You can change it later. Switching never touches the data. Past editions stay where they were published. Pick the place your team will keep reading.
 
-The read layer is not where you share. You share the link to each edition where your team talks, such as Slack or Microsoft Teams.
+The read layer is not where you share. You share the link to each edition where your team talks, such as Slack or any other chat tool.
 
 ### Where does my data go?
 
@@ -125,7 +129,7 @@ The system reaches outside your project in these ways:
 - **Web search.** It sends research queries to the web, such as competitor names and topics.
 - **Public web pages.** It reads competitor websites, news and review pages, and the sources in your Evidence Registry.
 - **Your read layer.** It publishes each edition where you chose. A Claude Doc or a Claude Artifact stays in your Claude account. Notion receives an edition only if you connect it.
-- **Slack, only if you connect it.** It searches your channel for the post and reads its reactions and replies. It never posts. You share each post yourself.
+- **Slack, only if you connect it.** It never posts: you share each post yourself. Reading reactions and replies waits until posting is automated.
 - **Your CRM, only if you connect it.** It reads your lost deals.
 
 Your team reads only what you publish, where you choose. This repo has no tracking: nothing comes back to us.
@@ -161,11 +165,15 @@ None of this shows in a run's messages. Ask when you want it, in your own words:
 
 | Problem | Most likely cause |
 |---|---|
+| Setup closed after you confirmed what it read | Write `run competitive digest` in the project. The run builds the data folder once you say yes, then runs your first digest |
+| Setup closed before you confirmed what it read | Start setup in a new conversation of the project. It asks its questions from the start |
 | Setup says it needs a project | The conversation isn't inside a Claude project. Open Projects, create one, start a conversation in it, then write `continue setup` |
-| A skill can't find the data folder | The conversation or scheduled task isn't in the project that holds competitive-intelligence/ |
+| A monthly review, a mission (research on one question) or a new competitor profile stops because the data folder (where your competitor history is kept) is not built yet | Your first digest builds it. Write `run competitive digest` in the project. Once that digest is done, ask again |
+| A monthly review, a mission or a new competitor profile asks you to start with setup | Write `set up competitive intelligence system` in the project. Setup ends by offering your first digest. Once that digest is done, ask for it once more. Already set up? You are in another project: open the project that has the competitive-intelligence folder |
+| A skill can't find a data folder that worked before | The conversation or scheduled task isn't in the project that holds competitive-intelligence/ |
 | A run stops and asks which of two files to keep | A file was uploaded with the same name as one the system wrote. Keep the system's, and remove the upload |
 | The plugin shows a warning after sync | Open **Manage marketplaces** to read it, then sync again after the fix lands in the repository |
 | Claude can't find a Notion page | The title in configuration.md doesn't match the actual page title, or Claude doesn't have Notion access turned on |
-| Slack post doesn't send | Claude never sends it automatically: check it's asking you where to post |
+| Slack post doesn't send | You post it yourself. The system hands you the chosen post, ready to paste into your channel |
 | CRM data comes back empty | Your CRM isn't connected, or the field names in configuration.md don't match your workspace. See rules/operating-rules.md §8 for what it expects |
-| The data folder exists but everything is empty | The first competitor evidence batch never ran. Write `continue setup` and say yes when it offers to research your direct competitors |
+| The data folder exists but everything is empty | Normal until your first digest, since setup builds the folder empty. Write `run competitive digest` in a chat in your competitive intelligence project. Your first digest gives every competitor on your list a profile with the basics, and fills in the ones it names. To fill in one competitor now, write `update the profile of [name]`. |

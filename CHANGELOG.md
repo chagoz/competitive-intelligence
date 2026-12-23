@@ -6,6 +6,210 @@
 
 ## December 2026
 
+`2.39.0` · 23 December. **Claude now gives you short replies, answer first, in every conversation in your project.**
+
+`2.38.0` · 21 December. **On your weekly pick list and in your digest, a deal, funding round or hire now shows whether it is Talk or Implement.**
+
+`2.37.0` · 20 December. **Your first digest now shows its link first, with how to share it, then the short version, ready to paste.**
+
+> **What it gives you:** after you pick your three, one question asks where your digest lives: a Claude Doc, Notion, a Claude Artifact, or only here. Then come the link, the short version for your team chat, and four things to set up today: your weekly run, scheduled for you on the day you pick, quick tasks to strengthen your own data, better inputs, and a full profile of every competitor.
+>
+> **What you do:** nothing.
+
+`2.36.0` · 20 December. **Setup now asks you only what you decide, and every question shows its choices side by side.**
+
+> **What it gives you:** each question says what to type and what skipping costs, and no option is marked. One yes at the end saves your setup, and your data folder is built for you. Your first digest offer names the one thing still missing, or says you are ready.
+>
+> **What you do:** nothing.
+
+`2.35.2` · 20 December. **When old signals move to your archive, the short summary left on the competitor's profile now shows whether each deal, funding round or hire was Talk or Implement.**
+
+`2.35.1` · 20 December. **The first time your Stories page is created, Claude tells you how to share it, as it does for your other pages.**
+
+`2.35.0` · 20 December. **From your next digest, partnership, funding and acquisition signals on your Stories page are marked Talk or Implement, like every other signal.**
+
+> **What it gives you:** you see at a glance whether a competitor only announced a deal or it actually happened.
+>
+> **What you do:** nothing. Older signals of these kinds get their mark at your next monthly review.
+
+`2.34.2` · 20 December. **From your next digest, wide tables stay inside the page and side menu picks open with their title in view, past editions included.**
+
+`2.34.1` · 20 December. **From your next digest, each story on your Stories page accounts for every signal in its count, and your digests write every date one way, such as 20 October 2026.**
+
+`2.34.0` · 20 December. **Claude's replies in your project now show only the message you need, with the answer first.**
+
+> **What it gives you:** after a run, and when you ask a question, Claude answers with the message itself, short. Say "details" to see what Claude did. This starts in the conversation after your next run. Claude keeps the rule in a new file, CLAUDE.md, in your project. Leave it there. [Read more](https://github.com/chagoz/competitive-intelligence/blob/main/docs/using-the-system.md#why-is-there-a-claudemd-file-in-my-project)
+>
+> **What you do:** nothing.
+
+`2.33.0` · 20 December. **Your weekly digest now reads every competitor on your list before you choose this week's signals.**
+
+> **What it gives you:** each week, every competitor on your list is read, so news from a smaller competitor reaches the signals you choose from, and news posted without a date on a competitor's website is still caught. Your digest takes a few minutes longer to prepare, the first one after this update a little more.
+
+`2.32.0` · 20 December. **From your next digest, each new page design also shows on your digest page and your Stories page, every past edition included.**
+
+> **What it gives you:** past editions keep their link and every word, and look the same as your newest one.
+>
+> **What you do:** nothing.
+
+`2.31.0` · 16 December. **Your Competitors page now publishes without stopping and looks like your other pages.**
+
+> **What it gives you:** the first Competitors page holds the competitors your digest names. Their tables, and the boxes on where you win and where not to compete, use the same colours and spacing as the rest of your pages.
+>
+> **What you do:** nothing. Each later digest adds the competitors it names.
+
+`2.30.0` · 16 December. **From your next digest, every competitor on your list has a profile.**
+
+> **What it gives you:** each competitor your digest names gets its full profile that week. The rest start with the basics and are filled in, a few each week. One line after your digest names the profiles filled in.
+>
+> **What you do:** nothing. To fill in one competitor sooner, write "update the profile of [name]" in a chat in your competitive intelligence project.
+
+`2.29.0` · 16 December. **Each weekly run now saves what it found to your competitor profiles before you pick this week's signals.**
+
+> **What it gives you:** next week's run starts from what this week found. If a profile could not be saved, one line after your digest says so, and the next run tries again.
+>
+> **What you do:** nothing.
+
+`2.28.0` · 16 December. **Each new page design now reaches your competitor profiles page at your next digest.**
+
+> **What it gives you:** your profiles page keeps its link and all your content, and when an update renames a heading, your profiles show the new name.
+>
+> **What you do:** nothing.
+
+`2.27.0` · 15 December. **To share or download a page, use Claude's own ••• menu next to the page name.**
+
+> **What it gives you:** one place for both. Select ••• next to the page name, then Share to choose who can open it, or Export to download it. The link icon on the page still copies the page's link.
+>
+> **What you do:** use ••• from now on. A page you already shared stays shared, with the same link. On a page published before this update, the old Share and Download PDF icons may still show: use ••• there too.
+
+`2.26.0` · 15 December. **Your pages now show your files word for word.**
+
+> **What it gives you:** your readers see what your digest and profiles say, with no word changed to fit the page.
+>
+> **What you do:** nothing.
+
+`2.25.2` · 15 December. **Each new update now tells you in one sentence what changes for you.**
+
+`2.25.1` · 15 December. **The line under the suggestions title now speaks of your digest.**
+
+`2.25.0` · 15 December. **The suggestions at the end of a run now say why they are worth a few minutes.**
+
+> **What it gives you:** the message is titled "small fixes for a better digest next week", or "a better review next month" after the monthly check, with one line on what they change.
+>
+> **What you do:** nothing.
+
+`2.24.1` · 15 December. **The run now catches and fixes more mistakes on a page before it hands you the link.**
+
+`2.24.0` · 15 December. **The notes at the end of your monthly review are now easier to scan.**
+
+> **What it gives you:** each item has a bold title and one or two short lines. Three parts have new names: Not kept this month, Dates to read with care, and What this month did not read. A part with nothing in it this month is not shown.
+>
+> **What you do:** nothing.
+
+`2.23.0` · 14 December. **A quiet month's review now opens with the one or two learnings it held.**
+
+> **What it gives you:** the review opens with "One thing to remember" or "Two things to remember", with the date you confirmed them. A single learning shows once, in full, at the top.
+
+`2.22.0` · 14 December. **Flash reports, monthly reviews and profiles now look right in Notion and in a Claude doc.**
+
+> **What it gives you:** what users say, who owns whom, the theme watch and a competitor's bets now match the rest of the page. Coloured boxes fit a phone screen. After publishing, the system reads the page back and fixes it when a sentence or a score went missing.
+>
+> **What you do:** nothing. Pages you already published stay as they are.
+
+`2.21.2` · 15 December. **Ask for a monthly review, a mission (research on one question) or a new competitor profile too early, and you now know what to write first.**
+
+> **What it gives you:** instead of a dead end, one message names what to write: `run competitive digest` when setup is done, or `set up competitive intelligence system` when it isn't.
+>
+> **What you do:** nothing.
+
+`2.21.1` · 14 December. **The questions about where your editions live now say what happens if you don't answer.**
+
+> **What it gives you:** when you skip one of these questions, you know what happens next, such as "No answer: your editions stay in your Claude Doc." The message that asks you to share your page now links to the steps. The question about where to post no longer offers Teams for now. If your team uses Teams, pick Another tool. If you already chose Teams, your post still comes as before.
+>
+> **What you do:** nothing.
+
+`2.21.0` · 14 December. **The questions after your digest are easier to answer.**
+
+> **What it gives you:** each question after your digest says in its first line what it is about, with an emoji that means one thing only, and each answer says what happens if you pick it. A quiet market, a company that was bought or renamed, a lost website, new sources and a topic that needs tuning each get their own short question.
+>
+> **What you do:** nothing. Reply with a letter or in your own words, as before.
+
+`2.20.1` · 14 December. **If setup ended before your data folder was ready, your first digest builds it after one yes.**
+
+> **What it gives you:** you don't start setup again. You answer once, then your first digest runs as usual.
+>
+> **What you do:** nothing.
+
+`2.20.0` · 14 December. **You can now copy any single line of your Claude pages with one click.**
+
+> **What it gives you:** you can paste one point into Slack or an email, not the whole page.
+>
+> **What you do:** nothing. Pages from before this update don't have the copy button.
+
+`2.19.0` · 14 December. **After your digest, you now see which newly added competitor profile details need a fix, such as a missing date, and how to fix each one.**
+
+> **What it gives you:** your competitor profiles become more complete. Your digest goes out as usual.
+>
+> **What you do:** nothing now. Fix each one when it suits you.
+
+`2.18.0` · 14 December. **A thin week gets a short edition, and an empty week can be skipped.** When only one or two signals pass, the pick list no longer asks you for three. It shows them in full and asks "Keep these 2 for digest #12?": a short edition with them, or fix what caused the thin week and scan the same week again. The suggested answer follows the cause: fix it when setup or the search caused it, the short edition when the market was quiet. The edition then leads with Two things or One thing to remember, and the post has one bullet per signal. When no signal passes, you get one message instead of a list: skip this week, or fix it and scan again. Skipping writes no edition, no hub row and no post. The pick list and page checks follow the count, and the setup guide now says the update line comes after the digest.
+
+`2.17.0` · 14 December. **Your first digest builds the data folder when setup closed early.** If setup saved your company, competitors and topics but closed before building the data folder, writing `run competitive digest` no longer stops on a missing configuration.md. The run shows what it will build, waits for your yes, builds it and runs your first digest. Nothing that exists is overwritten, and a file set up differently still stops the run as before. This only happens on a first run: a folder that has run before still stops on a missing file, so nothing real is replaced. A missing About us, competitor list or watch list stops the run and sends you to setup. A README file inside a data folder no longer counts as a profile or an edition. The README, setup guide, FAQ and skills index are clearer from install to the first digest: the fork step, Claude Code install commands, the first digest step, six skills with the plugin check, and no promise of a setup question that never comes.
+
+`2.16.5` · 13 December. **Every name in a grouped row opens its own profile.** When Other competitors names several competitors in one row, the page check now fails the page if a name has no link of its own or opens another competitor's profile. Nothing on your pages changes.
+
+`2.16.4` · 13 December. **When several sources fail for the same reason, your messages say it once.** A run used to give one line per source it could not read, so the same reason could repeat line after line. Now sources that failed for the same reason share one line: the reason once, then every source it hit, such as "Not read, the site blocks automated reading: Sorrel newsroom, Brandsure blog." A source with a reason of its own keeps its own line. This holds in the weekly pick list's full readout, the weekly stop message, the mission result and the new competitor save message. In the message after the digest, competitors missing the same thing share one row, such as "Add a dated source for Fernwood Advisory, Shopform". The message check now refuses two failure lines with the same reason in one message.
+
+`2.16.3` · 13 December. **Competitors we could not confirm for the same reason share one row.** Under Other competitors, when the run could not read several direct competitors for the same reason, one row names them all, each linking to its own profile, then Unconfirmed and the reason once, such as "Fernwood Advisory, Shopform · Unconfirmed · Their sites could not be read, so quiet is not confirmed." A quiet competitor keeps its own row with its last signal. The run's check refuses two Unconfirmed rows with the same reason, and the page check fails a dropped or added name. Editions written before stay as they are.
+
+`2.16.2` · 13 December. **A gap the run hits for several things is said once.** When gaps in one part of an edition share the same opening word and reason, they are now one grey line naming what was missed, such as "Not scanned, no web search this run: Approval workflow, Evidence trail, Pricing." A monthly review without web search used to repeat "Not scanned" once per theme. On a monthly review, a theme the run could not read is no longer a row of the Theme Watch table: it is that line under the table. The page check reads the grouped line back, so a dropped or added name fails, and the run's own check refuses two gap lines with the same reason in one part, or an unread theme left as a table row, before anything is published. Editions written before stay as they are.
+
+`2.16.1` · 13 December. **Pages use only the text sizes the design system names.** Two sizes move onto the shared scale: the home card's edition title goes from 32 to 34px, and the small caps title in a tooltip from 11 to 12px. Two unused 15px settings are removed; the search field and the home card's rows stay at 17px. The design system now names the three sizes kept outside its roles: the brand name, the header menu words and the story strip letters. A new check, `scripts/check-sizes.py`, fails any other text size in the page kit on every pull request. Nothing else on your pages changes.
+
+`2.16.0` · 13 December. **Five page blocks have one stored form and one drawn form, and five page rules are now checked on every page.** On a flash report, What users actually say shows one item per competitor: our summary, then, when the run kept a reviewer's own sentence, that sentence as a quote with where it was said, then the source line. On a monthly review, Stories that built is the stories table with the story icon on its Story column, the latest step and "2 competitors" (names on hover) under each story, then its signals and status; Who owns whom is one compact row per change (the company, New owner, Bought or Renamed, a grey note with the date and source); Theme Watch is one item per active theme, with Talk or Implement, "High threat 4" and New signal (the new name for "No earlier edition") in its meta line, the reading and Activity this cycle under it, quiet themes on one grey line. A competitor profile's Bets reading is one item per bet, its tags in the meta line and What it means for us in the grey callout. The run now stores every active Theme Watch row's score, and Talk or Implement when its signals agree. Five rules hold everywhere: a table's title is a grey caps title, never a bold label; the story icon marks every column, label or section that lists stories; a competitor name standing alone is semibold; a meta line reads Talk or Implement, then the threat as "High threat 4", then the rest, never a bare level; and anything that groups several signals shows Talk or Implement only when they all agree. A new script, `scripts/check-pages.py`, fails a page that breaks one of the first four on every pull request, and a run checks the view it just published with it (older editions keep the form they were published with), and the page check reads the five blocks back into their stored form, so a dropped or changed row, quote, score or tag fails. Two new example pages, a flash report and a monthly review, show the blocks on Groundline data, and the example profiles page now shows a Bets reading. Editions written before stay as they are.
+
+`2.15.1` · 13 December. **A run that publishes to a Claude page passes its page check.** Since the pages got their designed look, the check that compares a published page with the stored edition failed on every Claude page: section titles became small caps labels, and the threat and Talk and Implement marks were drawn instead of written. A run publishing there would have been stopped. The check now reads the page's designed parts back into the stored words before it compares, so it still catches a dropped section, lead pick, competitor, row or callout, and a changed score or Talk and Implement mark. It also checks that every title, sentence, callout and source name of the stored edition or profile is on the page, in order, so a dropped opportunity, watch list line or changed sentence fails, and the other way round, so a sentence or item the page adds fails too. Only what the page redraws from the run's data is left out: the date span, the legend and the date stamp. It checks each certainty word (Confirmed, Reported, Inferred) in order, and on a profile each point's origin, the Reality check verdict and the threat in the page header. That found one real gap: an opportunity's closing certainty line was dropped on Claude pages. It is now drawn as the grey source row with its word. A profile point whose source has no link now shows the source's date in its tooltip, as linked sources do. The example profiles page now has its stored profiles beside it, so it is checked too. A monthly review on a Claude page now passes too: its opening legend line is stood in for by the page key, and its Working record, drawn as a toggle, is compared sentence by sentence like any other section. Every table of an edition is now compared row by row too, such as the monthly Theme Watch or the flash vocabulary, so a dropped or changed row fails. A competitor profile still stored in the older form passes on a Claude page as well, and the read-layer guide now says how its Where we win and Do not fight here are drawn there.
+
+`2.15.0` · 12 December. **Your Claude page shows who published each edition and with which version, read from the run itself.** Weekly digests, flash reports and monthly reviews now share one Claude page, so your team keeps one link for all of them. The page builds its home, the latest edition and the earlier ones, and its footer when it opens, from what each run stores on its edition: the date, who published it and the version. A run adds a new edition with one insertion and never touches the rest of the page. The old line "Last edition added on" is gone. Sharing is the same on every page: download and copy link in the header, then a menu to send by email, post to Slack or copy the page text. Copy link, email and Slack now share the page's real address. A Claude page made before this version is left as it is: the next run starts a new page and asks you to share it once, and earlier editions keep their links.
+
+`2.14.1` · 12 December. **A wrong test can be fixed after its ticket is built.** When a ticket's test turns out to be wrong, a separate agent corrects it in a change of its own. Until now the checks demanded that every test in such a change fail first, so a fix to an already built ticket could never pass. Now a corrected test must pass when the ticket is built, and fail when it is not built yet; a new test must still fail first. Nothing changes in your runs. See `docs/checks.md`.
+
+`2.14.0` · 12 December. **The weekly digest writes each part the same way every week, so every page shows your digest the same way.** The edition's title carries no date, and neither does a flash report's: the date is shown once, in the date line. Item titles carry no number and no full stop at the end. The opening line has no emoji, and the 🌲 holiday marker is gone. The box under each high-threat lead signal is called What's for us. The Follow-up tracker shows each row as Open or Closed, open first. Decisions that wait for you leave the edition: they stay on the competitor's profile and come to you in the message after the result. Direct competitors that were quiet, or that we could not confirm, are one row each, under Other competitors, at the end of Competitor pulse. Anything the run could not do is one grey line that opens with Not scanned, Stopped early, Could not be read, Not confirmed or Missing. Each opportunity says its kind: Sales point, Content angle or Product signal. The watch list shows each competitor as a title, with what to watch under it. The digest check now fails a digest that is not written this way. Editions written before stay as they are. Two sample pages in the docs no longer carry a name stamp.
+
+`2.13.0` · 12 December. **Every Claude page now has one designed look.** The digest, flash report, monthly review and competitor profiles pages use the same quiet style: black, white and greys, the threat colour as the only colour, one font carried inside the page, no italic. Threats read as a coloured dot with its words ("High threat 4"), Talk and Implement as small icons. Every page has the same header and a footer that shows when it was published and which version of the system made it. The competitor list is now a table you can search and sort by any column. The full rules are in the new design system page. Every page is built from one page kit of 45 components, so a change to one component reaches every page. Three example pages, built from the Groundline example data, show it: the digest, the competitors and, new, the stories page.
+
+`2.12.7` · 12 December. **The weekly digest now does the same thing on every run.** Reply "details" to the pick list's last line to see the full readout of the run. A quiet week no longer empties a profile's What changed: the last changes stay until a run finds new ones. When a direct competitor's signal leads Three things, its Competitor pulse entry shows only its other news, or "Nothing else this week". The system now tells you in one line how it drew the two closing lines. If you skip the question on what the 💬 line should do twice, the system stops asking, keeps the question line and says so once: your settings change only when you say yes. The weekly run no longer logs reactions and replies after you post: that waits until posting is automated. The method's other rules that disagreed on every run were made to agree.
+
+`2.12.6` · 12 December. **A due identity look-back is never shown as not run.** A look-back that is due always runs before the pick list appears, so the pick list's health line no longer lists a look-back that did not run. When the look-back's search ran but could not be read, the line says so, and the next run tries that company again: "the identity look-back could not read [company]". The sheet check now fails a health line that names a look-back as not run. A blind test run found that the health line listed a look-back that did not run, while the pick list only comes after a complete search that includes it.
+
+`2.12.5` · 12 December. **A stopped search is never shown as a reason for a thin run.** A search that stops is resumed before the pick list appears, so the pick list's health line no longer names a stopped search among the reasons for a Thin or Weak run. The sheet check now fails a health line that does. Three blind test runs found the conflict between the two rules.
+
+`2.12.4` · 12 December. **A test kit says whether the AI output still holds.** Before and after a large change, an agent that did not build it runs the weekly digest's scoring three times on frozen inputs, with every write blocked. A new script, `scripts/kit-check.py`, then judges the runs against a fixed pass bar, `tests/kit/pass-bar.md`: the sheet's parts, the result fields, the allowed scores, and how far the top picks may differ. Nothing changes in your runs. See `docs/checks.md`, Test kit.
+
+`2.12.3` · 12 December. **The checks no longer mistake Python's cache for a change.** On its first real pull request, the checker flagged its own cache files as a change to main's tests, so every ticket went red. Tests now run with Python's cache turned off, so any cache file that appears is a real change. The fingerprint of main's checks now also counts folders and links, and a process a test leaves running is stopped before the next test. Nothing changes in your runs.
+
+`2.12.2` · 12 December. **Every pull request is checked on GitHub, and the checks are checked too.** A new workflow runs every repo check on each pull request and each push to main, always from main's copy, so a change cannot loosen its own check. Each check has sample cases that must fail and pass, so a broken check shows. A ticket's acceptance criteria are tested by tests written before the build, which the builder cannot change. Merges go through `scripts/merge-gate.py`, which refuses anything but a green run. Nothing changes in your runs. See `docs/checks.md`.
+
+`2.12.1` · 11 December. **Talk or Implement comes first.** Wherever a point shows its marks, Talk or Implement comes first, then the threat, then the story. The method now says a competitor changes something, never that it moves. The profile section What changed now asks "What changed since we last looked?". On a Claude page or doc, the monthly review no longer highlights a sentence in yellow. A surprise in a competitor's own words becomes a quote, with who said it. A new script, `scripts/check-words.py`, checks these word rules on every method file.
+
+`2.12.0` · 11 December. **Every point on a profile is stored the way the page shows it.** Each point has a short title and one or two sentences. It also keeps the day the system read it, its own threat and Talk or Implement. Every page then draws a point the same way. A reality check is stored as a question, what we found and our reading. What changed holds at most three points since the last scan, then one line on the threat. Readers no longer see the signal history or the working record. Both stay in your data folder. On Notion, they sit in one closed toggle. The Stories page strip now covers the last six months, plus everything before. Points written before this change stay as they are.
+
+`2.10.0` · 10 December. **Every run reads your competitor profiles the same way.** One map says which parts of a profile each run reads: the weekly digest reads what is new and the baseline of your direct competitors, the monthly review reads every current part. A new script prints those parts, so the same data is read the same way on every run. Nothing changes in what you see.
+
+`2.9.1` · 10 December. **Who ran an edition shows once.** The weekly digest, the flash report and the monthly review no longer sign their text: no "Prepared by" line, no name in the last line. The page footer says it once: "By a run with the operator" or "By a scheduled run". The writing rules now say that nothing is repeated on a page.
+
+`2.9.0` · 10 December. **Each signal on a profile now keeps its threat.** When the weekly digest or the monthly review writes a signal into a competitor's Signal history, it keeps the threat it gave that signal on the sheet, such as High 4/5. The table shows the threat in its own column, and the source moves to a small grey line under what happened. Signals written before this change keep an empty threat: the system never guesses a past score.
+
+`2.8.0` · 10 December. **Every story now has one place across the market.** Your data folder keeps a story list: one file per story, with the competitors in it, its signal count, whether it is growing or quiet, and three short lines on what happened, what to watch and what it means for you. When a second competitor takes a step towards a story another one already tells, the weekly run links them that week. The signals stay on the profiles, so nothing is kept twice. This list is what the Stories page shows.
+
+`2.7.0` · 10 December. **A run stops before the pick when its digest would mislead.** If none of a direct competitor's sources can be read, or your data folder or settings can't be read, you get one message that says why, before any pick. Fix it, or say run anyway: the digest then carries one line naming what may be missing. A quiet week or a weak source never stops a run.
+
+`2.6.0` · 10 December. **A new competitor takes one yes to save.** The message says a new competitor was found and shows its name, website and group, ready for you to correct. The system now chooses the leaders to follow, so you no longer approve a list of people. It follows only leaders confirmed on a public source, such as the company's own site, and says how many. Ask to see who, or say "stop following" a name, at any time.
+
+`2.5.0` · 10 December. **Mission and new competitor profile messages are short, with one question at a time.** A mission now proposes its scope in one message, with a suggested answer you can accept in one word. Setting up a new competitor profile asks one question: save the group and the people to follow, or change one of them. Each ends with one short result and a link. After you pick your three in the weekly digest, the check before writing is one plain question. The read layer question now says what happens if you don't answer. Short messages stay under 80 words, and your pick sheet always keeps each signal's full claim, why it matters and its link.
+
+`2.4.1` · 10 December. **Every change to what you read in the chat is checked against the same message rules before it ships.** The rules for operator messages (M1 to M17) are now in force, and a new script, `scripts/check-messages.py`, runs the checks that can be counted on a captured run. Nothing changes in your runs.
+
 `2.4.0` · 9 December. **Your profiles show where each competitor is heading, as stories.** A story is several signals from one competitor towards one thing: a problem it writes about, then a webinar, then a feature. Each new signal is linked to its story on the profile. A story shows once it has three steps, under 🧵 Stories on the profile, and as one line under each new step in your digest. After your digest, a new story is named once, and you can say it is not one. Your monthly review lists the stories that built, first those told by several competitors. Webinars, summits and launch events now have their own type, Event. A story never changes a threat score.
 
 `2.3.0` · 9 December. **The weekly and monthly sheets read the same each time you run them on the same evidence.** On the monthly sheet, news such as a partnership or a funding round from your direct competitors now shows after the other learnings, as on the weekly sheet. When the month is thin, it gives one reason, always picked in the same order, and a short month asks you to keep what it found. The line under the weekly sheet's title lists what was not read, always in the same order. A signal that matches nothing on your watch list now shows as Low 1, saying so, instead of a guessed score. A first monthly review no longer stops because its own folder does not exist yet.

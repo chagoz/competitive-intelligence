@@ -2,9 +2,9 @@
 
 Competitive intelligence becomes a rhythm every company runs, not a role only big ones afford.
 
-![A 31-second walkthrough: setup, the pick of three signals at the gate, the digest shared with the team, then the scheduled run](docs/media/groundline-teaser.gif)
+![This walkthrough takes 31 seconds. You confirm what the system will watch. You pick the week's three signals. You share the short version of your digest with your team. Then the system runs by itself every Tuesday.](docs/media/groundline-teaser.gif)
 
-*Demo with fictional data. Groundline and every company shown are invented; the EU regulation cited is real. [Watch the full walkthrough, 2:15 (MP4)](https://github.com/chagoz/competitive-intelligence/releases/download/demo-media/groundline-long.mp4).*
+*Demo with fictional data. Groundline and every company shown are invented; the EU regulation cited is real. [Watch the full walkthrough, 2:23 (MP4)](https://github.com/chagoz/competitive-intelligence/releases/download/demo-media/groundline-long.mp4).*
 
 Market intelligence on every time lens, from weekly signals to long-term trends. A scheduled system does the watching, a human editor in chief does the gating, and every department reads and acts on the same scored truth.
 
@@ -30,13 +30,13 @@ New to these words? They are defined in the [glossary](docs/glossary.md).
 
 ## What lands every week
 
-The system runs on a schedule you set, as a scheduled task in your Claude project, with your computer off. Each week follows the same steps.
+The system runs on a schedule you set, as a scheduled task in your Claude project, with your computer off. After your first digest, you pick the day and Claude creates the task. Each week follows the same steps.
 
 1. **You receive a prioritised list of signals.** The system scans your competitors and the topics you follow, scores each signal as a threat, and ranks them. You get more candidates than there are slots.
 2. **You pick what matters most to your company.** The three signals you pick lead the edition. This is your one weekly decision.
-3. **You receive two things to share:** a short message that acts as a hook, and the full digest.
+3. **You receive two things to share:** the full digest, with its link, then a short message that acts as a hook, ready to paste with that link.
 
-**A short message, the hook.** Three signals in one line each, with a link to the digest. The system drafts three options, each from a different angle. You post the one you prefer where your team talks: Slack, Microsoft Teams or any other chat tool. Anyone in the company reads it in seconds.
+**A short message, the hook.** Three signals in one line each, with a link to the digest. The system drafts three options, each from a different angle. You paste the one you prefer where your team talks: Slack or any other chat tool. Anyone in the company reads it in seconds.
 
 **The full digest, one click away.** Deeper, and still built for a fast read. It always runs in the same order:
 
@@ -89,7 +89,7 @@ How the week runs, what you decide and how to read each output: [Using the syste
 | What | What it adds |
 |---|---|
 | Notion | A place to publish editions. Without it, your team reads on a Claude Doc or a Claude Artifact |
-| Slack, Microsoft Teams or another chat tool | Where you post the short message that links to each edition. With Slack connected, the system also reads reactions and replies |
+| Slack or another chat tool | Where you post the short message that links to each edition. Reading reactions and replies waits until posting is automated |
 | Your CRM (customer relationship management tool) | Lost deals sharpen the system. Drop a closed-lost export or a list of lost deals at setup, or connect a CRM that has a Claude connector for the monthly pull. Attio, Close, HubSpot, Pipedrive, Salesforce, Zoho CRM and others have one: [which CRMs work](docs/faq.md#which-crms-can-the-system-read) |
 
 ## What it costs
@@ -112,17 +112,19 @@ Other runs: setup, including building your data folder, takes about 6 million to
 
 **What drives the cost.** Direct competitors first: the system reads each of them every week, quiet or not, while other competitors are read only when something changes. Then web searches, whose results are long. Then the length of the conversation, since each step re-reads what came before. Your history does not add to it over time: once a month, after your yes, anything older than six months moves to an archive the weekly digest never reads.
 
+**Picking late costs more.** The run stops at your pick list and keeps its research ready for about one hour. Pick within that hour and the write run reuses it. Pick later and the write run reads the whole conversation again, without the cached-rereading discount. Any delay past the hour costs about the same. On one large-setup run in December 2026, a pick 12 hours late added about $4.75 at API prices. If your digest runs while you are away, as suggested above, expect this extra cost. A late pick still works. It only costs more.
+
 *Shares measured on 26 November 2026, with Opus 5.5. API prices from platform.claude.com, checked on 7 December 2026. Plan limits and prices change, so check your own Settings, Usage page.*
 
 ## Get started
 
-1. **Add the plugin.** From GitHub or from a downloaded file, in Claude under **Customize**, **Plugins**.
+1. **Add the plugin.** Fork this repository to your GitHub account first, then add your fork in Claude under **Customize**, **Plugins**. A downloaded file works too, without updates.
 2. **Create a Claude project.** Your data folder will live there.
 3. **Run setup.** In the project, type `/ci-system-setup`. It captures who your company is, your competitors, your topics and your voice, then builds your data folder.
 
-Setup takes about 10 minutes if you drop files, and about 25 if you answer questions. It shows you what it understood and grades each input. It tells you what filling each gap unlocks.
+Setup takes about 10 minutes if you drop files, and about 25 if you answer questions. It shows you what it understood. It asks only for what is still missing. Before your first digest, it names the one thing still missing that matters most, if there is one.
 
-![Setup in fast-forward: drop your files, see each gap graded and filled, and get ready for your first digest](docs/media/groundline-setup.gif)
+![This shows setup in fast-forward. You drop your files. You see what the system understood. You answer the questions about what is missing. You confirm the summary once. Then your first digest is ready to run.](docs/media/groundline-setup.gif)
 
 Both ways to install, every step and the first run: [Setup guide](docs/setup-guide.md).
 
@@ -145,7 +147,7 @@ Everything the system reads and sends outside your project: [FAQ, Your data and 
 | [FAQ](docs/faq.md) | You have a question | How it differs from an AI search, when to trust it, how to measure success, your data and privacy, what to do if something breaks |
 | [Glossary](docs/glossary.md) | A word is unclear | Every word the system uses, in plain words |
 
-For anyone changing the method: [settings](docs/settings.md), [skills and repo map](docs/skills-index.md), [data contract](docs/data-contract.md), [design principles](docs/design-principles.md), [contributing](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
+For anyone changing the method: [settings](docs/settings.md), [skills and repo map](docs/skills-index.md), [data contract](docs/data-contract.md), [design principles](docs/design-principles.md), [design system](docs/design-system.md), [contributing](CONTRIBUTING.md) and the [changelog](CHANGELOG.md).
 
 ## License
 

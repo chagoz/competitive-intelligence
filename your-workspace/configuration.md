@@ -2,7 +2,7 @@
 
 *Workspace-specific values every skill reads before running. Confirmed once, then read, never re-searched. No page IDs recorded here on purpose, only folder paths and titles, so the system stays portable across computers and tools.*
 
-*This file lives in your data folder. A skill changes it only after you confirm the change in chat, and shows you the changed lines. A skill that searches for a title here and finds no exact match stops and names the field to set and the value it searched for, rather than running thin on a missing resource. That's deliberate: a configuration change is always visible to a person, never silent.*
+*This file lives in your data folder. A skill changes it only after you confirm the change in chat, and shows you the changed lines. There are a few exceptions, per `operating-rules.md` §6, such as the Data folder and Status lines below, which setup fills when it builds your data folder. A skill that searches for a title here and finds no exact match stops and names the field to set and the value it searched for, rather than running thin on a missing resource. That's deliberate: a configuration change is always visible to a person, never silent.*
 
 ---
 
@@ -11,10 +11,8 @@
 | Step | Status | Notes |
 |---|---|---|
 | 1. Read existing files | Not started | |
-| 2. Create the data folder and the read layer | Not started | |
-| 3. Content (About Us, Competitor List, Watch List) | Not started | |
-| 4. First competitor evidence batch | Not started | |
-| 5. Suggest cadence, walk through scheduling | Not started | |
+| 2. Content (About Us, Competitor List, Watch List, Voice) | Not started | |
+| 3. Create the data folder | Not started | |
 
 ---
 
@@ -59,10 +57,10 @@
 *The data contract defines every object, its fields, and the four operations (find, read, append or write, update). See `docs/data-contract.md`.*
 
 **Read layer (one or more):** *e.g., claude doc*
-*Where every reader other than the operator reads the outputs: a rendered version published from the data. One of `claude doc`, `claude artifact`, `notion`, `file`, or several separated by commas. Left empty until the operator first chooses to share an edition: until then editions stay in the data folder and are shown to the operator in the conversation. It is chosen once, when the operator first shares, in one message at the first share (`operating-rules.md` §11, Choosing a read layer). Changing it later is asked in chat (`operating-rules.md` §11, Changing where editions live), but past editions stay where they were published, so the history splits across places: it is a choice the system relies on staying stable. A single edition can always be produced in another format on request without changing this line. Reactions, comments and view counts exist only where people read: the read layer captures what it can, and the Digest Impact Tracker logs it.*
+*Where every reader other than the operator reads the outputs: a rendered version published from the data. One of `claude doc`, `claude artifact`, `notion`, `file`, or several separated by commas, or `none` for only here: editions stay in the data folder and are shown in the conversation, and nothing is published. Left empty until the first digest: right after its pick of three, one question asks where the digest lives, and the answer is written here once and never asked again (`operating-rules.md` §11, Choosing a read layer). Changing it later is asked in chat (`operating-rules.md` §11, Changing where editions live), but past editions stay where they were published, so the history splits across places: it is a choice the system relies on staying stable. A single edition can always be produced in another format on request without changing this line. Reactions, comments and view counts exist only where people read: the read layer captures what it can, and the Digest Impact Tracker logs it.*
 
 **Where readers get pinged:** *e.g., slack*
-*One of: `slack`, `teams`, `other`, `none`. Asked right after the read layer, at the first share. The short message posted there always links the read layer, never the data folder.*
+*One of: `slack`, `other`, `none`, or left empty. Never asked: the short version is ready to paste in any chat tool. `slack` names the drafts after Slack, `none` leaves the short version out, and any other value, or none, drafts it for any chat tool. The short message always links the read layer, never the data folder.*
 
 **Shared folder (file read layer only):** *e.g., /Users/you/Dropbox/Team/Competitive intelligence*
 *The folder your team already opens, where each edition is exported as a file. Never the data folder itself.*
@@ -144,7 +142,7 @@
 *A claim with no observable change behind it never qualifies, at any setting. Group 1 is never gated, always included. The bar gates competitor-attributed sections (Competitor pulse, Three things, profile changelog); the topic passes (This week in AI, Regulation watch) and the Follow-up tracker are not gated by it.*
 
 **What's for us line:** off
-*One optional action per edition, with the team it suits, in the shape the Slack template sets. Set to on to add it to the weekly digest. It takes its team from a team list in `about-us.md`, which the template does not hold yet, so add one before turning it on; the human confirms the action at the gate.*
+*One optional action per edition, marked 🌟, with the team it suits, in the shape the Slack template sets. Set to on to add it to the weekly digest. This covers the 🌟 line only: the What's for us callouts under lead signals are always written. It takes its team from a team list in `about-us.md`, which the template does not hold yet, so add one before turning it on; the human confirms the action at the gate.*
 
 **Short message intent:** question, not yet chosen
 *The one 💬 line after the three bullets of the short message, which links the market to your company. The same intent applies to all three options. One of:*
@@ -152,7 +150,7 @@
 - *who it touches: names the teams the week reaches, with no instruction. Needs a team list in About us.*
 - *question (default): asks your channel what they see, to start a conversation. Needs nothing from About us.*
 - *action: one action for one team, the edition's What's for us action. Needs the What's for us line switched on.*
-*"not yet chosen" means the system asks under your next short message, with this edition's line in each intent it can write. It asks at most twice, then removes "not yet chosen" and keeps the value. Every later message names the intent it used and offers the others for that edition only. When the intent cannot be written, because About us or the What's for us setting lacks what it needs, the line is left out and the run says why. Shape and examples: `slack-message-template.md`.*
+*"not yet chosen" means the system asks in the improvements message after your next digest. It shows this edition's line written in each intent it can use. After you skip it twice, it stops asking, keeps the question and says so once. "not yet chosen" stays until you pick. Every later message names the intent it used and offers the others for that edition only. When the intent cannot be written, because About us or the What's for us setting lacks what it needs, the line is left out and the run says why. Shape and examples: `slack-message-template.md`.*
 
 **Nearby product areas that count for direct:** none
 *A lost deal makes a company direct only when it was for your category, as `about-us.md` names it. List nearby product areas here to count their lost deals too, separated by commas. Leave none to count your category only. Rule: `analysis-rules.md` §1.3.*
@@ -179,7 +177,7 @@
 
 ## Your answers
 
-*Answers you gave that change nothing else, kept so you are never asked the same thing twice. One dated line each, written by the run when you answer, in one of four shapes: `- Keep as is: [company], [the sign], [date]`, `- Quiet market: [keep, slower rhythm or wider watch], [date]`, `- Old names: keep, [date]`, `- Not a story: [company], [story], [date]`. Edit or delete a line and the next run follows it. Empty until you answer. Rule: `docs/data-contract.md`, Run memory.*
+*Answers you gave that change nothing else, kept so you are never asked the same thing twice. One dated line each, written by the run when you answer, in one of three shapes: `- Keep as is: [company], [the sign], [date]`, `- Quiet market: [keep, slower rhythm or wider watch], [date]`, `- Not a story: [company], [story], [date]`. Edit or delete a line and the next run follows it. Empty until you answer. Rule: `docs/data-contract.md`, Run memory.*
 
 ---
 
@@ -189,9 +187,9 @@
 |---|---|---|
 | | | |
 
-*If you split a cadence skill into a research pass and a separate write pass in the same conversation thread (recommended once you're running this regularly, since a writing rule read hours before it's applied tends to get dropped), record both halves here, not just one, and note which day each runs.*
+*Each cadence skill runs as one scheduled task. It does the research, then waits for your pick in that task's own conversation, and writes the edition there once you reply. Record one row per task. A second task for the writing would start the research again.*
 
-*Create each scheduled task inside your Claude project (Scheduled, then Add), so it reaches the data folder. It runs in the cloud, with your computer off, and the plugin's skills are available to it.*
+*Each scheduled task lives inside your Claude project, so it reaches the data folder. The weekly digest's task is created by Claude once you pick its day after your first digest, and its row is written here. Create any other task yourself (Scheduled, then Add), and set it to run in auto permission mode. A task runs in the cloud, with your computer off, and the plugin's skills are available to it.*
 
 *Cron schedules are typically evaluated in UTC. If your local timezone observes daylight saving, note here when the actual local time will shift, so a "same time every week" assumption doesn't quietly become an hour off.*
 

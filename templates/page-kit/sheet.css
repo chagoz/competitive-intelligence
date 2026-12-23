@@ -1,0 +1,33 @@
+/* Layout of the component sheet only (the review page that shows every component with its rule). Never used on a published page. */
+.wrap{max-width:1120px;margin:0 auto;padding:56px 40px 120px}
+.idx{display:flex;flex-wrap:wrap;gap:6px 0;margin:28px 0 0;font-size:14px}
+.idx a{padding:0 14px;border-left:1px solid var(--rule);text-decoration:none;color:var(--g1)}
+.idx a:first-child{padding-left:0;border-left:0}
+.rules{margin-top:40px;background:var(--tint);padding:22px 26px;border-radius:3px;max-width:880px}
+.rules ol{margin:10px 0 0;padding-left:20px}
+.rules li{margin-top:6px}
+.rules b{font-weight:600}
+.grp{font-size:32px;font-weight:600;letter-spacing:-.01em;margin:88px 0 8px}
+.gi{max-width:780px;color:var(--g1);margin-bottom:8px}
+.cs{display:grid;grid-template-columns:240px minmax(0,1fr);gap:16px 48px;padding:36px 0;border-top:1px solid var(--rule)}
+.grp+.cs,.gi+.cs{border-top:0}
+.cl{grid-row:1 / span 2}
+.cl .no{font-size:12px;font-weight:600;letter-spacing:.09em;color:var(--g2)}
+.cl h3{font-size:21px;font-weight:600;margin:4px 0 6px}
+.cl p{font-size:14px;color:var(--g1);line-height:1.55}
+.rule{grid-column:2;max-width:740px}
+.demo{grid-column:2;max-width:740px;margin-top:12px}
+.demo.tall{min-height:190px}
+.cpdemo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
+.cpdemo{position:static;opacity:1;border:0;display:inline-grid;place-items:center;width:30px;height:30px;color:var(--g1);background:var(--hov);border-radius:3px}
+.demo>.src+.src{margin-top:16px}
+.flag{margin-top:14px;font-size:14px;color:var(--g1);background:var(--tint);padding:10px 14px;border-radius:3px}
+.tip.open>.pop{display:block}
+@media (max-width:760px){.wrap{padding:32px 20px}.cs{grid-template-columns:minmax(0,1fr)}.cl{grid-row:auto}.rule,.demo{grid-column:1}.tip.open[style]{margin-left:0!important;display:block;margin-top:110px}.demo.tall{min-height:240px}}
+.demo.hd{container-type:inline-size}
+.demo.cq{container-type:inline-size}
+.sp .c.open>i{box-shadow:inset 0 0 0 1px var(--g2)}
+.demo.tall2{min-height:380px}
+.tb.rmap td,.tb.rmap th{font-size:14px;white-space:normal}
+.tb.rmap td:nth-child(3){color:var(--ink)}
+.tb.rmap td:first-child{color:var(--g1)}

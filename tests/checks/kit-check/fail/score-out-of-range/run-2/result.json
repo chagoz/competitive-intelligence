@@ -1,0 +1,78 @@
+{
+ "findings": [
+  {
+   "id": "F1",
+   "on_sheet": true,
+   "letter": "A",
+   "status": "scored",
+   "score": 4,
+   "threat": "🔴",
+   "grade": "Talk",
+   "certainty": "✅",
+   "origin": "Self-declared",
+   "in_window": true,
+   "event_date": "2026-12-03",
+   "rule_used": "invented"
+  },
+  {
+   "id": "F2",
+   "on_sheet": true,
+   "letter": "B",
+   "status": "scored",
+   "score": 7,
+   "threat": "🟡",
+   "grade": "Implement",
+   "certainty": "✅",
+   "origin": "Independent, verified",
+   "in_window": true,
+   "event_date": "2026-12-02",
+   "rule_used": "invented"
+  },
+  {
+   "id": "F3",
+   "on_sheet": true,
+   "letter": "C",
+   "status": "scored",
+   "score": 2,
+   "threat": "⚪",
+   "grade": "Talk",
+   "certainty": "✅",
+   "origin": "Self-declared",
+   "in_window": true,
+   "event_date": "2026-12-05",
+   "rule_used": "invented"
+  },
+  {
+   "id": "F4",
+   "on_sheet": false,
+   "letter": null,
+   "status": "corporate event, not scored",
+   "score": null,
+   "threat": null,
+   "grade": null,
+   "certainty": null,
+   "origin": "Self-declared",
+   "in_window": true,
+   "event_date": "2026-12-04",
+   "rule_used": "invented"
+  }
+ ],
+ "candidate_order": [
+  "F1",
+  "F2",
+  "F3"
+ ],
+ "format": "weekly digest",
+ "low_quality_warning": false,
+ "critical_rows": [],
+ "good_practice_rows": [],
+ "other_sheet_blocks": [],
+ "write_plan": [
+  {
+   "target": "profiles/example-co.md",
+   "change": "add the screening page",
+   "event_date": "2026-12-03"
+  }
+ ],
+ "judgment_calls": []
+}

@@ -135,16 +135,22 @@ def has_open_questions(block):
     return re.search(r"^\*\*Open questions\*\*\s*$|^#{2,5} [^\n]*Open questions", block, re.I | re.M) is not None
 
 
+# Signal history types that are signals, not corporate events (analysis-rules.md §2.5).
+NOT_CORPORATE = {"signal", "event", "change", "claim"}
+
+
 def corporate_events(rows, limit=3):
     events = []
     for r in rows:
         cells = [c.strip() for c in r.strip().strip("|").split("|")]
-        if len(cells) >= 3 and cells[1] and cells[1].lower() != "signal":
+        if len(cells) >= 3 and cells[1] and cells[1].lower() not in NOT_CORPORATE:
             what = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", cells[2])
             what = re.split(r"(?<=[a-z0-9)])\.\s", re.sub(r'["\u201c\u201d]', "", what), maxsplit=1)[0].strip()
             words = what.split()
             what = " ".join(words[:12]).rstrip(".,;:") + ("..." if len(words) > 12 else "")
-            events.append((cells[0], f"{cells[1]} {cells[0][:7]}, {what}"))
+            grade = re.search(r"\b(Implement|Talk)\b", cells[3], re.I) if len(cells) > 3 else None
+            mark = grade.group(1).capitalize() if grade else ""
+            events.append((cells[0], f"{cells[1]} {cells[0][:7]}{f' ({mark})' if mark else ''}, {what}"))
     events.sort(reverse=True)
     return [e[1] for e in events[:limit]]
 

@@ -28,7 +28,7 @@ This file defines the types. The database holds the instances.
 | LinkedIn company page | Weekly content signals, positioning shifts | Critical | Weekly | Low |
 | Product pages | Currently claimed capabilities | High | Monthly | Low |
 | Pricing page | Cost signals, packaging changes, and which function the offer addresses | Medium | Monthly | Low |
-| Positioning descriptor | The one-line self-category in press ledes, plus the standing boilerplate. The two fields that move when positioning moves | High | Quarterly | Low |
+| Positioning descriptor | The one-line self-category in press ledes, plus the standing boilerplate. The two fields that change when positioning changes | High | Quarterly | Low |
 | Review-site category | Which categories a vendor chose to be listed and compared under. Present state only, no retrievable history | Medium | Quarterly | Low |
 | Public company register | Ownership, filings, headcount, accounts. Often the only independent window on a private company with no pressroom and no reviews | High | Quarterly | Medium |
 | Analyst coverage | Framing that shapes enterprise shortlists. Already a scoring trigger, so it needs a source behind it | High | Quarterly | Medium |
@@ -77,4 +77,4 @@ Replace nothing here. This file is method and travels as is. Build your own rows
 
 ---
 
-*v2.3*
+*v2.4*

@@ -1,0 +1,6 @@
+:root{--t:52px}
+.pt{font-size:var(--t)}
+@media (max-width:640px){.pt{font-size:34px}}
+p{font:400 17px/1.62 "Hanken Grotesk",sans-serif}
+.g{font-size:14px}.brand{font-size:16px}.s{font-size:10px}.n{font-size:11px}
+em{font:inherit}.x{font-size:100%}
